@@ -1,0 +1,84 @@
+{
+  "symbol": "PPC",
+  "current_price": 10250.0,
+  "trading_range": {
+    "low": 10250.0,
+    "high": 11700.0,
+    "confidence": 0.47769483508276367
+  },
+  "position_in_tr": 0.0,
+  "wyckoff_phase": "Accumulation (Tích lũy)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Accumulation Phase A - Initial selling pressure"
+  },
+  "phase_strength": 0.42666666666666664,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 46.40141854738049,
+    "risk_amount": 205.0,
+    "reward_amount": 9512.290802213,
+    "stop_loss": 10045.0,
+    "price_target": 19762.290802213,
+    "confidence": 0.828
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-12 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-19 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Smart money đang tích lũy",
+      "confidence": 0.8533333333333334,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại Spring + Test thành công",
+      "confidence": 0.9533333333333334,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi SOS breakout qua TR High để xác nhận chuyển sang Markup",
+      "confidence": 0.7533333333333333,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss dưới Spring low",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SC/BC ngày 2025-08-12 00:00:00 (score: 0.53)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+}

@@ -3,272 +3,1405 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wyckoff Report</title>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://unpkg.com">
+  <title>Wyckoff Report - Final</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 24px; color: #222; }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; position: sticky; top: 0; background: white; z-index: 50; padding: 12px 0; border-bottom: 1px solid #e0e0e0; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 14px; font-size: 12px; margin-left: 8px; }
-    .bull { background: #e8f5e9; color: #1b5e20; }
-    .bear { background: #ffebee; color: #b71c1c; }
-    .neutral { background: #eceff1; color: #37474f; }
-    
-    /* Wyckoff Phase & Risk Level Colors */
-    .bg-green-100 { background-color: #dcfce7; }
-    .text-green-800 { color: #166534; }
-    .bg-red-100 { background-color: #fee2e2; }
-    .text-red-800 { color: #991b1b; }
-    .bg-blue-100 { background-color: #dbeafe; }
-    .text-blue-800 { color: #1e40af; }
-    .bg-yellow-100 { background-color: #fef3c7; }
-    .text-yellow-800 { color: #92400e; }
-    .bg-purple-100 { background-color: #e9d5ff; }
-    .text-purple-800 { color: #6b21a8; }
-    .bg-gray-100 { background-color: #f3f4f6; }
-    .text-gray-800 { color: #1f2937; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .muted { color: #666; }
-    #chart { border: 1px solid #e0e0e0; border-radius: 8px; }
-    h2 { margin: 16px 0 8px; }
-    ul { margin: 8px 0 0 20px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
-    .section-title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #607d8b; margin: 8px 0; }
-    .small { font-size: 12px; }
-    .controls { margin-bottom: 12px; display: flex; gap: 8px; position: sticky; top: 60px; background: white; z-index: 49; padding: 8px 0; }
-    input[type=text]{ padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; }
-    button { padding: 6px 12px; border: 1px solid #ddd; background: #fafafa; border-radius: 6px; cursor: pointer; }
-    .navigation { display: flex; gap: 8px; align-items: center; }
-    .nav-btn { padding: 8px 12px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
-    .nav-btn:hover:not(:disabled) { background: #0056b3; }
-    .nav-btn:disabled { background: #ccc; cursor: not-allowed; }
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .section { margin: 20px 0 30px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+    .loading { color: #666; font-style: italic; }
+    .error { color: red; background: #ffebee; padding: 10px; border-radius: 5px; }
+    button { padding: 10px 15px; margin: 5px; border: 1px solid #ccc; border-radius: 5px; background: white; cursor: pointer; }
+    select, input { padding: 8px; margin: 5px; border: 1px solid #ccc; border-radius: 5px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background-color: #f5f5f5; font-weight: bold; }
+    .chart-container { width: 100%; height: 700px; margin: 15px 0 30px 0; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
   </style>
 </head>
 <body>
-  <div id="app" class="container">
-    <div class="header">
+  <h1 id="title">Wyckoff Analysis</h1>
+  
+  <div>
+    <select id="symbolSelect">
+      <option value="">Chọn mã cổ phiếu...</option>
+    </select>
+    <button id="loadBtn">Tải dữ liệu</button>
+    <button onclick="goToDashboard()">← Dashboard</button>
+  </div>
+
+  <div class="section">
+    <h3>Bộ lọc thời gian</h3>
+    <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
       <div>
-        <h1>{{ symbol }} Wyckoff Analysis</h1>
-        <div class="muted">Nguồn: summary/analysis CSV</div>
+        <label for="timeRange">Khoảng thời gian:</label>
+        <select id="timeRange">
+          <option value="all">Toàn bộ dữ liệu</option>
+          <option value="1Y">1 năm gần nhất</option>
+          <option value="6M">6 tháng gần nhất</option>
+          <option value="3M">3 tháng gần nhất</option>
+          <option value="1M">1 tháng gần nhất</option>
+          <option value="custom">Tùy chỉnh</option>
+        </select>
       </div>
-      <div class="navigation">
-        <button @click="goToDashboard" class="nav-btn">← Dashboard</button>
-        <button @click="previousStock" :disabled="!hasPrevious" class="nav-btn">← Trước</button>
-        <button @click="nextStock" :disabled="!hasNext" class="nav-btn">Tiếp →</button>
+      <div id="customDateRange" style="display: none;">
+        <label for="startDate">Từ ngày:</label>
+        <input type="date" id="startDate">
+        <label for="endDate">Đến ngày:</label>
+        <input type="date" id="endDate">
       </div>
-    </div>
-    <div class="controls">
-      <select v-model="symbol" @change="loadData" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
-        <option value="">Chọn mã cổ phiếu</option>
-        <option v-for="sym in availableSymbols" :key="sym" :value="sym">{{ sym }}</option>
-      </select>
-      <input v-model="symbol" @input="loadData" placeholder="Hoặc nhập mã khác" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
-      <button @click="exportPDF" :disabled="!canExportPDF">Xuất PDF</button>
-      <div style="margin-left: 10px; font-size: 12px; color: #666;">
-        Có {{ availableSymbols.length }} mã: {{ availableSymbols.join(', ') }}
-      </div>
-    </div>
-
-    <div class="card">
-      <div id="chart"></div>
-      <p class="muted">Biểu đồ tương tác: di chuột để xem chi tiết; đường đứt đoạn là biên TR; đường cam là SMA200.</p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h2>Trạng thái & Định hướng
-          <span class="badge" :class="badgeClass">{{ bias }}</span>
-        </h2>
-        <ul>
-          <li>Last close: <b>{{ lastCloseFmt }}</b></li>
-          <li>Event score (latest): <b>{{ lastEventScoreFmt }}</b></li>
-          <li>Risk regime: <b>{{ riskOn ? 'Risk-On' : 'Risk-Off' }}</b></li>
-          <li>Volatility: <b>{{ highVol ? 'High' : 'Normal' }}</b></li>
-          <li>Pha (ước lượng): <b>{{ phaseVi }}</b></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h2>Trading Range (TR)</h2>
-        <ul>
-          <li>TR Low: <b>{{ trLow == null ? '—' : (trLow / 1000).toFixed(2) }}</b></li>
-          <li>TR High: <b>{{ trHigh == null ? '—' : (trHigh / 1000).toFixed(2) }}</b></li>
-          <li>Confidence: <b>{{ trConf.toFixed(2) }}</b></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-        <h2>Lịch sử các pha Wyckoff</h2>
-        <button @click="showAllPhases = !showAllPhases" 
-                :style="{ 
-                  background: showAllPhases ? '#e3f2fd' : '#f5f5f5', 
-                  color: showAllPhases ? '#1976d2' : '#666',
-                  border: '1px solid #ddd',
-                  borderRadius: '6px',
-                  padding: '6px 12px',
-                  fontSize: '12px',
-                  cursor: 'pointer'
-                }">
-          {{ showAllPhases ? 'Thu gọn' : `Xem tất cả (${phaseHistory.length})` }}
-        </button>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Pha</th>
-            <th>Bắt đầu</th>
-            <th>Kết thúc</th>
-            <th>Thời gian</th>
-            <th>Giá cuối</th>
-            <th>Event Score</th>
-            <th>Risk Level</th>
-            <th>TR Confidence</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="phase in displayedPhaseHistory" :key="`${phase.startDate}_${phase.phase}`">
-            <td>
-              <span :class="getPhaseColor(phase.phase)" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
-                {{ phase.phase }}
-              </span>
-            </td>
-            <td>{{ formatDate(phase.startDate) }}</td>
-            <td>{{ formatDate(phase.endDate) }}</td>
-            <td>{{ phase.duration }} ngày</td>
-            <td>{{ fmt(phase.endPrice / 1000) }}</td>
-            <td>{{ phase.endEventScore?.toFixed(2) || '—' }}</td>
-            <td>
-              <span :class="getRiskColor(phase.endRiskLevel)" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
-                {{ phase.endRiskLevel || '—' }}
-              </span>
-            </td>
-            <td>{{ (phase.trConfidence * 100).toFixed(0) }}%</td>
-          </tr>
-          <tr v-if="displayedPhaseHistory.length===0">
-            <td colspan="8" class="muted">Chưa có dữ liệu lịch sử pha</td>
-          </tr>
-          <tr v-if="!showAllPhases && phaseHistory.length > 5">
-            <td colspan="8" class="muted" style="text-align: center; font-style: italic;">
-              ... và {{ phaseHistory.length - 5 }} pha khác
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <h2>Tín hiệu gần đây</h2>
-      <div style="margin-bottom: 15px;">
-        <label>
-          <input type="checkbox" v-model="showOnlyRecent" @change="filterSignals"> Chỉ 30 ngày gần đây
-        </label>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Ngày</th>
-            <th>Sự kiện</th>
-            <th>Điểm</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(s,i) in filteredSignals" :key="i">
-            <td>{{ formatDate(s.date) }}</td>
-            <td>{{ s.name }}</td>
-            <td>{{ s.score.toFixed(2) }}</td>
-          </tr>
-          <tr v-if="filteredSignals.length===0">
-            <td colspan="3" class="muted">Chưa có tín hiệu nổi bật gần đây</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="small muted">Tổng cộng: {{ filteredSignals.length }} tín hiệu ({{ signals.length }} tổng)</p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <h2>Chiến lược theo dõi - Mua</h2>
-        <p>Theo dõi Spring/Test thành công gần TR Low hoặc phá vỡ SOS qua TR High kèm khối lượng tăng và spread rộng; ưu tiên vào tại nhịp Back-Up/LPS.</p>
-      </div>
-      <div class="card">
-        <h2>Chiến lược theo dõi - Bán/Giảm tỷ trọng</h2>
-        <p>Cảnh giác Upthrust/UTAD thất bại gần TR High với khối lượng tăng, hoặc SOW breakdown khỏi TR Low; cơ hội bán/giảm tỷ trọng tại LPSY.</p>
-      </div>
-    </div>
-
-    <div class="card conclusion-section">
-      <h2>Kết luận xu hướng & Hành động hiện tại</h2>
-      <p><b>{{ conclusionTitle }}</b></p>
-      <ul>
-        <li v-for="(item, i) in conclusionItems" :key="i" v-html="item"></li>
-      </ul>
-      <p class="muted small">Gợi ý dựa trên heuristic Wyckoff, cần tự chịu trách nhiệm và xác nhận thêm bằng quản trị rủi ro.</p>
-    </div>
-
-    <div class="card recommendations-section" v-if="recommendations">
-      <h2>Phân tích Wyckoff chi tiết</h2>
-      <div class="grid">
-        <div>
-          <h3>Pha hiện tại</h3>
-          <p><strong>{{ recommendations.wyckoff_phase }}</strong></p>
-          <p>Vị trí trong TR: {{ (recommendations.position_in_tr * 100).toFixed(1) }}%</p>
-          <p>Mức rủi ro: {{ recommendations.risk_level }}</p>
-        </div>
-        <div>
-          <h3>Khuyến nghị</h3>
-          <ul>
-            <li v-for="rec in recommendations.recommendations" :key="rec.text" 
-                :title="`Confidence: ${(rec.confidence * 100).toFixed(0)}% | Priority: ${rec.priority}`">
-              {{ rec.text }}
-              <span class="small muted">({{ (rec.confidence * 100).toFixed(0) }}%)</span>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3>Các bước tiếp theo</h3>
-          <ul>
-            <li v-for="step in recommendations.next_steps" :key="step">{{ step }}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="card next-steps-section">
-      <h2>Khuyến nghị các bước tiếp theo</h2>
-      <ul>
-        <li v-for="(s, i) in nextSteps" :key="i">{{ s }}</li>
-      </ul>
-      <p class="muted small">Mẹo: ghi nhật ký giao dịch, đặt cảnh báo giá tại TR High/Low và các mốc SMA200/AVWAP quan trọng.</p>
-    </div>
-
-    <div class="card">
-      <div class="section-title">Phương pháp & Thuật ngữ</div>
-      <h2>Glossary (Wyckoff & Kỹ thuật)</h2>
-      <ul class="small">
-        <li><b>TR (Trading Range)</b>: Vùng đi ngang xác định bởi TR Low/High; nền tảng pha tích lũy/phân phối.</li>
-        <li><b>SC/BC</b>: Nến climax biên độ rất rộng với volume lớn; thường khởi tạo TR.</li>
-        <li><b>AR</b>: Nhịp hồi/phản ứng đầu tiên sau Climax; giúp xác định biên TR còn lại.</li>
-        <li><b>ST</b>: Test lại biên TR với biên độ hẹp và volume giảm; đánh giá cung/cầu.</li>
-        <li><b>Spring/Test</b>: Undercut nhẹ TR Low rồi đóng quay lại TR; Test xác nhận hấp thụ cung.</li>
-        <li><b>UT/UTAD</b>: Chọc qua TR High rồi thất bại; thường trong phân phối.</li>
-        <li><b>SOS/SOW</b>: Phá TR tăng/giảm với spread rộng, volume tăng.</li>
-        <li><b>BU/LPS</b>: Kiểm định sau SOS; điểm vào rủi ro thấp.</li>
-        <li><b>Risk-On/Off</b>: Theo SMA200: giá trên và SMA200 dốc lên → Risk-On.</li>
-        <li><b>SMA200</b>: Trung bình 200 phiên; xu hướng dài hạn.</li>
-        <li><b>ATR%</b>: Biến động tương đối; quá cao → tăng rủi ro.</li>
-        <li><b>Event score</b>: Tổng hợp có trọng số các sự kiện Wyckoff để ưu tiên theo dõi.</li>
-      </ul>
+      <button id="applyFilterBtn" style="background: #3498DB; color: white; border: none;">
+        Áp dụng bộ lọc
+      </button>
+      <button id="resetFilterBtn" style="background: #95A5A6; color: white; border: none;">
+        Đặt lại
+      </button>
     </div>
   </div>
 
-  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="./app.js"></script>
+  <div class="section">
+    <h2>Biểu đồ Wyckoff Analysis</h2>
+    <div id="chartInfo" style="margin-bottom: 10px; font-size: 14px; color: #666; font-style: italic;"></div>
+    <!-- Chart Controls -->
+    <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button id="chartControlsBtn" style="background: #3498db; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+          <span>☰</span>
+          <span>Điều khiển biểu đồ</span>
+        </button>
+        <span id="chartInfo" style="color: #666; font-size: 14px;"></span>
+      </div>
+    </div>
+
+    <!-- Chart Controls Panel -->
+    <div id="chartControlsPanel" style="display: none; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+      <h4 style="margin: 0 0 15px 0; color: #2c3e50;">Tùy chọn hiển thị</h4>
+      
+      <!-- Chart Info Section -->
+      <div id="chartInfoPanel" style="background: linear-gradient(135deg, #e8f4fd 0%, #f0f8ff 100%); border: 1px solid #bee5eb; border-radius: 8px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h5 style="margin: 0 0 12px 0; color: #0c5460; font-size: 15px; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 18px;">📊</span>
+          <span>Thông tin biểu đồ</span>
+        </h5>
+        <div id="chartInfoContent" style="font-size: 13px; color: #0c5460; line-height: 1.6;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">📅</span>
+            <strong>Ngày giao dịch:</strong> 
+            <span id="tradingDaysInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">📈</span>
+            <strong>Khoảng giá:</strong> 
+            <span id="priceRangeInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">📊</span>
+            <strong>Số sự kiện:</strong> 
+            <span id="eventsCountInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">🎯</span>
+            <strong>TR Confidence:</strong> 
+            <span id="trConfidenceInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 16px;">📉</span>
+            <strong>Biến động:</strong> 
+            <span id="volatilityInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 16px;">💰</span>
+            <strong>Giá trung bình:</strong> 
+            <span id="avgPriceInfo" style="background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #bee5eb;">Đang tải...</span>
+          </div>
+        </div>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showPrice" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">📈</span>
+          <span style="font-weight: 500;">Giá đóng cửa</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showSMA200" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">📊</span>
+          <span style="font-weight: 500;">SMA200</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showTR" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">📏</span>
+          <span style="font-weight: 500;">Trading Range</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showVolume" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">📊</span>
+          <span style="font-weight: 500;">Khối lượng</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showSCBC" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">💎</span>
+          <span style="font-weight: 500;">SC/BC</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showAR" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">🔄</span>
+          <span style="font-weight: 500;">AR</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showST" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">⬜</span>
+          <span style="font-weight: 500;">ST</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showSpringUT" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">🔺</span>
+          <span style="font-weight: 500;">Spring/UT</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.backgroundColor='transparent'">
+          <input type="checkbox" id="showSOSSOW" checked style="margin: 0; transform: scale(1.2);">
+          <span style="font-size: 16px;">⭐</span>
+          <span style="font-weight: 500;">SOS/SOW</span>
+        </label>
+      </div>
+      <div style="margin-top: 15px; display: flex; gap: 12px;">
+        <button id="applyChartControls" style="background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(39, 174, 96, 0.3); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 8px rgba(39, 174, 96, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(39, 174, 96, 0.3)'">
+          <span style="font-size: 16px;">✅</span>
+          <span>Áp dụng</span>
+        </button>
+        <button id="resetChartControls" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(149, 165, 166, 0.3); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 4px 8px rgba(149, 165, 166, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 4px rgba(149, 165, 166, 0.3)'">
+          <span style="font-size: 16px;">🔄</span>
+          <span>Đặt lại</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="chart" class="chart-container">
+      <div class="loading">Đang tải biểu đồ...</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Trạng thái & Định hướng</h2>
+    <div id="statusContent" class="loading">Đang tải...</div>
+  </div>
+
+  <div class="section">
+    <h2>Trading Range (TR)</h2>
+    <div id="trContent" class="loading">Đang tải...</div>
+  </div>
+
+  <div class="section">
+    <h2>Tín hiệu gần đây</h2>
+    <div id="signalsContent" class="loading">Đang tải...</div>
+  </div>
+
+  <div class="section">
+    <h2>Kết luận xu hướng & Hành động hiện tại</h2>
+    <div id="recommendationsContent" class="loading">Đang tải...</div>
+  </div>
+
+  <div class="section">
+    <h2>Chiến lược theo dõi</h2>
+    <div id="strategyContent" class="loading">Đang tải...</div>
+  </div>
+
+  <div class="section">
+    <h2>Lịch sử các pha Wyckoff</h2>
+    <div style="margin-bottom: 15px;">
+      <button id="toggleHistoryBtn" style="background: #27AE60; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+        Mở rộng lịch sử
+      </button>
+      <span id="historyInfo" style="margin-left: 15px; font-size: 14px; color: #666;"></span>
+    </div>
+    <div id="phaseHistoryContent" class="loading">Đang tải...</div>
+  </div>
+
+  <script>
+    let currentSymbol = '';
+    let currentData = null;
+    let availableSymbols = [];
+    let filteredData = null; // Dữ liệu đã được lọc theo thời gian
+    let phaseHistoryData = null; // Dữ liệu lịch sử các pha Wyckoff
+    let showFullHistory = false; // Trạng thái hiển thị lịch sử
+
+    // Load available symbols
+    async function loadAvailableSymbols() {
+      try {
+        const response = await fetch('/output/dashboard_data.json');
+        const data = await response.json();
+        
+        availableSymbols = data.symbols.map(stock => stock.symbol);
+        
+        const select = document.getElementById('symbolSelect');
+        select.innerHTML = '<option value="">Chọn mã cổ phiếu...</option>';
+        
+        data.symbols.forEach(stock => {
+          const option = document.createElement('option');
+          option.value = stock.symbol;
+          option.textContent = stock.symbol;
+          select.appendChild(option);
+        });
+        
+      } catch (error) {
+        console.error('Error loading symbols:', error);
+        document.getElementById('statusContent').innerHTML = '<div class="error">Lỗi tải danh sách mã cổ phiếu</div>';
+      }
+    }
+
+    // Load data for a symbol
+    async function loadSymbolData(symbol) {
+      if (!symbol) return;
+      
+      currentSymbol = symbol;
+      document.getElementById('title').textContent = `${symbol} Wyckoff Analysis`;
+      
+      // Show loading state
+      document.getElementById('statusContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      document.getElementById('trContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      document.getElementById('signalsContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      document.getElementById('recommendationsContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      document.getElementById('strategyContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      document.getElementById('phaseHistoryContent').innerHTML = '<div class="loading">Đang tải dữ liệu...</div>';
+      
+      try {
+        // Load all data
+        const [summaryResponse, recommendationsResponse, analysisResponse, phaseHistoryResponse] = await Promise.all([
+          fetch(`/output/${symbol}/${symbol}_summary.json`),
+          fetch(`/output/${symbol}/${symbol}_recommendations.json`),
+          fetch(`/output/${symbol}/${symbol}_analysis.csv`),
+          fetch(`/output/${symbol}/${symbol}_phase_history.json`)
+        ]);
+        
+        const summary = await summaryResponse.json();
+        const recommendations = await recommendationsResponse.json();
+        const analysisText = await analysisResponse.text();
+        phaseHistoryData = await phaseHistoryResponse.json();
+        
+        // Parse CSV
+        const analysisData = parseCSV(analysisText);
+        
+        currentData = { summary, recommendations, analysisData };
+        
+        // Update UI
+        updateStatusContent(summary, recommendations);
+        updateTRContent(summary);
+        updateSignalsContent();
+        updateRecommendationsContent(recommendations);
+        updateStrategyContent(recommendations);
+        updatePhaseHistoryContent();
+        
+        // Initialize with all data, then apply current filter
+        filteredData = analysisData;
+        updateChartWithFilter();
+        
+      } catch (error) {
+        console.error('Error loading data:', error);
+        document.getElementById('statusContent').innerHTML = '<div class="error">Lỗi tải dữ liệu cho mã ' + symbol + '</div>';
+      }
+    }
+
+    function parseCSV(text) {
+      const lines = text.split('\n');
+      const headers = lines[0].split(',');
+      const data = [];
+      
+      for (let i = 1; i < lines.length; i++) {
+        if (lines[i].trim()) {
+          const values = lines[i].split(',');
+          const row = {};
+          headers.forEach((header, index) => {
+            row[header.trim()] = values[index] ? values[index].trim() : '';
+          });
+          data.push(row);
+        }
+      }
+      
+      return data;
+    }
+
+    // Hàm lọc dữ liệu theo thời gian
+    function filterDataByTimeRange(data, timeRange) {
+      if (!data || data.length === 0) return data;
+      
+      const now = new Date();
+      let startDate = null;
+      
+      switch (timeRange) {
+        case '1Y':
+          startDate = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+          break;
+        case '6M':
+          startDate = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate());
+          break;
+        case '3M':
+          startDate = new Date(now.getFullYear(), now.getMonth() - 3, now.getDate());
+          break;
+        case '1M':
+          startDate = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+          break;
+        case 'custom':
+          const customStart = document.getElementById('startDate').value;
+          const customEnd = document.getElementById('endDate').value;
+          if (customStart && customEnd) {
+            startDate = new Date(customStart);
+            const endDate = new Date(customEnd);
+            return data.filter(row => {
+              const rowDate = new Date(row.date);
+              return rowDate >= startDate && rowDate <= endDate;
+            });
+          }
+          return data;
+        case 'all':
+        default:
+          return data;
+      }
+      
+      if (startDate) {
+        return data.filter(row => {
+          const rowDate = new Date(row.date);
+          return rowDate >= startDate;
+        });
+      }
+      
+      return data;
+    }
+
+    // Hàm cập nhật biểu đồ với dữ liệu đã lọc
+    function updateChartWithFilter() {
+      if (!currentData || !currentData.analysisData) {
+        document.getElementById('chart').innerHTML = '<div class="error">Không có dữ liệu để vẽ biểu đồ</div>';
+        return;
+      }
+      
+      const timeRange = document.getElementById('timeRange').value;
+      filteredData = filterDataByTimeRange(currentData.analysisData, timeRange);
+      
+      if (filteredData.length === 0) {
+        document.getElementById('chart').innerHTML = '<div class="error">Không có dữ liệu trong khoảng thời gian đã chọn</div>';
+        return;
+      }
+      
+      updateChart(filteredData, currentData.summary);
+      
+      // Cập nhật thông tin số lượng dữ liệu
+      const infoText = `Hiển thị ${filteredData.length} ngày giao dịch (tổng ${currentData.analysisData.length} ngày)`;
+      document.getElementById('chartInfo').textContent = infoText;
+      
+      // Cập nhật thông tin trong panel điều khiển
+      updateChartInfoPanel(filteredData, currentData.summary);
+    }
+
+    // Hàm hiển thị/ẩn custom date range
+    function toggleCustomDateRange() {
+      const timeRange = document.getElementById('timeRange').value;
+      const customDateRange = document.getElementById('customDateRange');
+      
+      if (timeRange === 'custom') {
+        customDateRange.style.display = 'block';
+        
+        // Set default dates
+        const endDate = new Date();
+        const startDate = new Date(endDate.getFullYear(), endDate.getMonth() - 3, endDate.getDate());
+        
+        document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+        document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+      } else {
+        customDateRange.style.display = 'none';
+      }
+    }
+
+    function updateChart(data, summary) {
+      if (!data || data.length === 0) {
+        document.getElementById('chart').innerHTML = '<div class="error">Không có dữ liệu biểu đồ</div>';
+        return;
+      }
+      
+      const dates = data.map(d => d.date).filter(d => d);
+      const closes = data.map(d => parseFloat(d.close) / 1000).filter(c => !isNaN(c));
+      const volumes = data.map(d => parseFloat(d.volume) || 0);
+      
+      if (dates.length === 0 || closes.length === 0) {
+        document.getElementById('chart').innerHTML = '<div class="error">Dữ liệu biểu đồ không hợp lệ</div>';
+        return;
+      }
+      
+      // Tạo subplot với 2 biểu đồ: giá và volume
+      const traces = [];
+      
+      // Main price chart
+      traces.push({
+        x: dates,
+        y: closes,
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Giá đóng cửa',
+        line: { 
+          color: '#2E86AB', 
+          width: 3,
+          shape: 'spline',
+          smoothing: 0.3
+        },
+        fill: 'tonexty',
+        fillcolor: 'rgba(46, 134, 171, 0.1)',
+        xaxis: 'x',
+        yaxis: 'y'
+      });
+      
+      // Add SMA200 if available
+      const sma200 = data.map(d => parseFloat(d.sma200) / 1000).filter(s => !isNaN(s));
+      if (sma200.length > 0) {
+        traces.push({
+          x: dates,
+          y: sma200,
+          type: 'scatter',
+          mode: 'lines',
+          name: 'SMA200',
+          line: { 
+            color: '#F18F01', 
+            width: 2,
+            dash: 'dot'
+          },
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      // Add TR lines if available
+      if (summary.tr_low && summary.tr_high) {
+        traces.push({
+          x: dates,
+          y: new Array(dates.length).fill(summary.tr_low / 1000),
+          type: 'scatter',
+          mode: 'lines',
+          name: 'TR Low',
+          line: { 
+            color: '#E74C3C', 
+            dash: 'dash', 
+            width: 2 
+          },
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+        
+        traces.push({
+          x: dates,
+          y: new Array(dates.length).fill(summary.tr_high / 1000),
+          type: 'scatter',
+          mode: 'lines',
+          name: 'TR High',
+          line: { 
+            color: '#E74C3C', 
+            dash: 'dash', 
+            width: 2 
+          },
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+        
+        // Add TR zone background
+        traces.push({
+          x: dates,
+          y: new Array(dates.length).fill(summary.tr_high / 1000),
+          type: 'scatter',
+          mode: 'lines',
+          name: 'TR Zone',
+          line: { color: 'transparent' },
+          fill: 'tonexty',
+          fillcolor: 'rgba(231, 76, 60, 0.1)',
+          showlegend: false,
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      // Add Wyckoff Events with enhanced styling
+      const scBcPoints = [];
+      const arPoints = [];
+      const stPoints = [];
+      const springUtPoints = [];
+      const sosSowPoints = [];
+      
+      data.forEach((row) => {
+        const date = row.date;
+        const close = parseFloat(row.close) / 1000;
+        const scBc = parseFloat(row.sc_bc) || 0;
+        const ar = parseFloat(row.ar) || 0;
+        const st = parseFloat(row.st) || 0;
+        const springUt = parseFloat(row.spring_ut) || 0;
+        const sosSow = parseFloat(row.sos_sow) || 0;
+        
+        if (scBc > 0) {
+          scBcPoints.push({ 
+            x: date, 
+            y: close, 
+            text: `SC/BC: ${scBc.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            customdata: scBc
+          });
+        }
+        if (ar > 0) {
+          arPoints.push({ 
+            x: date, 
+            y: close, 
+            text: `AR: ${ar.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            customdata: ar
+          });
+        }
+        if (st > 0) {
+          stPoints.push({ 
+            x: date, 
+            y: close, 
+            text: `ST: ${st.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            customdata: st
+          });
+        }
+        if (springUt > 0) {
+          springUtPoints.push({ 
+            x: date, 
+            y: close, 
+            text: `Spring/UT: ${springUt.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            customdata: springUt
+          });
+        }
+        if (sosSow > 0) {
+          sosSowPoints.push({ 
+            x: date, 
+            y: close, 
+            text: `SOS/SOW: ${sosSow.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            customdata: sosSow
+          });
+        }
+      });
+      
+      // Enhanced event traces with better styling
+      if (scBcPoints.length > 0) {
+        traces.push({
+          x: scBcPoints.map(p => p.x),
+          y: scBcPoints.map(p => p.y),
+          type: 'scatter',
+          mode: 'markers',
+          name: 'SC/BC',
+          marker: { 
+            color: '#8E44AD', 
+            size: 12, 
+            symbol: 'diamond',
+            line: { color: 'white', width: 2 }
+          },
+          text: scBcPoints.map(p => p.text),
+          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      if (arPoints.length > 0) {
+        traces.push({
+          x: arPoints.map(p => p.x),
+          y: arPoints.map(p => p.y),
+          type: 'scatter',
+          mode: 'markers',
+          name: 'AR',
+          marker: { 
+            color: '#F39C12', 
+            size: 10, 
+            symbol: 'circle',
+            line: { color: 'white', width: 2 }
+          },
+          text: arPoints.map(p => p.text),
+          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      if (stPoints.length > 0) {
+        traces.push({
+          x: stPoints.map(p => p.x),
+          y: stPoints.map(p => p.y),
+          type: 'scatter',
+          mode: 'markers',
+          name: 'ST',
+          marker: { 
+            color: '#D35400', 
+            size: 10, 
+            symbol: 'square',
+            line: { color: 'white', width: 2 }
+          },
+          text: stPoints.map(p => p.text),
+          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      if (springUtPoints.length > 0) {
+        traces.push({
+          x: springUtPoints.map(p => p.x),
+          y: springUtPoints.map(p => p.y),
+          type: 'scatter',
+          mode: 'markers',
+          name: 'Spring/UT',
+          marker: { 
+            color: '#27AE60', 
+            size: 12, 
+            symbol: 'triangle-up',
+            line: { color: 'white', width: 2 }
+          },
+          text: springUtPoints.map(p => p.text),
+          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      if (sosSowPoints.length > 0) {
+        traces.push({
+          x: sosSowPoints.map(p => p.x),
+          y: sosSowPoints.map(p => p.y),
+          type: 'scatter',
+          mode: 'markers',
+          name: 'SOS/SOW',
+          marker: { 
+            color: '#3498DB', 
+            size: 12, 
+            symbol: 'star',
+            line: { color: 'white', width: 2 }
+          },
+          text: sosSowPoints.map(p => p.text),
+          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          xaxis: 'x',
+          yaxis: 'y'
+        });
+      }
+      
+      // Volume chart
+      // Add volume chart as secondary y-axis
+      traces.push({
+        x: dates,
+        y: volumes,
+        type: 'bar',
+        name: 'Khối lượng',
+        marker: { 
+          color: volumes.map(vol => {
+            const avgVol = volumes.reduce((sum, v) => sum + v, 0) / volumes.length;
+            // Chỉ sử dụng 2 màu: xanh lá (tăng) và đỏ (giảm)
+            // So sánh với volume trung bình để quyết định màu
+            if (vol > avgVol) return 'rgba(46, 204, 113, 0.7)'; // Xanh lá - Volume cao
+            return 'rgba(231, 76, 60, 0.7)'; // Đỏ - Volume thấp
+          }),
+          line: { color: 'rgba(52, 73, 94, 0.3)', width: 0.5 },
+          opacity: 0.8
+        },
+        xaxis: 'x',
+        yaxis: 'y2',
+        hovertemplate: '<b>%{x}</b><br>Khối lượng: %{y:,.0f}<br>Trạng thái: %{customdata}<extra></extra>',
+        customdata: volumes.map(vol => {
+          const avgVol = volumes.reduce((sum, v) => sum + v, 0) / volumes.length;
+          return vol > avgVol ? 'Cao (Xanh)' : 'Thấp (Đỏ)';
+        })
+      });
+      
+      // Tính toán range từ dữ liệu thực tế
+      const dataDateRange = dates.length > 0 ? [dates[0], dates[dates.length - 1]] : null;
+      console.log('Main chart date range:', dataDateRange);
+      
+      const layout = {
+        title: {
+          text: `${currentSymbol} - Phân tích Wyckoff chuyên nghiệp`,
+          font: { size: 20, color: '#2C3E50', family: 'Arial, sans-serif' },
+          x: 0.5,
+          xanchor: 'center'
+        },
+        xaxis: { 
+          title: { text: 'Thời gian', font: { size: 14, color: '#34495E' } },
+          gridcolor: 'rgba(128,128,128,0.2)',
+          showgrid: true,
+          domain: [0, 1],
+          anchor: 'y',
+          type: 'date',
+          tickformat: '%Y',
+          dtick: 'M12', // Mỗi năm một tick
+          range: dataDateRange, // Sử dụng range từ dữ liệu thực tế
+          autorange: !dataDateRange // Chỉ autorange nếu không có range
+        },
+        yaxis: { 
+          title: { text: 'Giá (VND)', font: { size: 14, color: '#34495E' } },
+          gridcolor: 'rgba(128,128,128,0.2)',
+          showgrid: true,
+          side: 'left',
+          zeroline: false
+        },
+        yaxis2: {
+          title: { text: 'Khối lượng', font: { size: 12, color: '#7f8c8d' } },
+          overlaying: 'y',
+          side: 'right',
+          showgrid: false,
+          zeroline: false
+        },
+        height: 700, // Tăng chiều cao để có không gian cho volume
+        showlegend: true,
+        legend: { 
+          x: 0.02, 
+          y: 0.98, 
+          orientation: 'v',
+          bgcolor: 'rgba(255,255,255,0.9)',
+          bordercolor: 'rgba(52,73,94,0.2)',
+          borderwidth: 1,
+          font: { size: 11, color: '#2c3e50' }
+        },
+        hovermode: 'x unified',
+        plot_bgcolor: 'rgba(248,249,250,0.8)',
+        paper_bgcolor: 'white',
+        margin: { l: 80, r: 80, t: 80, b: 80 }, // Tăng margin bottom để tránh cắt chữ
+        annotations: [
+          {
+            text: '📊 Biểu đồ Wyckoff Analysis - Phân tích chuyên nghiệp',
+            xref: 'paper',
+            yref: 'paper',
+            x: 0.5,
+            xanchor: 'center',
+            y: -0.05,
+            yanchor: 'bottom',
+            showarrow: false,
+            font: { size: 11, color: '#7F8C8D' },
+            bgcolor: 'rgba(255,255,255,0.8)',
+            bordercolor: 'rgba(52,73,94,0.2)',
+            borderwidth: 1,
+            borderpad: 6
+          },
+          {
+            text: '🟢 Volume cao | 🔴 Volume thấp',
+            xref: 'paper',
+            yref: 'paper',
+            x: 0.98,
+            y: 0.02,
+            xanchor: 'right',
+            yanchor: 'bottom',
+            showarrow: false,
+            font: { size: 10, color: '#7F8C8D' },
+            bgcolor: 'rgba(255,255,255,0.8)',
+            bordercolor: 'rgba(52,73,94,0.2)',
+            borderwidth: 1,
+            borderpad: 4
+          }
+        ]
+      };
+      
+      const config = {
+        displayModeBar: true,
+        displaylogo: false,
+        modeBarButtonsToRemove: ['pan2d', 'lasso2d', 'select2d'],
+        responsive: true,
+        toImageButtonOptions: {
+          format: 'png',
+          filename: `${currentSymbol}_wyckoff_analysis`,
+          height: 600,
+          width: 1200,
+          scale: 2
+        }
+      };
+      
+      // Store traces, layout and config for chart controls
+      currentTraces = traces;
+      currentLayout = layout;
+      currentConfig = config;
+      
+      Plotly.newPlot('chart', traces, layout, config);
+    }
+
+    function updateStatusContent(summary, recommendations) {
+      const content = `
+        <ul>
+          <li>Last close: <b>${(recommendations.current_price / 1000).toFixed(2)}</b></li>
+          <li>Event score: <b>${summary.last_event_score?.toFixed(2) || 'N/A'}</b></li>
+          <li>Risk regime: <b>${summary.risk_on ? 'Risk-On' : 'Risk-Off'}</b></li>
+          <li>Volatility: <b>${summary.high_volatility ? 'High' : 'Normal'}</b></li>
+          <li>Pha Wyckoff: <b>${recommendations.wyckoff_phase || 'N/A'}</b></li>
+          <li>Schematic Phase: <b>${recommendations.schematic_phase?.schematic_phase || 'N/A'}</b></li>
+          <li>Phase Strength: <b>${(recommendations.phase_strength * 100).toFixed(1)}%</b></li>
+          <li>Position in TR: <b>${(recommendations.position_in_tr * 100).toFixed(1)}%</b></li>
+        </ul>
+      `;
+      document.getElementById('statusContent').innerHTML = content;
+    }
+
+    function updateTRContent(summary) {
+      const content = `
+        <ul>
+          <li>TR Low: <b>${summary.tr_low ? (summary.tr_low / 1000).toFixed(2) : '-'}</b></li>
+          <li>TR High: <b>${summary.tr_high ? (summary.tr_high / 1000).toFixed(2) : '-'}</b></li>
+          <li>TR Width: <b>${summary.tr_low && summary.tr_high ? ((summary.tr_high - summary.tr_low) / 1000).toFixed(2) : '-'}</b></li>
+          <li>Confidence: <b>${(summary.tr_confidence * 100).toFixed(1)}%</b></li>
+        </ul>
+      `;
+      document.getElementById('trContent').innerHTML = content;
+    }
+
+    function updateSignalsContent() {
+      if (!currentData || !currentData.analysisData) {
+        document.getElementById('signalsContent').innerHTML = '<div class="loading">Chưa có dữ liệu tín hiệu</div>';
+        return;
+      }
+      
+      // Sử dụng dữ liệu đã lọc nếu có, nếu không thì dùng toàn bộ dữ liệu
+      const data = filteredData || currentData.analysisData;
+      const recentSignals = [];
+      
+      // Get last 30 days of data
+      const recentData = data.slice(-30);
+      
+      recentData.forEach((row) => {
+        const date = row.date;
+        const close = parseFloat(row.close);
+        const eventScore = parseFloat(row.event_score) || 0;
+        const scBc = parseFloat(row.sc_bc) || 0;
+        const ar = parseFloat(row.ar) || 0;
+        const st = parseFloat(row.st) || 0;
+        const springUt = parseFloat(row.spring_ut) || 0;
+        const sosSow = parseFloat(row.sos_sow) || 0;
+        
+        if (eventScore > 0.5) {
+          let signalType = '';
+          let signalStrength = '';
+          
+          if (scBc > 0) {
+            signalType = 'SC/BC';
+            signalStrength = scBc.toFixed(2);
+          } else if (ar > 0) {
+            signalType = 'AR';
+            signalStrength = ar.toFixed(2);
+          } else if (st > 0) {
+            signalType = 'ST';
+            signalStrength = st.toFixed(2);
+          } else if (springUt > 0) {
+            signalType = 'Spring/UT';
+            signalStrength = springUt.toFixed(2);
+          } else if (sosSow > 0) {
+            signalType = 'SOS/SOW';
+            signalStrength = sosSow.toFixed(2);
+          }
+          
+          if (signalType) {
+            recentSignals.push({
+              date: date,
+              type: signalType,
+              strength: signalStrength,
+              price: (close / 1000).toFixed(2),
+              eventScore: eventScore.toFixed(2)
+            });
+          }
+        }
+      });
+      
+      // Sort by date (newest first)
+      recentSignals.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      const content = `
+        <p><strong>Tổng cộng: ${recentSignals.length} tín hiệu quan trọng trong 30 ngày gần nhất</strong></p>
+        ${recentSignals.length > 0 ? `
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Loại tín hiệu</th>
+                <th>Độ mạnh</th>
+                <th>Giá</th>
+                <th>Event Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${recentSignals.slice(0, 10).map(signal => `
+                <tr>
+                  <td>${signal.date}</td>
+                  <td><strong>${signal.type}</strong></td>
+                  <td>${signal.strength}</td>
+                  <td>${signal.price}</td>
+                  <td>${signal.eventScore}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          ${recentSignals.length > 10 ? `<p><em>... và ${recentSignals.length - 10} tín hiệu khác</em></p>` : ''}
+        ` : '<p><em>Không có tín hiệu quan trọng nào trong 30 ngày gần nhất</em></p>'}
+      `;
+      
+      document.getElementById('signalsContent').innerHTML = content;
+    }
+
+    function updateRecommendationsContent(recommendations) {
+      if (!recommendations.recommendations || recommendations.recommendations.length === 0) {
+        document.getElementById('recommendationsContent').innerHTML = '<div class="loading">Chưa có khuyến nghị</div>';
+        return;
+      }
+      
+      const content = `
+        <div style="margin-bottom: 20px;">
+          <h3>Phân tích tổng quan</h3>
+          <ul>
+            <li><strong>Pha Wyckoff:</strong> ${recommendations.wyckoff_phase || 'N/A'}</li>
+            <li><strong>Schematic Phase:</strong> ${recommendations.schematic_phase?.schematic_phase || 'N/A'} - ${recommendations.schematic_phase?.description || ''}</li>
+            <li><strong>Phase Strength:</strong> ${(recommendations.phase_strength * 100).toFixed(1)}%</li>
+            <li><strong>Position in TR:</strong> ${(recommendations.position_in_tr * 100).toFixed(1)}%</li>
+          </ul>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h3>Risk/Reward Analysis</h3>
+          <ul>
+            <li><strong>Risk/Reward Ratio:</strong> ${recommendations.risk_reward?.risk_reward_ratio?.toFixed(2) || 'N/A'}</li>
+            <li><strong>Risk Amount:</strong> ${recommendations.risk_reward?.risk_amount ? (recommendations.risk_reward.risk_amount / 1000).toFixed(2) : 'N/A'}</li>
+            <li><strong>Reward Amount:</strong> ${recommendations.risk_reward?.reward_amount ? (recommendations.risk_reward.reward_amount / 1000).toFixed(2) : 'N/A'}</li>
+            <li><strong>Stop Loss:</strong> ${recommendations.risk_reward?.stop_loss ? (recommendations.risk_reward.stop_loss / 1000).toFixed(2) : 'N/A'}</li>
+            <li><strong>Price Target:</strong> ${recommendations.risk_reward?.price_target ? (recommendations.risk_reward.price_target / 1000).toFixed(2) : 'N/A'}</li>
+            <li><strong>Confidence:</strong> ${recommendations.risk_reward?.confidence ? (recommendations.risk_reward.confidence * 100).toFixed(1) + '%' : 'N/A'}</li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3>Khuyến nghị cụ thể</h3>
+          <ul>
+            ${recommendations.recommendations.map(rec => `
+              <li><strong>${rec.priority}:</strong> ${rec.text} <em>(Độ tin cậy: ${rec.confidence}%)</em></li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+      document.getElementById('recommendationsContent').innerHTML = content;
+    }
+
+    function updateStrategyContent(recommendations) {
+      const phase = recommendations.wyckoff_phase || 'N/A';
+      const schematicPhase = recommendations.schematic_phase?.schematic_phase || 'N/A';
+      const phaseStrength = recommendations.phase_strength || 0;
+      const positionInTR = recommendations.position_in_tr || 0;
+      
+      let strategy = '';
+      
+      if (phase.includes('Tích lũy') || phase.includes('Accumulation')) {
+        strategy = `
+          <h3>Chiến lược theo dõi - Mua (Accumulation)</h3>
+          <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p><strong>Giai đoạn:</strong> ${phase} (${schematicPhase})</p>
+            <p><strong>Độ mạnh pha:</strong> ${(phaseStrength * 100).toFixed(1)}%</p>
+            <p><strong>Vị trí trong TR:</strong> ${(positionInTR * 100).toFixed(1)}%</p>
+          </div>
+          <h4>Tín hiệu mua cần theo dõi:</h4>
+          <ul>
+            <li><strong>Spring:</strong> Giá phá vỡ xuống dưới TR Low nhưng nhanh chóng quay lại</li>
+            <li><strong>Test thành công:</strong> Giá test lại Spring level và giữ được</li>
+            <li><strong>SOS (Sign of Strength):</strong> Giá phá vỡ lên trên TR High với khối lượng tăng</li>
+            <li><strong>BU (Backup):</strong> Giá pullback về gần TR High sau SOS</li>
+          </ul>
+          <h4>Điểm vào lệnh:</h4>
+          <ul>
+            <li>Mua khi Spring thành công với khối lượng giảm</li>
+            <li>Mua khi SOS phá vỡ TR High</li>
+            <li>Mua khi BU pullback về TR High</li>
+          </ul>
+        `;
+      } else if (phase.includes('Phân phối') || phase.includes('Distribution')) {
+        strategy = `
+          <h3>Chiến lược theo dõi - Bán/Giảm tỷ trọng (Distribution)</h3>
+          <div style="background: #ffebee; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p><strong>Giai đoạn:</strong> ${phase} (${schematicPhase})</p>
+            <p><strong>Độ mạnh pha:</strong> ${(phaseStrength * 100).toFixed(1)}%</p>
+            <p><strong>Vị trí trong TR:</strong> ${(positionInTR * 100).toFixed(1)}%</p>
+          </div>
+          <h4>Tín hiệu bán cần theo dõi:</h4>
+          <ul>
+            <li><strong>Upthrust:</strong> Giá phá vỡ lên trên TR High nhưng nhanh chóng quay lại</li>
+            <li><strong>UTAD:</strong> Upthrust After Distribution - tín hiệu bán mạnh</li>
+            <li><strong>SOW (Sign of Weakness):</strong> Giá phá vỡ xuống dưới TR Low với khối lượng tăng</li>
+            <li><strong>ST (Secondary Test):</strong> Giá test lại Upthrust level và thất bại</li>
+          </ul>
+          <h4>Điểm vào lệnh:</h4>
+          <ul>
+            <li>Bán khi Upthrust thất bại với khối lượng tăng</li>
+            <li>Bán khi SOW phá vỡ TR Low</li>
+            <li>Bán khi ST thất bại tại Upthrust level</li>
+          </ul>
+        `;
+      } else if (phase.includes('Markup') || phase.includes('Tăng giá')) {
+        strategy = `
+          <h3>Chiến lược theo dõi - Tiếp tục mua (Markup)</h3>
+          <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p><strong>Giai đoạn:</strong> ${phase} (${schematicPhase})</p>
+            <p><strong>Độ mạnh pha:</strong> ${(phaseStrength * 100).toFixed(1)}%</p>
+            <p><strong>Vị trí trong TR:</strong> ${(positionInTR * 100).toFixed(1)}%</p>
+          </div>
+          <h4>Tín hiệu tiếp tục mua:</h4>
+          <ul>
+            <li><strong>Higher Highs & Higher Lows:</strong> Xu hướng tăng rõ ràng</li>
+            <li><strong>Volume Expansion:</strong> Khối lượng tăng theo giá</li>
+            <li><strong>Pullbacks nhẹ:</strong> Các đợt điều chỉnh ngắn</li>
+          </ul>
+          <h4>Điểm vào lệnh:</h4>
+          <ul>
+            <li>Mua khi pullback về support</li>
+            <li>Mua khi phá vỡ resistance mới</li>
+            <li>Giữ lệnh khi xu hướng tăng tiếp tục</li>
+          </ul>
+        `;
+      } else if (phase.includes('Markdown') || phase.includes('Giảm giá')) {
+        strategy = `
+          <h3>Chiến lược theo dõi - Tiếp tục bán (Markdown)</h3>
+          <div style="background: #fce4ec; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p><strong>Giai đoạn:</strong> ${phase} (${schematicPhase})</p>
+            <p><strong>Độ mạnh pha:</strong> ${(phaseStrength * 100).toFixed(1)}%</p>
+            <p><strong>Vị trí trong TR:</strong> ${(positionInTR * 100).toFixed(1)}%</p>
+          </div>
+          <h4>Tín hiệu tiếp tục bán:</h4>
+          <ul>
+            <li><strong>Lower Highs & Lower Lows:</strong> Xu hướng giảm rõ ràng</li>
+            <li><strong>Volume Expansion:</strong> Khối lượng tăng theo giá giảm</li>
+            <li><strong>Rallies yếu:</strong> Các đợt phục hồi ngắn</li>
+          </ul>
+          <h4>Điểm vào lệnh:</h4>
+          <ul>
+            <li>Bán khi rally về resistance</li>
+            <li>Bán khi phá vỡ support mới</li>
+            <li>Giữ lệnh khi xu hướng giảm tiếp tục</li>
+          </ul>
+        `;
+      } else {
+        strategy = `
+          <h3>Chiến lược theo dõi - Chờ tín hiệu</h3>
+          <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p><strong>Giai đoạn:</strong> ${phase} (${schematicPhase})</p>
+            <p><strong>Độ mạnh pha:</strong> ${(phaseStrength * 100).toFixed(1)}%</p>
+            <p><strong>Vị trí trong TR:</strong> ${(positionInTR * 100).toFixed(1)}%</p>
+          </div>
+          <h4>Hành động:</h4>
+          <ul>
+            <li>Chờ tín hiệu rõ ràng từ pha hiện tại</li>
+            <li>Theo dõi các Wyckoff events quan trọng</li>
+            <li>Chuẩn bị cho pha tiếp theo</li>
+          </ul>
+        `;
+      }
+      
+      document.getElementById('strategyContent').innerHTML = strategy;
+    }
+
+    // Hàm cập nhật nội dung lịch sử các pha Wyckoff
+    function updatePhaseHistoryContent() {
+      if (!phaseHistoryData || !Array.isArray(phaseHistoryData) || phaseHistoryData.length === 0) {
+        document.getElementById('phaseHistoryContent').innerHTML = '<div class="loading">Chưa có dữ liệu lịch sử pha</div>';
+        return;
+      }
+
+      // Sắp xếp theo ngày giảm dần (pha mới nhất ở trên)
+      const phases = phaseHistoryData.sort((a, b) => new Date(b.start_date) - new Date(a.start_date));
+      const displayPhases = showFullHistory ? phases : phases.slice(0, 5); // Hiển thị 5 pha mới nhất hoặc toàn bộ
+      
+      // Cập nhật thông tin
+      const totalPhases = phases.length;
+      const displayedCount = displayPhases.length;
+      document.getElementById('historyInfo').textContent = `Hiển thị ${displayedCount}/${totalPhases} pha gần nhất`;
+      
+      // Cập nhật nút toggle
+      const toggleBtn = document.getElementById('toggleHistoryBtn');
+      toggleBtn.textContent = showFullHistory ? 'Rút gọn lịch sử' : 'Mở rộng lịch sử';
+      toggleBtn.style.background = showFullHistory ? '#E74C3C' : '#27AE60';
+
+      const content = `
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; margin: 10px 0;">
+            <thead>
+              <tr style="background: #f8f9fa;">
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Ngày bắt đầu</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Ngày kết thúc</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Pha Wyckoff</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Giá bắt đầu</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Giá kết thúc</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Event Score</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Risk Level</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">TR Confidence</th>
+                <th style="padding: 12px; text-align: left; border: 1px solid #dee2e6; font-weight: bold;">Thời gian</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${displayPhases.map(phase => {
+                const startDate = new Date(phase.start_date).toLocaleDateString('vi-VN');
+                const endDate = phase.end_date ? new Date(phase.end_date).toLocaleDateString('vi-VN') : 'Đang diễn ra';
+                const duration = phase.duration_days ? `${phase.duration_days} ngày` : 'Đang diễn ra';
+                
+                // Màu sắc cho pha Wyckoff
+                let phaseColor = '#95A5A6'; // Mặc định
+                if (phase.phase) {
+                  if (phase.phase.includes('Accumulation') || phase.phase.includes('Tích lũy')) {
+                    phaseColor = '#27AE60'; // Xanh lá
+                  } else if (phase.phase.includes('Distribution') || phase.phase.includes('Phân phối')) {
+                    phaseColor = '#E74C3C'; // Đỏ
+                  } else if (phase.phase.includes('Markup') || phase.phase.includes('Tăng giá')) {
+                    phaseColor = '#3498DB'; // Xanh dương
+                  } else if (phase.phase.includes('Markdown') || phase.phase.includes('Giảm giá')) {
+                    phaseColor = '#F39C12'; // Cam
+                  }
+                }
+                
+                // Màu sắc cho Risk Level
+                let riskColor = '#95A5A6';
+                if (phase.end_risk_level) {
+                  if (phase.end_risk_level.includes('Low') || phase.end_risk_level.includes('Thấp')) {
+                    riskColor = '#27AE60';
+                  } else if (phase.end_risk_level.includes('Medium') || phase.end_risk_level.includes('Trung bình')) {
+                    riskColor = '#F39C12';
+                  } else if (phase.end_risk_level.includes('High') || phase.end_risk_level.includes('Cao')) {
+                    riskColor = '#E74C3C';
+                  }
+                }
+                
+                return `
+                  <tr style="background: ${phases.indexOf(phase) % 2 === 0 ? '#ffffff' : '#f8f9fa'};">
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${startDate}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${endDate}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">
+                      <span style="color: ${phaseColor}; font-weight: bold;">${phase.phase || 'N/A'}</span>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.start_price ? (phase.start_price / 1000).toFixed(2) : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.end_price ? (phase.end_price / 1000).toFixed(2) : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.end_event_score ? phase.end_event_score.toFixed(2) : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">
+                      <span style="color: ${riskColor}; font-weight: bold;">${phase.end_risk_level || 'N/A'}</span>
+                    </td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.tr_confidence ? (phase.tr_confidence * 100).toFixed(1) + '%' : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${duration}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        ${!showFullHistory && phases.length > 5 ? 
+          `<p style="text-align: center; margin-top: 15px; color: #666; font-style: italic;">
+            ... và ${phases.length - 5} pha cũ hơn. Nhấn "Mở rộng lịch sử" để xem toàn bộ.
+          </p>` : ''
+        }
+      `;
+      
+      document.getElementById('phaseHistoryContent').innerHTML = content;
+    }
+
+    // Hàm toggle hiển thị lịch sử
+    function togglePhaseHistory() {
+      showFullHistory = !showFullHistory;
+      updatePhaseHistoryContent();
+    }
+
+    // Navigation functions
+    function goToDashboard() {
+      window.location.href = 'dashboard.html';
+    }
+
+    // Event listeners
+    document.getElementById('symbolSelect').addEventListener('change', (e) => {
+      if (e.target.value) {
+        loadSymbolData(e.target.value);
+      }
+    });
+
+    document.getElementById('loadBtn').addEventListener('click', () => {
+      const symbol = document.getElementById('symbolSelect').value;
+      if (symbol) {
+        loadSymbolData(symbol);
+      }
+    });
+
+    // Time filter event listeners
+    document.getElementById('timeRange').addEventListener('change', toggleCustomDateRange);
+    
+    document.getElementById('applyFilterBtn').addEventListener('click', () => {
+      updateChartWithFilter();
+      updateSignalsContent(); // Cập nhật lại signals với dữ liệu đã lọc
+    });
+    
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      document.getElementById('timeRange').value = 'all';
+      document.getElementById('customDateRange').style.display = 'none';
+      filteredData = currentData ? currentData.analysisData : null;
+      updateChartWithFilter();
+      updateSignalsContent();
+    });
+
+    // Phase history event listener
+    document.getElementById('toggleHistoryBtn').addEventListener('click', togglePhaseHistory);
+
+    // Chart info panel update function
+    function updateChartInfoPanel(data, summary) {
+      if (!data || data.length === 0) return;
+      
+      // Tính toán thông tin
+      const prices = data.map(d => parseFloat(d.close)).filter(p => !isNaN(p));
+      const minPrice = Math.min(...prices);
+      const maxPrice = Math.max(...prices);
+      const avgPrice = prices.reduce((sum, price) => sum + price, 0) / prices.length;
+      
+      // Tính biến động (volatility)
+      const priceChanges = [];
+      for (let i = 1; i < prices.length; i++) {
+        const change = (prices[i] - prices[i-1]) / prices[i-1];
+        priceChanges.push(change);
+      }
+      const volatility = Math.sqrt(priceChanges.reduce((sum, change) => sum + change * change, 0) / priceChanges.length) * 100;
+      
+      // Đếm số sự kiện Wyckoff
+      let eventsCount = 0;
+      let scbcCount = 0, arCount = 0, stCount = 0, springCount = 0, sosCount = 0;
+      
+      data.forEach(row => {
+        if (parseFloat(row.sc_bc) > 0) { eventsCount++; scbcCount++; }
+        if (parseFloat(row.ar) > 0) { eventsCount++; arCount++; }
+        if (parseFloat(row.st) > 0) { eventsCount++; stCount++; }
+        if (parseFloat(row.spring_ut) > 0) { eventsCount++; springCount++; }
+        if (parseFloat(row.sos_sow) > 0) { eventsCount++; sosCount++; }
+      });
+      
+      // Tính phần trăm thay đổi giá
+      const priceChangePercent = ((maxPrice - minPrice) / minPrice) * 100;
+      
+      // Cập nhật UI với styling động
+      document.getElementById('tradingDaysInfo').innerHTML = `<span style="color: #2c3e50; font-weight: bold;">${data.length}</span> ngày`;
+      document.getElementById('priceRangeInfo').innerHTML = `<span style="color: #e74c3c;">${(minPrice/1000).toFixed(2)}</span> - <span style="color: #27ae60;">${(maxPrice/1000).toFixed(2)}</span> VND`;
+      document.getElementById('eventsCountInfo').innerHTML = `<span style="color: #8e44ad; font-weight: bold;">${eventsCount}</span> sự kiện`;
+      document.getElementById('trConfidenceInfo').innerHTML = `<span style="color: #f39c12; font-weight: bold;">${(summary.tr_confidence * 100).toFixed(1)}%</span>`;
+      document.getElementById('volatilityInfo').innerHTML = `<span style="color: #e67e22; font-weight: bold;">${volatility.toFixed(2)}%</span>`;
+      document.getElementById('avgPriceInfo').innerHTML = `<span style="color: #3498db; font-weight: bold;">${(avgPrice/1000).toFixed(2)}</span> VND`;
+    }
+
+    // Chart controls variables
+    let chartControlsVisible = false;
+    let currentTraces = [];
+    let currentLayout = null;
+    let currentConfig = null;
+
+    // Chart controls functions
+    function toggleChartControls() {
+      chartControlsVisible = !chartControlsVisible;
+      const panel = document.getElementById('chartControlsPanel');
+      const btn = document.getElementById('chartControlsBtn');
+      
+      if (chartControlsVisible) {
+        panel.style.display = 'block';
+        btn.innerHTML = '<span>✕</span><span>Đóng điều khiển</span>';
+        btn.style.background = '#e74c3c';
+      } else {
+        panel.style.display = 'none';
+        btn.innerHTML = '<span>☰</span><span>Điều khiển biểu đồ</span>';
+        btn.style.background = '#3498db';
+      }
+    }
+
+    function applyChartControls() {
+      console.log('applyChartControls called');
+      if (!currentTraces || currentTraces.length === 0) {
+        console.log('No currentTraces available');
+        return;
+      }
+      
+      console.log('Available traces:', currentTraces.map(t => t.name));
+      const visibleTraces = [];
+      
+      // Check which traces to show
+      if (document.getElementById('showPrice').checked) {
+        const priceTrace = currentTraces.find(t => t.name === 'Giá đóng cửa');
+        if (priceTrace) visibleTraces.push(priceTrace);
+      }
+      
+      if (document.getElementById('showSMA200').checked) {
+        const smaTrace = currentTraces.find(t => t.name === 'SMA200');
+        if (smaTrace) visibleTraces.push(smaTrace);
+      }
+      
+      if (document.getElementById('showTR').checked) {
+        const trLowTrace = currentTraces.find(t => t.name === 'TR Low');
+        const trHighTrace = currentTraces.find(t => t.name === 'TR High');
+        const trZoneTrace = currentTraces.find(t => t.name === 'TR Zone');
+        if (trLowTrace) visibleTraces.push(trLowTrace);
+        if (trHighTrace) visibleTraces.push(trHighTrace);
+        if (trZoneTrace) visibleTraces.push(trZoneTrace);
+      }
+      
+      if (document.getElementById('showVolume').checked) {
+        const volumeTrace = currentTraces.find(t => t.name === 'Khối lượng');
+        if (volumeTrace) visibleTraces.push(volumeTrace);
+      }
+      
+      if (document.getElementById('showSCBC').checked) {
+        const scbcTrace = currentTraces.find(t => t.name === 'SC/BC');
+        if (scbcTrace) visibleTraces.push(scbcTrace);
+      }
+      
+      if (document.getElementById('showAR').checked) {
+        const arTrace = currentTraces.find(t => t.name === 'AR');
+        if (arTrace) visibleTraces.push(arTrace);
+      }
+      
+      if (document.getElementById('showST').checked) {
+        const stTrace = currentTraces.find(t => t.name === 'ST');
+        if (stTrace) visibleTraces.push(stTrace);
+      }
+      
+      if (document.getElementById('showSpringUT').checked) {
+        const springTrace = currentTraces.find(t => t.name === 'Spring/UT');
+        if (springTrace) visibleTraces.push(springTrace);
+      }
+      
+      if (document.getElementById('showSOSSOW').checked) {
+        const sosTrace = currentTraces.find(t => t.name === 'SOS/SOW');
+        if (sosTrace) visibleTraces.push(sosTrace);
+      }
+      
+      console.log('Visible traces:', visibleTraces.map(t => t.name));
+      
+      // Update chart with visible traces
+      Plotly.newPlot('chart', visibleTraces, currentLayout, currentConfig);
+    }
+
+    function resetChartControls() {
+      // Reset all checkboxes to checked
+      document.getElementById('showPrice').checked = true;
+      document.getElementById('showSMA200').checked = true;
+      document.getElementById('showTR').checked = true;
+      document.getElementById('showVolume').checked = true;
+      document.getElementById('showSCBC').checked = true;
+      document.getElementById('showAR').checked = true;
+      document.getElementById('showST').checked = true;
+      document.getElementById('showSpringUT').checked = true;
+      document.getElementById('showSOSSOW').checked = true;
+      
+      // Show all traces
+      if (currentTraces && currentTraces.length > 0) {
+        Plotly.newPlot('chart', currentTraces, currentLayout, currentConfig);
+      }
+    }
+
+    // Chart controls event listeners
+    document.getElementById('chartControlsBtn').addEventListener('click', toggleChartControls);
+    document.getElementById('applyChartControls').addEventListener('click', applyChartControls);
+    document.getElementById('resetChartControls').addEventListener('click', resetChartControls);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await loadAvailableSymbols();
+        
+        // Check for symbol in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlSymbol = urlParams.get('symbol');
+        if (urlSymbol) {
+          document.getElementById('symbolSelect').value = urlSymbol;
+          await loadSymbolData(urlSymbol);
+        } else if (availableSymbols.length > 0) {
+          // Load first symbol by default
+          const firstSymbol = availableSymbols[0];
+          document.getElementById('symbolSelect').value = firstSymbol;
+          await loadSymbolData(firstSymbol);
+        }
+      } catch (error) {
+        console.error('Initialization error:', error);
+        document.getElementById('statusContent').innerHTML = '<div class="error">Lỗi khởi tạo: ' + error.message + '</div>';
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,120 @@
+{
+  "symbol": "DXS",
+  "current_price": 12300.0,
+  "trading_range": {
+    "low": 11050.0,
+    "high": 13850.0,
+    "confidence": 0.4952757624457832
+  },
+  "position_in_tr": 0.44642857142857145,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.5266666666666666,
+  "phase_classification": null,
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.24,
+    "risk_amount": 1250.0,
+    "reward_amount": 1550.0,
+    "stop_loss": 11050.0,
+    "price_target": 13850.0,
+    "confidence": 0.4034948162111215
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-04 00:00:00",
+      "type": "Spring/UT",
+      "score": 3.1666666666666665,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-04 00:00:00",
+      "type": "ST",
+      "score": 3.1666666666666665,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-05 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-05 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-04 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-04 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-06 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-06 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.7,
+      "priority": "medium"
+    },
+    {
+      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "confidence": 0.8,
+      "priority": "medium"
+    },
+    {
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-09-04 00:00:00 (score: 3.17)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

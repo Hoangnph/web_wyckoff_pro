@@ -1,0 +1,132 @@
+{
+  "symbol": "KOS",
+  "current_price": 38400.0,
+  "trading_range": {
+    "low": 36850.0,
+    "high": 38900.0,
+    "confidence": 0.5967717374667572
+  },
+  "position_in_tr": 0.7560975609756098,
+  "wyckoff_phase": "Distribution (Phân phối)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Distribution Phase A - Initial buying pressure"
+  },
+  "phase_strength": 0.5,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 3.7668706789750455,
+    "risk_amount": 4171.5,
+    "reward_amount": 15713.501037344402,
+    "stop_loss": 42571.5,
+    "price_target": 22686.498962655598,
+    "confidence": 0.85
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "Spring/UT",
+      "score": 3.433333333333333,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "ST",
+      "score": 3.433333333333333,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "SC/BC",
+      "score": 3.433333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-31 00:00:00",
+      "type": "Spring/UT",
+      "score": 3.033333333333333,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-07-31 00:00:00",
+      "type": "ST",
+      "score": 3.033333333333333,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-07-31 00:00:00",
+      "type": "SC/BC",
+      "score": 3.033333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.433333333333333,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "SC/BC",
+      "score": 2.433333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-27 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.433333333333333,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-27 00:00:00",
+      "type": "SC/BC",
+      "score": 2.433333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Smart money đang phân phối",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Cảnh giác Upthrust/UTAD gần TR High",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Chuẩn bị cho SOW breakdown và chuyển sang Markdown",
+      "confidence": 0.8,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss trên TR High",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-08-26 00:00:00 (score: 3.43)",
+    "Chờ Upthrust pattern tại TR High",
+    "Theo dõi volume decline khi test TR boundaries",
+    "Xác nhận SOW breakdown dưới TR Low"
+  ],
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+}

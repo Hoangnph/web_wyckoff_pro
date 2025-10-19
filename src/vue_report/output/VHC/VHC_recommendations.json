@@ -1,0 +1,96 @@
+{
+  "symbol": "VHC",
+  "current_price": 54400.0,
+  "trading_range": {
+    "low": 45420.8,
+    "high": 64072.32,
+    "confidence": 0.4995097861629524
+  },
+  "position_in_tr": 0.4814192087293689,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.5,
+  "phase_classification": null,
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.0771917320028515,
+    "risk_amount": 8979.199999999997,
+    "reward_amount": 9672.32,
+    "stop_loss": 45420.8,
+    "price_target": 64072.32,
+    "confidence": 0.85
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-13 00:00:00",
+      "type": "SC/BC",
+      "score": 0.8,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-15 00:00:00",
+      "type": "SC/BC",
+      "score": 0.8,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-06 00:00:00",
+      "type": "SC/BC",
+      "score": 0.7333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-25 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-29 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.5800000000000001,
+      "priority": "medium"
+    },
+    {
+      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "confidence": 0.6799999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 0.8800000000000001,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SC/BC ngày 2025-08-13 00:00:00 (score: 0.80)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

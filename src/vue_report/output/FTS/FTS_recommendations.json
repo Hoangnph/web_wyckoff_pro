@@ -1,0 +1,125 @@
+{
+  "symbol": "FTS",
+  "current_price": 34350.0,
+  "trading_range": {
+    "low": 41050.0,
+    "high": 45100.0,
+    "confidence": 0.35874664029448894
+  },
+  "position_in_tr": -1.654320987654321,
+  "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.5466666666666667,
+  "phase_classification": null,
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.5473175762392934,
+    "risk_amount": 11652.0,
+    "reward_amount": -6377.344398340247,
+    "stop_loss": 46002.0,
+    "price_target": 40727.34439834025,
+    "confidence": 0.1918838174273859
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-04 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-04 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-06 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-06 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "ST",
+      "score": 1.6666666666666665,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-22 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-24 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-25 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Xu hướng giảm đã được xác lập sau SOW breakdown",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Tránh mua, xem xét bán/hedge",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Chờ Spring + Test thành công để cân nhắc mua lại",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss trên TR High hoặc resistance gần nhất",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-08-04 00:00:00 (score: 2.77)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
+}

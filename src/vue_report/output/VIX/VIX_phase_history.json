@@ -1,0 +1,134 @@
+[
+  {
+    "phase": "Markdown (Giảm giá)",
+    "start_date": "2020-01-02",
+    "end_date": "2025-07-25",
+    "duration_days": 2031,
+    "start_price": 1479.1284810256,
+    "end_price": 22500.0,
+    "end_event_score": 1.4666666666666666,
+    "end_risk_level": "Trung bình - Xu hướng đã xác lập",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Accumulation (Tích lũy)",
+    "start_date": "2025-07-25",
+    "end_date": "2025-08-11",
+    "duration_days": 17,
+    "start_price": 24050.0,
+    "end_price": 28500.0,
+    "end_event_score": 0.0,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Trading Range (Giao dịch)",
+    "start_date": "2025-08-11",
+    "end_date": "2025-08-18",
+    "duration_days": 7,
+    "start_price": 29250.0,
+    "end_price": 34700.0,
+    "end_event_score": 0.26666666666666666,
+    "end_risk_level": "Trung bình - Chờ confirmation",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Distribution (Phân phối)",
+    "start_date": "2025-08-18",
+    "end_date": "2025-08-21",
+    "duration_days": 3,
+    "start_price": 37000.0,
+    "end_price": 36500.0,
+    "end_event_score": 0.26666666666666666,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Trading Range (Giao dịch)",
+    "start_date": "2025-08-21",
+    "end_date": "2025-08-27",
+    "duration_days": 6,
+    "start_price": 35000.0,
+    "end_price": 34850.0,
+    "end_event_score": 0.9333333333333333,
+    "end_risk_level": "Trung bình - Chờ confirmation",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Distribution (Phân phối)",
+    "start_date": "2025-08-27",
+    "end_date": "2025-09-08",
+    "duration_days": 12,
+    "start_price": 36850.0,
+    "end_price": 36000.0,
+    "end_event_score": 0.26666666666666666,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Trading Range (Giao dịch)",
+    "start_date": "2025-09-08",
+    "end_date": "2025-09-09",
+    "duration_days": 1,
+    "start_price": 33500.0,
+    "end_price": 33500.0,
+    "end_event_score": 0.7333333333333333,
+    "end_risk_level": "Trung bình - Chờ confirmation",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Distribution (Phân phối)",
+    "start_date": "2025-09-09",
+    "end_date": "2025-09-11",
+    "duration_days": 2,
+    "start_price": 35500.0,
+    "end_price": 35800.0,
+    "end_event_score": 0.0,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Trading Range (Giao dịch)",
+    "start_date": "2025-09-11",
+    "end_date": "2025-09-15",
+    "duration_days": 4,
+    "start_price": 34800.0,
+    "end_price": 35000.0,
+    "end_event_score": 0.0,
+    "end_risk_level": "Trung bình - Chờ confirmation",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Distribution (Phân phối)",
+    "start_date": "2025-09-15",
+    "end_date": "2025-09-19",
+    "duration_days": 4,
+    "start_price": 37450.0,
+    "end_price": 37000.0,
+    "end_event_score": 0.0,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Trading Range (Giao dịch)",
+    "start_date": "2025-09-19",
+    "end_date": "2025-09-22",
+    "duration_days": 3,
+    "start_price": 35200.0,
+    "end_price": 35200.0,
+    "end_event_score": 0.26666666666666666,
+    "end_risk_level": "Trung bình - Chờ confirmation",
+    "tr_confidence": 0.4998920677529085
+  },
+  {
+    "phase": "Distribution (Phân phối)",
+    "start_date": "2025-09-22",
+    "end_date": "2025-10-17",
+    "duration_days": 25,
+    "start_price": 36150.0,
+    "end_price": 38400.0,
+    "end_event_score": 0.26666666666666666,
+    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+    "tr_confidence": 0.4998920677529085
+  }
+]

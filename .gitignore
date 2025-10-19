@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Test files
+test_*.html
+debug_*.html
+*_debug.html
+*_test.html
+simple_*.html
+working_*.html
+final_*.html
+
+# Output directories (keep structure but ignore large files)
+output/*.csv
+output/*.json
+output/*/analysis.csv
+output/*/recommendations.json
+output/*/summary.json
+output/*/phase_history.json
+
+# Keep output structure but ignore content
+!output/
+!output/*/
+!output/*/.gitkeep
+
+# Input data (too large for git)
+input/*.csv
+
+# Keep input structure
+!input/
+!input/.gitkeep

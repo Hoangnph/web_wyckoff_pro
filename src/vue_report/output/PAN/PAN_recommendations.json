@@ -1,0 +1,134 @@
+{
+  "symbol": "PAN",
+  "current_price": 31850.0,
+  "trading_range": {
+    "low": 29857.62,
+    "high": 32025.5,
+    "confidence": 0.8179734556479747
+  },
+  "position_in_tr": 0.919045334612617,
+  "wyckoff_phase": "Distribution (Phân phối)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Distribution Phase A - Initial buying pressure"
+  },
+  "phase_strength": 0.7,
+  "phase_classification": {
+    "type": "re-distribution",
+    "confidence": 0.14649681528662423,
+    "context": "Secondary distribution during Markdown phase",
+    "factors": [
+      "Previous low: 25324.78",
+      "TR low: 29857.62",
+      "Gap: 14.6%"
+    ]
+  },
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.0258111770679323,
+    "risk_amount": 2389.0,
+    "reward_amount": 2450.6629020152905,
+    "stop_loss": 34239.0,
+    "price_target": 29399.33709798471,
+    "confidence": 0.2839888811674774
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-10-06 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-10-06 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-10-02 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-10-02 00:00:00",
+      "type": "ST",
+      "score": 2.7,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-29 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-29 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-10-03 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-10-03 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.2333333333333334,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "SC/BC",
+      "score": 2.2333333333333334,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Smart money đang phân phối",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Cảnh giác Upthrust/UTAD gần TR High",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Chuẩn bị cho SOW breakdown và chuyển sang Markdown",
+      "confidence": 0.8,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss trên TR High",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-10-06 00:00:00 (score: 2.77)",
+    "Chờ Upthrust pattern tại TR High",
+    "Theo dõi volume decline khi test TR boundaries",
+    "Xác nhận SOW breakdown dưới TR Low"
+  ],
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+}

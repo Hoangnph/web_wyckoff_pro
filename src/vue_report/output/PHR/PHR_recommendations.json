@@ -1,0 +1,66 @@
+{
+  "symbol": "PHR",
+  "current_price": 52300.0,
+  "trading_range": {
+    "low": 39877.77,
+    "high": 66772.08,
+    "confidence": 0.4999730484251782
+  },
+  "position_in_tr": 0.4618906378338021,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.5266666666666666,
+  "phase_classification": null,
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.1650146551786593,
+    "risk_amount": 12422.230000000003,
+    "reward_amount": 14472.080000000002,
+    "stop_loss": 39877.77,
+    "price_target": 66772.08,
+    "confidence": 0.8579999999999999
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-11 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.5533333333333333,
+      "priority": "medium"
+    },
+    {
+      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "confidence": 0.6533333333333333,
+      "priority": "medium"
+    },
+    {
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 0.8533333333333334,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SC/BC ngày 2025-09-11 00:00:00 (score: 0.53)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

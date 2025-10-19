@@ -1,0 +1,132 @@
+{
+  "symbol": "VRE",
+  "current_price": 41000.0,
+  "trading_range": {
+    "low": 41000.0,
+    "high": 45200.0,
+    "confidence": 0.4519193121934947
+  },
+  "position_in_tr": 0.0,
+  "wyckoff_phase": "Accumulation (Tích lũy)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Accumulation Phase A - Initial selling pressure"
+  },
+  "phase_strength": 0.6933333333333334,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 0.3130379942208134,
+    "risk_amount": 13428.5,
+    "reward_amount": 4203.630705394193,
+    "stop_loss": 27571.5,
+    "price_target": 45203.63070539419,
+    "confidence": 0.20830255878284923
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+  },
+  "recent_signals": [
+    {
+      "date": "2025-10-07 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.0666666666666664,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-09-18 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.9333333333333333,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-09-18 00:00:00",
+      "type": "SC/BC",
+      "score": 1.9333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-10-02 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.9333333333333333,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-10-02 00:00:00",
+      "type": "SC/BC",
+      "score": 1.9333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-19 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.8666666666666665,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.7333333333333334,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SC/BC",
+      "score": 1.7333333333333334,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-04 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Smart money đang tích lũy",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại Spring + Test thành công",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi SOS breakout qua TR High để xác nhận chuyển sang Markup",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss dưới Spring low",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SOS/SOW ngày 2025-10-07 00:00:00 (score: 2.07)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+}

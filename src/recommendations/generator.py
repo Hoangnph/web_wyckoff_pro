@@ -1676,7 +1676,7 @@ def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: 
         risk_reward = calculate_risk_reward_ratio(df, wyckoff_phase, tr_low, tr_high, current_price)
         
         # Comprehensive risk assessment
-        risk_assessment = assess_risk_level(df, wyckoff_phase, latest, vnindex_df)
+        risk_assessment = assess_risk_level(wyckoff_phase, tr_confidence, float(latest.get('event_score', 0)))
         
         # Generate signals analysis
         recent_signals = analyze_recent_signals(df)
@@ -1702,11 +1702,11 @@ def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: 
             "market_correlation": market_correlation,
             "market_divergence": market_divergence,
             "risk_reward": risk_reward,
-            "risk_assessment": risk_assessment,
+            "risk_assessment": {"risk_level": risk_assessment},
             "recent_signals": recent_signals,
             "recommendations": generate_phase_recommendations(wyckoff_phase, position_in_tr, recent_signals),
             "next_steps": generate_next_steps(wyckoff_phase, position_in_tr, recent_signals),
-            "risk_level": risk_assessment['risk_level']  # Backward compatibility
+            "risk_level": risk_assessment  # Backward compatibility
         }
         
         # Validate output schema
@@ -1862,6 +1862,105 @@ def generate_next_steps(phase: str, position_in_tr: float, recent_signals: List[
         ])
     
     return steps
+
+
+def identify_wyckoff_schematic_phase(df: pd.DataFrame, phase: str, tr_low: float, tr_high: float) -> Dict[str, Any]:
+    """
+    Identify Wyckoff Schematic Phase (A, B, C, D, E).
+    
+    Args:
+        df: Analysis dataframe
+        phase: Current Wyckoff phase
+        tr_low: Trading range low
+        tr_high: Trading range high
+        
+    Returns:
+        Dictionary with schematic phase info
+    """
+    try:
+        if df.empty:
+            return {'schematic_phase': 'Unknown', 'description': 'No data available'}
+        
+        latest = df.iloc[-1]
+        current_price = latest['close']
+        
+        # Simple schematic mapping
+        if phase.startswith('Accumulation'):
+            return {
+                'schematic_phase': 'Phase A',
+                'description': 'Accumulation Phase A - Initial selling pressure'
+            }
+        elif phase.startswith('Distribution'):
+            return {
+                'schematic_phase': 'Phase A',
+                'description': 'Distribution Phase A - Initial buying pressure'
+            }
+        elif phase.startswith('Markup'):
+            return {
+                'schematic_phase': 'Phase C',
+                'description': 'Markup Phase C - Uptrend continuation'
+            }
+        elif phase.startswith('Markdown'):
+            return {
+                'schematic_phase': 'Phase C',
+                'description': 'Markdown Phase C - Downtrend continuation'
+            }
+        else:
+            return {
+                'schematic_phase': 'Phase B',
+                'description': 'Transition Phase B - Consolidation'
+            }
+            
+    except Exception as e:
+        logger.error(f"Error identifying schematic phase: {e}")
+        return {'schematic_phase': 'Unknown', 'description': 'Error occurred'}
+
+
+def determine_wyckoff_phase(df: pd.DataFrame, summary: Dict[str, Any], latest: pd.Series) -> str:
+    """
+    Determine Wyckoff phase based on current market conditions.
+    
+    Args:
+        df: Analysis dataframe
+        summary: Summary statistics
+        latest: Latest row data
+        
+    Returns:
+        Wyckoff phase string
+    """
+    try:
+        if df.empty:
+            return "Chưa xác định"
+        
+        tr_low = summary.get('tr_low', 0)
+        tr_high = summary.get('tr_high', 0)
+        current_price = latest['close']
+        
+        if tr_low == 0 or tr_high == 0:
+            return "Chưa xác định"
+        
+        # Calculate position in TR
+        tr_width = max(tr_high - tr_low, 1e-6)
+        position_in_tr = (current_price - tr_low) / tr_width
+        
+        # Get recent signals
+        recent_signals = analyze_recent_signals(df)
+        
+        # Simple phase determination logic
+        if current_price > tr_high:
+            return "Markup (Tăng giá)"
+        elif current_price < tr_low:
+            return "Markdown (Giảm giá)"
+        elif position_in_tr < 0.3:
+            return "Accumulation (Tích lũy)"
+        elif position_in_tr > 0.7:
+            return "Distribution (Phân phối)"
+        else:
+            return "Trading Range (Giao dịch)"
+            
+    except Exception as e:
+        logger.error(f"Error determining Wyckoff phase: {e}")
+        return "Chưa xác định"
 
 
 def assess_risk_level(phase: str, tr_confidence: float, event_score: float) -> str:

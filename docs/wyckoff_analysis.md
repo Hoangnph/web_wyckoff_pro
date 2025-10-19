@@ -1,10 +1,11 @@
-## Wyckoff Analysis - Architecture and Workflow
+## Wyckoff Analysis - Enhanced Architecture and Workflow
 
 ### Goals
-- Provide a reproducible, rule-based Wyckoff analysis pipeline for daily OHLCV data.
-- Generate Trading Range (TR) candidates, score Wyckoff events, apply regime filters, and output a concise report.
-- Support batch processing of multiple stocks with parallel analysis.
+- Provide a comprehensive, rule-based Wyckoff analysis pipeline for daily OHLCV data.
+- Generate Trading Range (TR) candidates, score Wyckoff events, apply regime filters, and output detailed analysis.
+- Support batch processing of multiple stocks with parallel analysis and phase history tracking.
 - Provide interactive web dashboard for viewing all analyzed stocks and their Wyckoff phases.
+- Implement advanced Wyckoff analysis features including schematic phase mapping, risk assessment, and market correlation.
 
 ### Directory Structure
 ```
@@ -28,29 +29,66 @@ src/
     pdf_generator.js        # PDF export functionality
 ```
 
-### Workflow
-1. Load CSV (date, open, high, low, close, volume) and validate schema.
-2. Add engineered features (spread, body, volatility and volume metrics).
-3. Detect Trading Range (TR) candidates with simple climax → AR heuristics.
-4. Score Wyckoff events (SC/BC, AR, ST, Spring/UTAD, SOS/SOW) with rule-based metrics.
-5. Apply filters (market regime via SMA200, volatility guard via ATR%).
-6. Generate detailed recommendations with confidence scores and phase analysis.
-7. Produce report (CSV/JSON) with current phase hints and TR boundaries.
+### Enhanced Workflow
+1. **Data Loading & Validation**: Load CSV (date, open, high, low, close, volume) and validate schema with automatic sanitization.
+2. **Feature Engineering**: Add comprehensive features (spread, body, volatility, volume metrics, ATR, SMA200).
+3. **Trading Range Detection**: Detect TR candidates with advanced climax → AR heuristics and validation.
+4. **Wyckoff Event Scoring**: Score events (SC/BC, AR, ST, Spring/UTAD, SOS/SOW) with rule-based metrics.
+5. **Advanced Analysis**: 
+   - Phase strength calculation
+   - Accumulation/Distribution classification
+   - Market correlation with VN-Index
+   - Risk/Reward ratio calculation
+6. **Regime Filtering**: Apply filters (market regime via SMA200, volatility guard via ATR%).
+7. **Enhanced Recommendations**: Generate detailed recommendations with confidence scores, phase analysis, and actionable steps.
+8. **Phase History Tracking**: Generate historical phase transitions with backend-driven analysis.
+9. **Output Generation**: Produce comprehensive reports (CSV/JSON) with current phase, TR boundaries, and phase history.
 
 ### Scripts
 
 #### Single Stock Analysis
 - `python -m src.cli.run --input <csv> --symbol <ticker> --outdir output/`
   - Reads input CSV
-  - Runs full pipeline
+  - Runs full enhanced pipeline
   - Writes: `{SYMBOL}_analysis.csv`, `{SYMBOL}_summary.json`, `{SYMBOL}_recommendations.json` into `output/{SYMBOL}/`
 
-#### Batch Processing (NEW)
-- `python -m src.cli.batch_run --input <input_dir> --output <output_dir> [--workers N]`
+#### Batch Processing (Enhanced)
+- `python -m src.cli.batch_run --input-dir <input_dir> --output-dir <output_dir> [--workers N]`
   - Processes all CSV files in input directory in parallel
-  - Uses multiprocessing for faster analysis
+  - Generates comprehensive phase history for each stock
+  - Creates dashboard data for web interface
+  - Supports VN-Index correlation analysis
   - Generates `dashboard_data.json` with summary of all stocks
   - Example: `python -m src.cli.batch_run --input input --output output --workers 8`
+
+### New Features (Phase 1A-1J Implementation)
+
+#### Enhanced Wyckoff Analysis
+- **Phase Strength Calculation**: Quantifies the strength of current Wyckoff phase (0-1 scale)
+- **Schematic Phase Mapping**: Identifies Wyckoff Schematic Phases (A, B, C, D, E)
+- **Phase Classification**: Distinguishes between Initial vs Re-accumulation/Distribution
+- **Market Correlation**: Analyzes correlation with VN-Index for market context
+- **Risk/Reward Analysis**: Calculates R/R ratios with price targets and stop losses
+
+#### Advanced Event Detection
+- **Volume Analysis**: Detects volume climax and dry-up patterns
+- **Effort vs Result**: Calculates EVR ratios for volume-price analysis
+- **Price Momentum**: Uses linear regression for trend strength
+- **Trading Range Validation**: Enhanced TR validation with boundary tests
+- **Wyckoff Event Detection**: PS, LPS, BU, ST detection with validation
+
+#### Backend-Driven Frontend
+- **Phase History**: Backend-generated historical phase transitions
+- **Enhanced Recommendations**: Structured recommendations with confidence scores
+- **Risk Assessment**: Comprehensive risk level evaluation
+- **Market Regime Analysis**: Risk-on/off and volatility regime detection
+
+#### Web Interface Enhancements
+- **Interactive Dashboard**: Vue.js dashboard with filtering, sorting, and search
+- **Navigation**: Back/forward navigation between stocks
+- **URL Parameters**: Direct linking to specific stock analysis
+- **PDF Export**: Enhanced PDF generation with charts and comprehensive data
+- **Responsive Design**: Mobile-friendly interface with sticky headers
 
 ### Usage
 
@@ -79,27 +117,50 @@ src/
    - Create individual directories for each stock in `output/{SYMBOL}/`
    - Generate `output/dashboard_data.json` with summary of all stocks
 
-#### Web Dashboard (NEW)
-1. Start HTTP server: `python -m http.server 8081`
-2. Access dashboard: `http://localhost:8081/src/vue_report/dashboard.html`
-3. Features:
-   - View all analyzed stocks in a table
-   - Filter by Wyckoff phase (Accumulation, Distribution, Markup, Markdown, Trading Range)
-   - Sort by symbol, phase, price, event score, risk level, TR confidence
-   - Search by symbol name
-   - Click any row to view detailed analysis
-   - Color-coded phases and risk levels
+#### Web Interface Usage
 
-#### Individual Stock Analysis Page
-1. Access: `http://localhost:8081/src/vue_report/index.html`
-2. Features:
-   - Select stock from dropdown or enter manually
-   - Interactive Plotly chart with Wyckoff events
-   - Detailed phase analysis and recommendations
-   - Recent signals table with filtering
-   - PDF export functionality
-   - Navigation: Back to Dashboard, Previous/Next stock
-   - URL parameter support: `?symbol=DIG`
+**Starting the Server:**
+1. Navigate to project directory: `cd /path/to/wyckoff_analystis`
+2. Start HTTP server: `python -m http.server 8080 --directory src/vue_report`
+3. Access via browser: `http://localhost:8080`
+
+**Dashboard Overview:**
+- URL: `http://localhost:8080/dashboard.html`
+- Features:
+  - View all analyzed stocks in a comprehensive table
+  - Filter by Wyckoff phase (Accumulation, Distribution, Markup, Markdown, Trading Range, Transition)
+  - Sort by symbol, phase, price, event score, risk level, TR confidence
+  - Search by symbol name
+  - Click "Xem chi tiết" to view individual stock analysis
+  - Color-coded phases and risk levels with tooltips
+  - Summary statistics showing phase distribution
+
+**Individual Stock Analysis:**
+- URL: `http://localhost:8080/index.html?symbol=ACB`
+- Features:
+  - Select stock from dropdown or enter manually
+  - Interactive Plotly chart with price data and TR boundaries
+  - Comprehensive sections:
+    - Trạng thái & Định hướng (Status & Direction)
+    - Trading Range (TR) information
+    - Lịch sử các pha Wyckoff (Wyckoff Phase History)
+    - Tín hiệu gần đây (Recent Signals)
+    - Kết luận xu hướng & Hành động hiện tại (Trend Conclusion & Current Action)
+    - Chiến lược theo dõi (Watch Strategy)
+  - Navigation: Back to Dashboard, Previous/Next stock
+  - PDF export via browser print function
+  - URL parameter support for direct access
+
+**Data Requirements:**
+- Ensure batch analysis has been completed: `python -m src.cli.batch_run --input-dir input/ --output-dir output/`
+- Copy output data to web directory: `cp -r output/* src/vue_report/output/`
+- All stock data files must be present in `src/vue_report/output/`
+
+**Troubleshooting:**
+- If dashboard shows no data: Check that `dashboard_data.json` exists in `src/vue_report/output/`
+- If individual stock page fails to load: Verify stock data files exist in `src/vue_report/output/{SYMBOL}/`
+- If charts don't render: Ensure Plotly.js CDN is accessible
+- For PDF export issues: Use browser's print function (Ctrl+P / Cmd+P)
 
 ### Adapting for Other Tickers
 - Provide any CSV with `date,open,high,low,close,volume` headers.
