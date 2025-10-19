@@ -779,6 +779,564 @@ def calculate_price_target_horizontal_count(
         }
 
 
+# ============================================================================
+# PHASE 1C: ADVANCED ANALYSIS
+# ============================================================================
+
+def calculate_phase_strength(df: pd.DataFrame, phase: str, latest: pd.Series) -> float:
+    """
+    Calculate Wyckoff phase strength (0-1 scale).
+    
+    Phase strength indicates how well the current phase aligns with Wyckoff principles:
+    - Event Score: Higher event scores indicate stronger phase signals
+    - Volume Pattern: Volume should support the phase (bullish for Accumulation/Markup)
+    - Effort vs Result: EVR should be appropriate for the phase
+    - Position in TR: Position should align with phase expectations
+    
+    Args:
+        df: DataFrame with OHLCV data
+        phase: Current Wyckoff phase
+        latest: Latest row data (pd.Series)
+        
+    Returns:
+        Phase strength (0.0-1.0)
+        
+    Example:
+        >>> strength = calculate_phase_strength(df, "Accumulation (Tích lũy)", latest_row)
+        >>> print(f"Phase strength: {strength:.2f}")
+    """
+    try:
+        strength = 0.5  # Base strength
+        
+        # Event Score contribution (0-0.3)
+        event_score = latest.get('event_score', 0)
+        strength += min(0.3, event_score * 0.1)
+        
+        # Volume pattern analysis
+        vol_pattern = analyze_volume_pattern(df)
+        
+        # Volume bias should align with phase
+        if phase.startswith('Accumulation') or phase.startswith('Markup'):
+            if vol_pattern['bias'] == 'bullish':
+                strength += 0.2
+            elif vol_pattern['bias'] == 'bearish':
+                strength -= 0.1
+        elif phase.startswith('Distribution') or phase.startswith('Markdown'):
+            if vol_pattern['bias'] == 'bearish':
+                strength += 0.2
+            elif vol_pattern['bias'] == 'bullish':
+                strength -= 0.1
+        
+        # EVR analysis
+        evr = calculate_effort_vs_result(df)
+        if phase.startswith('Accumulation') and evr > 1.5:
+            strength += 0.1  # High effort, low result = accumulation
+        elif phase.startswith('Markup') and evr < 1.2:
+            strength += 0.1  # Low effort, high result = markup
+        
+        # Volume climax/dry-up signals
+        if vol_pattern['has_climax']:
+            if phase.startswith('Accumulation') or phase.startswith('Distribution'):
+                strength += 0.1  # Climax expected in TR phases
+        if vol_pattern['has_dryup']:
+            if phase.startswith('Accumulation'):
+                strength += 0.1  # Dry-up before breakout
+        
+        # Ensure strength is within bounds
+        strength = max(0.0, min(1.0, strength))
+        
+        logger.debug(f"Phase strength calculated: {strength:.2f} for {phase}")
+        
+        return float(strength)
+        
+    except Exception as e:
+        logger.error(f"Error calculating phase strength: {e}")
+        return 0.5  # Safe default
+
+
+def classify_accumulation_type(df: pd.DataFrame, tr_low: float, tr_high: float) -> Dict[str, Any]:
+    """
+    Classify Accumulation phase type (Initial vs Re-accumulation).
+    
+    Wyckoff distinguishes between:
+    - Initial Accumulation: First accumulation after Markdown
+    - Re-accumulation: Secondary accumulation during Markup
+    
+    Args:
+        df: DataFrame with OHLCV data
+        tr_low: Trading Range low price
+        tr_high: Trading Range high price
+        
+    Returns:
+        Dict containing:
+        - type: 'initial' or 're-accumulation'
+        - confidence: Classification confidence (0-1)
+        - context: Market context description
+        - factors: Contributing factors
+        
+    Example:
+        >>> acc_type = classify_accumulation_type(df, 100, 120)
+        >>> print(f"Accumulation type: {acc_type['type']}")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {
+                'type': 'unknown',
+                'confidence': 0.0,
+                'context': 'Invalid TR',
+                'factors': ['Invalid TR values']
+            }
+        
+        # Look for previous Markup phase (indicates Re-accumulation)
+        recent_data = df.tail(100)  # Look back 100 days
+        
+        # Check for previous high above current TR
+        prev_high = recent_data['high'].max()
+        tr_mid = (tr_high + tr_low) / 2
+        
+        # If previous high is significantly above TR, likely Re-accumulation
+        if prev_high > tr_high * 1.15:  # 15% above TR high
+            confidence = min(0.9, (prev_high - tr_high) / tr_mid)
+            
+            return {
+                'type': 're-accumulation',
+                'confidence': float(confidence),
+                'context': 'Secondary accumulation during Markup phase',
+                'factors': [
+                    f'Previous high: {prev_high:.2f}',
+                    f'TR high: {tr_high:.2f}',
+                    f'Gap: {((prev_high - tr_high) / tr_mid * 100):.1f}%'
+                ]
+            }
+        
+        # Check for recent Markdown phase (indicates Initial Accumulation)
+        # Look for significant decline before current TR
+        if len(recent_data) >= 50:
+            early_data = recent_data.head(50)
+            late_data = recent_data.tail(20)
+            
+            early_avg = early_data['close'].mean()
+            late_avg = late_data['close'].mean()
+            
+            decline_pct = (early_avg - late_avg) / early_avg * 100
+            
+            if decline_pct > 20:  # 20% decline suggests Initial Accumulation
+                confidence = min(0.9, decline_pct / 50)  # Normalize to 50% decline
+                
+                return {
+                    'type': 'initial',
+                    'confidence': float(confidence),
+                    'context': 'First accumulation after significant decline',
+                    'factors': [
+                        f'Decline: {decline_pct:.1f}%',
+                        f'Early avg: {early_avg:.2f}',
+                        f'Late avg: {late_avg:.2f}'
+                    ]
+                }
+        
+        # Default to Initial if unclear
+        return {
+            'type': 'initial',
+            'confidence': 0.5,
+            'context': 'Unclear classification, defaulting to initial',
+            'factors': ['Insufficient data for clear classification']
+        }
+        
+    except Exception as e:
+        logger.error(f"Error classifying accumulation type: {e}")
+        return {
+            'type': 'unknown',
+            'confidence': 0.0,
+            'context': f'Error: {str(e)}',
+            'factors': [f'Error: {str(e)}']
+        }
+
+
+def classify_distribution_type(df: pd.DataFrame, tr_low: float, tr_high: float) -> Dict[str, Any]:
+    """
+    Classify Distribution phase type (Initial vs Re-distribution).
+    
+    Wyckoff distinguishes between:
+    - Initial Distribution: First distribution after Markup
+    - Re-distribution: Secondary distribution during Markdown
+    
+    Args:
+        df: DataFrame with OHLCV data
+        tr_low: Trading Range low price
+        tr_high: Trading Range high price
+        
+    Returns:
+        Dict containing:
+        - type: 'initial' or 're-distribution'
+        - confidence: Classification confidence (0-1)
+        - context: Market context description
+        - factors: Contributing factors
+        
+    Example:
+        >>> dist_type = classify_distribution_type(df, 100, 120)
+        >>> print(f"Distribution type: {dist_type['type']}")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {
+                'type': 'unknown',
+                'confidence': 0.0,
+                'context': 'Invalid TR',
+                'factors': ['Invalid TR values']
+            }
+        
+        # Look for previous Markdown phase (indicates Re-distribution)
+        recent_data = df.tail(100)  # Look back 100 days
+        
+        # Check for previous low below current TR
+        prev_low = recent_data['low'].min()
+        tr_mid = (tr_high + tr_low) / 2
+        
+        # If previous low is significantly below TR, likely Re-distribution
+        if prev_low < tr_low * 0.85:  # 15% below TR low
+            confidence = min(0.9, (tr_low - prev_low) / tr_mid)
+            
+            return {
+                'type': 're-distribution',
+                'confidence': float(confidence),
+                'context': 'Secondary distribution during Markdown phase',
+                'factors': [
+                    f'Previous low: {prev_low:.2f}',
+                    f'TR low: {tr_low:.2f}',
+                    f'Gap: {((tr_low - prev_low) / tr_mid * 100):.1f}%'
+                ]
+            }
+        
+        # Check for recent Markup phase (indicates Initial Distribution)
+        # Look for significant rise before current TR
+        if len(recent_data) >= 50:
+            early_data = recent_data.head(50)
+            late_data = recent_data.tail(20)
+            
+            early_avg = early_data['close'].mean()
+            late_avg = late_data['close'].mean()
+            
+            rise_pct = (late_avg - early_avg) / early_avg * 100
+            
+            if rise_pct > 20:  # 20% rise suggests Initial Distribution
+                confidence = min(0.9, rise_pct / 50)  # Normalize to 50% rise
+                
+                return {
+                    'type': 'initial',
+                    'confidence': float(confidence),
+                    'context': 'First distribution after significant rise',
+                    'factors': [
+                        f'Rise: {rise_pct:.1f}%',
+                        f'Early avg: {early_avg:.2f}',
+                        f'Late avg: {late_avg:.2f}'
+                    ]
+                }
+        
+        # Default to Initial if unclear
+        return {
+            'type': 'initial',
+            'confidence': 0.5,
+            'context': 'Unclear classification, defaulting to initial',
+            'factors': ['Insufficient data for clear classification']
+        }
+        
+    except Exception as e:
+        logger.error(f"Error classifying distribution type: {e}")
+        return {
+            'type': 'unknown',
+            'confidence': 0.0,
+            'context': f'Error: {str(e)}',
+            'factors': [f'Error: {str(e)}']
+        }
+
+
+def calculate_market_correlation(df: pd.DataFrame, vnindex_df: pd.DataFrame) -> Dict[str, Any]:
+    """
+    Calculate correlation between stock and VN-Index.
+    
+    Market correlation analysis helps understand:
+    - Whether stock moves with market (correlated) or independently (divergent)
+    - Market regime impact on stock performance
+    - Relative strength/weakness vs market
+    
+    Args:
+        df: Stock DataFrame with OHLCV data
+        vnindex_df: VN-Index DataFrame with OHLCV data
+        
+    Returns:
+        Dict containing:
+        - correlation: Pearson correlation coefficient (-1 to 1)
+        - correlation_strength: 'strong', 'moderate', 'weak'
+        - market_regime: 'bull', 'bear', 'sideways'
+        - relative_strength: Stock performance vs VN-Index
+        - divergence_signals: List of divergence signals
+        
+    Example:
+        >>> correlation = calculate_market_correlation(stock_df, vni_df)
+        >>> print(f"Correlation: {correlation['correlation']:.3f}")
+    """
+    try:
+        if df.empty or vnindex_df.empty:
+            logger.debug("Empty dataframes for correlation calculation")
+            return {
+                'correlation': 0.0,
+                'correlation_strength': 'unknown',
+                'market_regime': 'unknown',
+                'relative_strength': 0.0,
+                'divergence_signals': [],
+                'error': 'Empty dataframes'
+            }
+        
+        # Align data by date (assuming both have 'date' column or datetime index)
+        if 'date' in df.columns and 'date' in vnindex_df.columns:
+            df_aligned = df.set_index('date')
+            vni_aligned = vnindex_df.set_index('date')
+        else:
+            df_aligned = df
+            vni_aligned = vnindex_df
+        
+        # Find common date range
+        common_dates = df_aligned.index.intersection(vni_aligned.index)
+        
+        if len(common_dates) < 30:  # Need at least 30 days for reliable correlation
+            logger.debug(f"Insufficient common dates: {len(common_dates)}")
+            return {
+                'correlation': 0.0,
+                'correlation_strength': 'unknown',
+                'market_regime': 'unknown',
+                'relative_strength': 0.0,
+                'divergence_signals': [],
+                'error': f'Insufficient common dates: {len(common_dates)}'
+            }
+        
+        # Get aligned data
+        stock_prices = df_aligned.loc[common_dates, 'close']
+        vni_prices = vni_aligned.loc[common_dates, 'close']
+        
+        # Calculate daily returns
+        stock_returns = stock_prices.pct_change().dropna()
+        vni_returns = vni_prices.pct_change().dropna()
+        
+        # Align returns
+        common_returns = stock_returns.index.intersection(vni_returns.index)
+        stock_returns = stock_returns.loc[common_returns]
+        vni_returns = vni_returns.loc[common_returns]
+        
+        if len(stock_returns) < 20:
+            logger.debug(f"Insufficient return data: {len(stock_returns)}")
+            return {
+                'correlation': 0.0,
+                'correlation_strength': 'unknown',
+                'market_regime': 'unknown',
+                'relative_strength': 0.0,
+                'divergence_signals': [],
+                'error': f'Insufficient return data: {len(stock_returns)}'
+            }
+        
+        # Calculate correlation
+        correlation = stock_returns.corr(vni_returns)
+        
+        # Determine correlation strength
+        if abs(correlation) >= 0.7:
+            correlation_strength = 'strong'
+        elif abs(correlation) >= 0.4:
+            correlation_strength = 'moderate'
+        else:
+            correlation_strength = 'weak'
+        
+        # Determine market regime
+        vni_total_return = (vni_prices.iloc[-1] - vni_prices.iloc[0]) / vni_prices.iloc[0] * 100
+        
+        if vni_total_return > 10:
+            market_regime = 'bull'
+        elif vni_total_return < -10:
+            market_regime = 'bear'
+        else:
+            market_regime = 'sideways'
+        
+        # Calculate relative strength
+        stock_total_return = (stock_prices.iloc[-1] - stock_prices.iloc[0]) / stock_prices.iloc[0] * 100
+        relative_strength = stock_total_return - vni_total_return
+        
+        # Detect divergence signals
+        divergence_signals = []
+        
+        # Recent divergence (last 20 days)
+        recent_stock = stock_returns.tail(20)
+        recent_vni = vni_returns.tail(20)
+        
+        recent_correlation = recent_stock.corr(recent_vni)
+        
+        if abs(recent_correlation - correlation) > 0.3:
+            if recent_correlation < correlation:
+                divergence_signals.append('Recent divergence (weakening correlation)')
+            else:
+                divergence_signals.append('Recent convergence (strengthening correlation)')
+        
+        # Performance divergence
+        if relative_strength > 20:
+            divergence_signals.append('Strong outperformance vs VN-Index')
+        elif relative_strength < -20:
+            divergence_signals.append('Strong underperformance vs VN-Index')
+        
+        logger.info(f"Market correlation calculated: {correlation:.3f} ({correlation_strength}), Relative strength: {relative_strength:.1f}%")
+        
+        return {
+            'correlation': float(correlation),
+            'correlation_strength': correlation_strength,
+            'market_regime': market_regime,
+            'relative_strength': float(relative_strength),
+            'divergence_signals': divergence_signals,
+            'data_points': len(stock_returns)
+        }
+        
+    except Exception as e:
+        logger.error(f"Error calculating market correlation: {e}")
+        return {
+            'correlation': 0.0,
+            'correlation_strength': 'unknown',
+            'market_regime': 'unknown',
+            'relative_strength': 0.0,
+            'divergence_signals': [],
+            'error': str(e)
+        }
+
+
+def assess_market_divergence(df: pd.DataFrame, vnindex_df: pd.DataFrame) -> Dict[str, Any]:
+    """
+    Assess market divergence signals for Wyckoff analysis.
+    
+    Divergence analysis helps identify:
+    - Stock vs market performance divergence
+    - Volume divergence (stock volume vs market volume)
+    - Momentum divergence (price momentum vs market momentum)
+    
+    Args:
+        df: Stock DataFrame with OHLCV data
+        vnindex_df: VN-Index DataFrame with OHLCV data
+        
+    Returns:
+        Dict containing:
+        - price_divergence: Price performance divergence
+        - volume_divergence: Volume pattern divergence
+        - momentum_divergence: Momentum divergence
+        - divergence_signals: List of specific divergence signals
+        - wyckoff_implications: Wyckoff analysis implications
+        
+    Example:
+        >>> divergence = assess_market_divergence(stock_df, vni_df)
+        >>> print(f"Divergence signals: {len(divergence['divergence_signals'])}")
+    """
+    try:
+        if df.empty or vnindex_df.empty:
+            return {
+                'price_divergence': 'unknown',
+                'volume_divergence': 'unknown',
+                'momentum_divergence': 'unknown',
+                'divergence_signals': [],
+                'wyckoff_implications': [],
+                'error': 'Empty dataframes'
+            }
+        
+        # Get correlation data
+        correlation_data = calculate_market_correlation(df, vnindex_df)
+        
+        if 'error' in correlation_data:
+            return {
+                'price_divergence': 'unknown',
+                'volume_divergence': 'unknown',
+                'momentum_divergence': 'unknown',
+                'divergence_signals': [],
+                'wyckoff_implications': [],
+                'error': correlation_data['error']
+            }
+        
+        divergence_signals = []
+        wyckoff_implications = []
+        
+        # Price divergence analysis
+        relative_strength = correlation_data['relative_strength']
+        correlation = correlation_data['correlation']
+        
+        if abs(relative_strength) > 15:  # Significant performance difference
+            if relative_strength > 0:
+                price_divergence = 'bullish'
+                divergence_signals.append(f'Stock outperforming VN-Index by {relative_strength:.1f}%')
+                wyckoff_implications.append('Potential accumulation or markup phase')
+            else:
+                price_divergence = 'bearish'
+                divergence_signals.append(f'Stock underperforming VN-Index by {abs(relative_strength):.1f}%')
+                wyckoff_implications.append('Potential distribution or markdown phase')
+        else:
+            price_divergence = 'neutral'
+        
+        # Volume divergence analysis
+        if len(df) >= 20 and len(vnindex_df) >= 20:
+            stock_vol_trend = analyze_volume_pattern(df)
+            vni_vol_trend = analyze_volume_pattern(vnindex_df)
+            
+            if stock_vol_trend['trend'] != vni_vol_trend['trend']:
+                volume_divergence = 'divergent'
+                divergence_signals.append(f"Volume trend divergence: Stock {stock_vol_trend['trend']} vs VN-Index {vni_vol_trend['trend']}")
+                
+                if stock_vol_trend['trend'] == 'increasing' and vni_vol_trend['trend'] == 'decreasing':
+                    wyckoff_implications.append('Stock showing accumulation while market distributing')
+                elif stock_vol_trend['trend'] == 'decreasing' and vni_vol_trend['trend'] == 'increasing':
+                    wyckoff_implications.append('Stock showing distribution while market accumulating')
+            else:
+                volume_divergence = 'aligned'
+        else:
+            volume_divergence = 'unknown'
+        
+        # Momentum divergence analysis
+        stock_momentum = calculate_price_momentum(df)
+        vni_momentum = calculate_price_momentum(vnindex_df)
+        
+        if abs(stock_momentum - vni_momentum) > 0.5:  # Significant momentum difference
+            momentum_divergence = 'divergent'
+            divergence_signals.append(f"Momentum divergence: Stock {stock_momentum:.3f} vs VN-Index {vni_momentum:.3f}")
+            
+            if stock_momentum > vni_momentum:
+                wyckoff_implications.append('Stock momentum stronger than market - potential markup')
+            else:
+                wyckoff_implications.append('Stock momentum weaker than market - potential markdown')
+        else:
+            momentum_divergence = 'aligned'
+        
+        # Overall divergence assessment
+        if len(divergence_signals) >= 2:
+            overall_divergence = 'high'
+            wyckoff_implications.append('Multiple divergence signals - high probability of phase change')
+        elif len(divergence_signals) == 1:
+            overall_divergence = 'moderate'
+        else:
+            overall_divergence = 'low'
+            wyckoff_implications.append('Low divergence - stock following market trend')
+        
+        logger.info(f"Market divergence assessed: {overall_divergence} ({len(divergence_signals)} signals)")
+        
+        return {
+            'price_divergence': price_divergence,
+            'volume_divergence': volume_divergence,
+            'momentum_divergence': momentum_divergence,
+            'divergence_signals': divergence_signals,
+            'wyckoff_implications': wyckoff_implications,
+            'overall_divergence': overall_divergence,
+            'correlation_data': correlation_data
+        }
+        
+    except Exception as e:
+        logger.error(f"Error assessing market divergence: {e}")
+        return {
+            'price_divergence': 'unknown',
+            'volume_divergence': 'unknown',
+            'momentum_divergence': 'unknown',
+            'divergence_signals': [],
+            'wyckoff_implications': [],
+            'error': str(e)
+        }
+
+
 def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: str) -> Dict[str, Any]:
     """
     Generate trading recommendations based on Wyckoff analysis.
