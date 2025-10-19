@@ -1337,557 +1337,392 @@ def assess_market_divergence(df: pd.DataFrame, vnindex_df: pd.DataFrame) -> Dict
         }
 
 
-def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: str) -> Dict[str, Any]:
-    """
-    Generate trading recommendations based on Wyckoff analysis.
-    
-    Args:
-        df: Analysis dataframe with features and event scores
-        summary: Summary statistics
-        symbol: Stock symbol
-        
-    Returns:
-        Dictionary containing recommendations and analysis
-    """
-    if df.empty:
-        return {"error": "No data available"}
-    
-    # Get latest data
-    latest = df.iloc[-1]
-    tr_low = summary.get('tr_low', 0)
-    tr_high = summary.get('tr_high', 0)
-    tr_confidence = summary.get('tr_confidence', 0)
-    
-    # Calculate current position in TR
-    current_price = latest['close']
-    tr_width = max(tr_high - tr_low, 1e-6)
-    position_in_tr = (current_price - tr_low) / tr_width
-    
-    # Determine Wyckoff phase
-    wyckoff_phase = determine_wyckoff_phase(df, summary, latest)
-    
-    # Generate signals analysis
-    recent_signals = analyze_recent_signals(df)
-    
-    # Generate recommendations
-    recommendations = {
-        "symbol": symbol,
-        "current_price": float(current_price),
-        "trading_range": {
-            "low": float(tr_low),
-            "high": float(tr_high),
-            "confidence": float(tr_confidence)
-        },
-        "position_in_tr": float(position_in_tr),
-        "wyckoff_phase": wyckoff_phase,
-        "market_regime": {
-            "risk_on": bool(latest.get('risk_on', False)),
-            "high_volatility": bool(latest.get('high_volatility', False))
-        },
-        "recent_signals": recent_signals,
-        "recommendations": generate_phase_recommendations(wyckoff_phase, position_in_tr, recent_signals),
-        "next_steps": generate_next_steps(wyckoff_phase, position_in_tr, recent_signals),
-        "risk_level": assess_risk_level(wyckoff_phase, tr_confidence, latest.get('event_score', 0))
-    }
-    
-    # Validate output schema
-    recommendations = validate_recommendations_output(recommendations)
-    
-    return recommendations
-
-
 # ============================================================================
-# PHASE 1D: CORE WYCKOFF LOGIC
+# PHASE 1E-F: RISK ASSESSMENT & INTEGRATION
 # ============================================================================
 
-def determine_wyckoff_phase(df: pd.DataFrame, summary: Dict[str, Any], latest: pd.Series) -> str:
+def calculate_risk_reward_ratio(df: pd.DataFrame, phase: str, tr_low: float, tr_high: float, 
+                                current_price: float) -> Dict[str, Any]:
     """
-    Determine current Wyckoff phase using comprehensive analysis.
+    Calculate Risk/Reward ratio for Wyckoff analysis.
     
-    This improved version considers:
-    - Price position in Trading Range
-    - Recent Wyckoff events (SOS/SOW, Spring/UT, SC/BC, AR, ST)
-    - Volume patterns and EVR analysis
-    - Market correlation and divergence signals
-    - Phase strength calculation
-    
-    Args:
-        df: DataFrame with OHLCV data and Wyckoff events
-        summary: Summary statistics including TR boundaries
-        latest: Latest row data (pd.Series)
-        
-    Returns:
-        Wyckoff phase string
-        
-    Example:
-        >>> phase = determine_wyckoff_phase(df, summary, latest_row)
-        >>> print(f"Current phase: {phase}")
-    """
-    try:
-        tr_low = summary.get('tr_low', 0)
-        tr_high = summary.get('tr_high', 0)
-        current_price = latest['close']
-        
-        if tr_low == 0 or tr_high == 0:
-            logger.debug("Invalid TR boundaries for phase determination")
-            return "Chưa xác định"
-        
-        # Calculate position in TR (0-1 scale)
-        tr_width = tr_high - tr_low
-        position_in_tr = (current_price - tr_low) / tr_width if tr_width > 0 else 0.5
-        
-        # Analyze recent data (last 20 days)
-        recent_df = df.tail(20)
-        
-        # Event analysis
-        has_strong_sos = recent_df['sos_sow'].max() > 0.7
-        has_strong_spring = recent_df['spring_ut'].max() > 0.7
-        has_sc_bc = recent_df['sc_bc'].max() > 0.5
-        has_ar = recent_df['ar'].max() > 0.5
-        has_st = recent_df['st'].max() > 0.5
-        
-        # Volume analysis
-        vol_pattern = analyze_volume_pattern(df)
-        evr = calculate_effort_vs_result(df)
-        
-        # Price momentum
-        momentum = calculate_price_momentum(df)
-        
-        # Determine phase based on comprehensive analysis
-        phase_scores = {
-            'Accumulation (Tích lũy)': 0.0,
-            'Distribution (Phân phối)': 0.0,
-            'Markup (Tăng giá)': 0.0,
-            'Markdown (Giảm giá)': 0.0,
-            'Trading Range (Biên ngang)': 0.0
-        }
-        
-        # Accumulation scoring
-        if position_in_tr < 0.4:  # Lower part of TR
-            phase_scores['Accumulation (Tích lũy)'] += 0.3
-            
-            if has_strong_spring:
-                phase_scores['Accumulation (Tích lũy)'] += 0.4
-            if vol_pattern['bias'] == 'bullish':
-                phase_scores['Accumulation (Tích lũy)'] += 0.2
-            if evr > 1.5:  # High effort, low result
-                phase_scores['Accumulation (Tích lũy)'] += 0.2
-            if vol_pattern['has_dryup']:
-                phase_scores['Accumulation (Tích lũy)'] += 0.1
-        
-        # Distribution scoring
-        if position_in_tr > 0.6:  # Upper part of TR
-            phase_scores['Distribution (Phân phối)'] += 0.3
-            
-            if vol_pattern['bias'] == 'bearish':
-                phase_scores['Distribution (Phân phối)'] += 0.2
-            if evr > 1.5:  # High effort, low result
-                phase_scores['Distribution (Phân phối)'] += 0.2
-            if has_sc_bc:
-                phase_scores['Distribution (Phân phối)'] += 0.2
-        
-        # Markup scoring
-        if current_price > tr_high * 1.02:  # Above TR with margin
-            phase_scores['Markup (Tăng giá)'] += 0.4
-            
-            if has_strong_sos:
-                phase_scores['Markup (Tăng giá)'] += 0.3
-            if momentum > 0:
-                phase_scores['Markup (Tăng giá)'] += 0.2
-            if vol_pattern['bias'] == 'bullish':
-                phase_scores['Markup (Tăng giá)'] += 0.1
-        
-        # Markdown scoring
-        if current_price < tr_low * 0.98:  # Below TR with margin
-            phase_scores['Markdown (Giảm giá)'] += 0.4
-            
-            if momentum < 0:
-                phase_scores['Markdown (Giảm giá)'] += 0.2
-            if vol_pattern['bias'] == 'bearish':
-                phase_scores['Markdown (Giảm giá)'] += 0.1
-            if has_sc_bc:
-                phase_scores['Markdown (Giảm giá)'] += 0.2
-        
-        # Trading Range scoring
-        if 0.2 <= position_in_tr <= 0.8:  # Middle range
-            phase_scores['Trading Range (Biên ngang)'] += 0.3
-            
-            if not has_strong_sos and not has_strong_spring:
-                phase_scores['Trading Range (Biên ngang)'] += 0.2
-            if vol_pattern['trend'] == 'stable':
-                phase_scores['Trading Range (Biên ngang)'] += 0.1
-        
-        # Find phase with highest score
-        best_phase = max(phase_scores, key=phase_scores.get)
-        best_score = phase_scores[best_phase]
-        
-        # If no clear winner, return transition
-        if best_score < 0.3:
-            logger.debug(f"Low phase confidence: {best_score:.2f}, returning transition")
-            return "Chuyển tiếp"
-        
-        logger.info(f"Phase determined: {best_phase} (score: {best_score:.2f})")
-        return best_phase
-        
-    except Exception as e:
-        logger.error(f"Error determining Wyckoff phase: {e}")
-        return "Chưa xác định"
-
-
-def identify_wyckoff_schematic_phase(df: pd.DataFrame, phase: str, tr_low: float, tr_high: float) -> Dict[str, Any]:
-    """
-    Identify Wyckoff Schematic Phase (A, B, C, D, E).
-    
-    Wyckoff schematics provide detailed phase breakdown:
-    - Phase A: Preliminary Support/Resistance
-    - Phase B: Building the Cause
-    - Phase C: The Spring/Upthrust
-    - Phase D: Sign of Strength/Weakness
-    - Phase E: Markup/Markdown
+    R/R ratio is crucial for position sizing and trade management:
+    - Risk: Distance to stop loss
+    - Reward: Distance to price target
+    - R/R ratio: Reward / Risk (higher is better)
     
     Args:
         df: DataFrame with OHLCV data
         phase: Current Wyckoff phase
         tr_low: Trading Range low price
         tr_high: Trading Range high price
+        current_price: Current stock price
         
     Returns:
         Dict containing:
-        - schematic_phase: A, B, C, D, or E
-        - description: Phase description
-        - confidence: Identification confidence (0-1)
-        - characteristics: List of phase characteristics
+        - risk_reward_ratio: R/R ratio (Reward/Risk)
+        - risk_amount: Risk per share
+        - reward_amount: Reward per share
+        - stop_loss: Recommended stop loss price
+        - price_target: Recommended price target
+        - confidence: R/R calculation confidence (0-1)
         
     Example:
-        >>> schematic = identify_wyckoff_schematic_phase(df, "Accumulation", 100, 120)
-        >>> print(f"Schematic phase: {schematic['schematic_phase']}")
+        >>> rr = calculate_risk_reward_ratio(df, "Accumulation", 100, 120, 110)
+        >>> print(f"R/R ratio: {rr['risk_reward_ratio']:.2f}")
     """
     try:
         if tr_low == 0 or tr_high == 0:
             return {
-                'schematic_phase': 'Unknown',
-                'description': 'Invalid TR boundaries',
+                'risk_reward_ratio': 0.0,
+                'risk_amount': 0.0,
+                'reward_amount': 0.0,
+                'stop_loss': 0.0,
+                'price_target': 0.0,
                 'confidence': 0.0,
-                'characteristics': []
+                'error': 'Invalid TR boundaries'
             }
         
-        recent_df = df.tail(30)  # Look at recent 30 days
-        current_price = df['close'].iloc[-1]
-        tr_mid = (tr_high + tr_low) / 2
+        # Calculate price targets using Horizontal Count
+        targets = calculate_price_target_horizontal_count(df, tr_low, tr_high)
         
-        # Analyze recent events
-        has_ps = detect_preliminary_support(df)['detected']
-        has_spring = recent_df['spring_ut'].max() > 0.7
-        has_sos = recent_df['sos_sow'].max() > 0.7
-        has_lps = detect_last_point_of_support(df, tr_high)['detected']
-        
-        # Position analysis
-        position_in_tr = (current_price - tr_low) / (tr_high - tr_low)
-        
-        # Volume analysis
-        vol_pattern = analyze_volume_pattern(df)
-        
-        if phase.startswith('Accumulation'):
-            # Phase A: Preliminary Support
-            if has_ps and position_in_tr < 0.3:
-                return {
-                    'schematic_phase': 'A',
-                    'description': 'Preliminary Support - First signs of demand',
-                    'confidence': 0.8,
-                    'characteristics': [
-                        'Volume spike at support',
-                        'Price holds above previous low',
-                        'Early accumulation signs'
-                    ]
-                }
+        if phase.startswith('Accumulation') or phase.startswith('Markup'):
+            # Long position
+            price_target = targets['markup_target']
             
-            # Phase B: Building the Cause
-            elif 0.2 <= position_in_tr <= 0.6 and vol_pattern['trend'] == 'stable':
-                return {
-                    'schematic_phase': 'B',
-                    'description': 'Building the Cause - Accumulation continues',
-                    'confidence': 0.7,
-                    'characteristics': [
-                        'Sideways price action',
-                        'Stable volume',
-                        'Building accumulation base'
-                    ]
-                }
+            # Stop loss below TR low or recent Spring low
+            spring_low = df['low'].tail(20).min()
+            stop_loss = min(tr_low * 0.98, spring_low * 0.99)  # 2% below TR or 1% below Spring
             
-            # Phase C: The Spring
-            elif has_spring and position_in_tr < 0.4:
-                return {
-                    'schematic_phase': 'C',
-                    'description': 'The Spring - Final shakeout before markup',
-                    'confidence': 0.9,
-                    'characteristics': [
-                        'Spring below TR low',
-                        'Quick recovery',
-                        'Volume confirmation'
-                    ]
-                }
+            risk_amount = current_price - stop_loss
+            reward_amount = price_target - current_price
             
-            # Phase D: Sign of Strength
-            elif has_sos and position_in_tr > 0.5:
-                return {
-                    'schematic_phase': 'D',
-                    'description': 'Sign of Strength - Breakout preparation',
-                    'confidence': 0.8,
-                    'characteristics': [
-                        'Strong upward move',
-                        'Volume expansion',
-                        'Approaching TR high'
-                    ]
-                }
+        elif phase.startswith('Distribution') or phase.startswith('Markdown'):
+            # Short position (or avoid long)
+            price_target = targets['markdown_target']
             
-            # Phase E: Markup
-            elif current_price > tr_high:
-                return {
-                    'schematic_phase': 'E',
-                    'description': 'Markup - Uptrend begins',
-                    'confidence': 0.9,
-                    'characteristics': [
-                        'Breakout above TR high',
-                        'Volume confirmation',
-                        'Uptrend established'
-                    ]
-                }
+            # Stop loss above TR high or recent high
+            recent_high = df['high'].tail(20).max()
+            stop_loss = max(tr_high * 1.02, recent_high * 1.01)  # 2% above TR or 1% above recent high
             
-            else:
-                return {
-                    'schematic_phase': 'B',
-                    'description': 'Building the Cause - General accumulation',
-                    'confidence': 0.5,
-                    'characteristics': ['Accumulation phase in progress']
-                }
-        
-        elif phase.startswith('Distribution'):
-            # Similar logic for Distribution phases
-            if position_in_tr > 0.7:
-                return {
-                    'schematic_phase': 'A',
-                    'description': 'Preliminary Resistance - First signs of supply',
-                    'confidence': 0.8,
-                    'characteristics': [
-                        'Volume spike at resistance',
-                        'Price holds below previous high',
-                        'Early distribution signs'
-                    ]
-                }
-            elif 0.4 <= position_in_tr <= 0.8:
-                return {
-                    'schematic_phase': 'B',
-                    'description': 'Building the Cause - Distribution continues',
-                    'confidence': 0.7,
-                    'characteristics': [
-                        'Sideways price action',
-                        'Stable volume',
-                        'Building distribution base'
-                    ]
-                }
-            elif current_price < tr_low:
-                return {
-                    'schematic_phase': 'E',
-                    'description': 'Markdown - Downtrend begins',
-                    'confidence': 0.9,
-                    'characteristics': [
-                        'Breakdown below TR low',
-                        'Volume confirmation',
-                        'Downtrend established'
-                    ]
-                }
-            else:
-                return {
-                    'schematic_phase': 'B',
-                    'description': 'Building the Cause - General distribution',
-                    'confidence': 0.5,
-                    'characteristics': ['Distribution phase in progress']
-                }
-        
-        elif phase.startswith('Markup'):
-            return {
-                'schematic_phase': 'E',
-                'description': 'Markup - Uptrend in progress',
-                'confidence': 0.9,
-                'characteristics': [
-                    'Above TR high',
-                    'Uptrend established',
-                    'Volume supporting trend'
-                ]
-            }
-        
-        elif phase.startswith('Markdown'):
-            return {
-                'schematic_phase': 'E',
-                'description': 'Markdown - Downtrend in progress',
-                'confidence': 0.9,
-                'characteristics': [
-                    'Below TR low',
-                    'Downtrend established',
-                    'Volume supporting trend'
-                ]
-            }
-        
+            risk_amount = stop_loss - current_price
+            reward_amount = current_price - price_target
+            
         else:
-            return {
-                'schematic_phase': 'Unknown',
-                'description': 'Phase not identified',
-                'confidence': 0.0,
-                'characteristics': []
-            }
+            # Trading Range - neutral
+            price_target = tr_high  # Conservative target
+            stop_loss = tr_low  # Conservative stop
+            
+            risk_amount = abs(current_price - stop_loss)
+            reward_amount = abs(price_target - current_price)
+        
+        # Calculate R/R ratio
+        if risk_amount > 0:
+            risk_reward_ratio = reward_amount / risk_amount
+        else:
+            risk_reward_ratio = 0.0
+        
+        # Confidence based on target calculation confidence and phase clarity
+        confidence = targets['confidence'] * 0.7  # Base confidence from targets
+        
+        # Adjust confidence based on phase strength
+        phase_strength = calculate_phase_strength(df, phase, df.iloc[-1])
+        confidence += phase_strength * 0.3
+        
+        confidence = min(1.0, confidence)
+        
+        logger.info(f"R/R ratio calculated: {risk_reward_ratio:.2f} (Risk: {risk_amount:.2f}, Reward: {reward_amount:.2f})")
+        
+        return {
+            'risk_reward_ratio': float(risk_reward_ratio),
+            'risk_amount': float(risk_amount),
+            'reward_amount': float(reward_amount),
+            'stop_loss': float(stop_loss),
+            'price_target': float(price_target),
+            'confidence': float(confidence)
+        }
         
     except Exception as e:
-        logger.error(f"Error identifying schematic phase: {e}")
+        logger.error(f"Error calculating R/R ratio: {e}")
         return {
-            'schematic_phase': 'Unknown',
-            'description': f'Error: {str(e)}',
+            'risk_reward_ratio': 0.0,
+            'risk_amount': 0.0,
+            'reward_amount': 0.0,
+            'stop_loss': 0.0,
+            'price_target': 0.0,
             'confidence': 0.0,
-            'characteristics': []
+            'error': str(e)
         }
 
 
-def validate_phase_transition(current_phase: str, new_phase: str, 
-                              df: pd.DataFrame, tr_low: float, tr_high: float) -> Dict[str, Any]:
+def assess_risk_level(df: pd.DataFrame, phase: str, latest: pd.Series, 
+                     vnindex_df: Optional[pd.DataFrame] = None) -> Dict[str, Any]:
     """
-    Validate Wyckoff phase transitions (SIMPLIFIED - 4 major transitions only).
+    Assess comprehensive risk level for Wyckoff analysis.
     
-    Wyckoff phase transitions must follow logical sequence:
-    - Accumulation → Markup (requires LPS + SOS + breakout)
-    - Distribution → Markdown (requires UT + SOW + breakdown)
-    - Markup → Distribution (requires topping pattern)
-    - Markdown → Accumulation (requires Spring + Test)
+    Risk assessment considers:
+    - Position in Trading Range
+    - Wyckoff phase characteristics
+    - Volume and volatility patterns
+    - Market correlation and divergence
+    - Event score and phase strength
     
     Args:
-        current_phase: Current Wyckoff phase
-        new_phase: Proposed new phase
         df: DataFrame with OHLCV data
-        tr_low: Trading Range low price
-        tr_high: Trading Range high price
+        phase: Current Wyckoff phase
+        latest: Latest row data (pd.Series)
+        vnindex_df: Optional VN-Index data for market correlation
         
     Returns:
         Dict containing:
-        - valid: Whether transition is valid
-        - confidence: Transition confidence (0-1)
-        - reason: Explanation of validation result
-        - suggested_phase: Alternative phase if invalid
+        - risk_level: 'Low', 'Medium', 'High', 'Very High'
+        - risk_score: Risk score (0-1)
+        - risk_factors: List of risk factors
+        - risk_mitigation: List of risk mitigation strategies
+        - confidence: Risk assessment confidence (0-1)
         
     Example:
-        >>> validation = validate_phase_transition("Accumulation", "Markup", df, 100, 120)
-        >>> print(f"Valid: {validation['valid']}")
+        >>> risk = assess_risk_level(df, "Accumulation", latest_row, vni_df)
+        >>> print(f"Risk level: {risk['risk_level']}")
     """
     try:
-        # Define major transitions
-        major_transitions = [
-            ('Accumulation (Tích lũy)', 'Markup (Tăng giá)'),
-            ('Distribution (Phân phối)', 'Markdown (Giảm giá)'),
-            ('Markup (Tăng giá)', 'Distribution (Phân phối)'),
-            ('Markdown (Giảm giá)', 'Accumulation (Tích lũy)')
-        ]
+        risk_score = 0.0
+        risk_factors = []
+        risk_mitigation = []
         
-        # If not a major transition, accept it
-        if (current_phase, new_phase) not in major_transitions:
-            return {
-                'valid': True,
-                'confidence': 0.7,
-                'reason': 'Minor transition - no special validation required',
-                'suggested_phase': new_phase
-            }
+        # Base risk from phase
+        phase_risk_scores = {
+            'Accumulation (Tích lũy)': 0.3,
+            'Distribution (Phân phối)': 0.4,
+            'Markup (Tăng giá)': 0.2,
+            'Markdown (Giảm giá)': 0.6,
+            'Trading Range (Biên ngang)': 0.5,
+            'Chuyển tiếp': 0.7
+        }
         
-        confidence = 0.7
-        recent_df = df.tail(20)
-        current_price = df['close'].iloc[-1]
+        risk_score += phase_risk_scores.get(phase, 0.5)
         
-        # Validate Accumulation → Markup
-        if current_phase == 'Accumulation (Tích lũy)' and new_phase == 'Markup (Tăng giá)':
-            # Check for LPS
-            lps_result = detect_last_point_of_support(df, tr_high)
-            has_lps = lps_result['detected']
-            
-            # Check for recent SOS
-            has_recent_sos = recent_df['sos_sow'].max() > 0.7
-            
-            # Check for breakout
-            has_breakout = current_price > tr_high * 1.02
-            
-            if not (has_lps and has_recent_sos and has_breakout):
-                return {
-                    'valid': False,
-                    'confidence': 0.4,
-                    'reason': 'Missing LPS, SOS, or breakout for Markup transition',
-                    'suggested_phase': 'Accumulation (Tích lũy)'
-                }
-            
-            confidence = 0.9
+        # Position in TR risk
+        tr_low = latest.get('tr_low_val', 0)
+        tr_high = latest.get('tr_high_val', 0)
+        current_price = latest['close']
         
-        # Validate Distribution → Markdown
-        elif current_phase == 'Distribution (Phân phối)' and new_phase == 'Markdown (Giảm giá)':
-            # Check for Upthrust/UTAD
-            has_upthrust = recent_df['spring_ut'].max() > 0.7
+        if tr_low > 0 and tr_high > 0:
+            position_in_tr = (current_price - tr_low) / (tr_high - tr_low)
             
-            # Check for recent SOW
-            has_recent_sow = recent_df['sos_sow'].max() > 0.7
-            
-            # Check for breakdown
-            has_breakdown = current_price < tr_low * 0.98
-            
-            if not (has_upthrust and has_recent_sow and has_breakdown):
-                return {
-                    'valid': False,
-                    'confidence': 0.4,
-                    'reason': 'Missing Upthrust, SOW, or breakdown for Markdown transition',
-                    'suggested_phase': 'Distribution (Phân phối)'
-                }
-            
-            confidence = 0.9
+            # Higher risk at extremes
+            if position_in_tr < 0.2 or position_in_tr > 0.8:
+                risk_score += 0.2
+                risk_factors.append(f"Price at TR extreme (position: {position_in_tr:.1%})")
+                risk_mitigation.append("Consider waiting for pullback to TR middle")
         
-        # Validate Markup → Distribution
-        elif current_phase == 'Markup (Tăng giá)' and new_phase == 'Distribution (Phân phối)':
-            # Check for topping pattern (price near TR high, volume divergence)
-            vol_pattern = analyze_volume_pattern(df)
-            near_tr_high = current_price > tr_high * 0.95
-            
-            if not (near_tr_high and vol_pattern['bias'] == 'bearish'):
-                return {
-                    'valid': False,
-                    'confidence': 0.4,
-                    'reason': 'Missing topping pattern for Distribution transition',
-                    'suggested_phase': 'Markup (Tăng giá)'
-                }
-            
-            confidence = 0.8
+        # Event score risk
+        event_score = latest.get('event_score', 0)
+        if event_score > 0.8:
+            risk_score += 0.1
+            risk_factors.append(f"High event score ({event_score:.2f}) - potential volatility")
+        elif event_score < 0.2:
+            risk_score += 0.1
+            risk_factors.append(f"Low event score ({event_score:.2f}) - unclear signals")
         
-        # Validate Markdown → Accumulation
-        elif current_phase == 'Markdown (Giảm giá)' and new_phase == 'Accumulation (Tích lũy)':
-            # Check for Spring + Test
-            has_spring = recent_df['spring_ut'].max() > 0.7
-            has_test = recent_df['st'].max() > 0.5
-            
-            if not (has_spring and has_test):
-                return {
-                    'valid': False,
-                    'confidence': 0.4,
-                    'reason': 'Missing Spring + Test for Accumulation transition',
-                    'suggested_phase': 'Markdown (Giảm giá)'
-                }
-            
-            confidence = 0.8
+        # Volume risk
+        vol_pattern = analyze_volume_pattern(df)
+        if vol_pattern['has_climax']:
+            risk_score += 0.15
+            risk_factors.append("Volume climax detected - high volatility expected")
+            risk_mitigation.append("Reduce position size during climax")
         
-        logger.info(f"Phase transition validated: {current_phase} → {new_phase} (confidence: {confidence:.2f})")
+        if vol_pattern['trend'] == 'decreasing':
+            risk_score += 0.1
+            risk_factors.append("Declining volume trend - weakening momentum")
+        
+        # Volatility risk
+        if 'atr' in df.columns:
+            recent_atr = df['atr'].tail(10).mean()
+            avg_atr = df['atr'].mean()
+            
+            if recent_atr > avg_atr * 1.5:
+                risk_score += 0.15
+                risk_factors.append("High volatility (ATR 1.5x average)")
+                risk_mitigation.append("Widen stop loss for volatility")
+        
+        # Market correlation risk
+        if vnindex_df is not None and not vnindex_df.empty:
+            correlation_data = calculate_market_correlation(df, vnindex_df)
+            
+            if correlation_data['correlation_strength'] == 'weak':
+                risk_score += 0.1
+                risk_factors.append("Low correlation with VN-Index - idiosyncratic risk")
+                risk_mitigation.append("Monitor stock-specific factors closely")
+            
+            if correlation_data['relative_strength'] < -15:
+                risk_score += 0.1
+                risk_factors.append("Underperforming VN-Index significantly")
+        
+        # Phase strength risk
+        phase_strength = calculate_phase_strength(df, phase, latest)
+        if phase_strength < 0.4:
+            risk_score += 0.1
+            risk_factors.append(f"Weak phase strength ({phase_strength:.2f}) - unclear signals")
+            risk_mitigation.append("Wait for stronger phase confirmation")
+        
+        # Ensure risk score is within bounds
+        risk_score = min(1.0, risk_score)
+        
+        # Determine risk level
+        if risk_score >= 0.8:
+            risk_level = 'Very High'
+        elif risk_score >= 0.6:
+            risk_level = 'High'
+        elif risk_score >= 0.4:
+            risk_level = 'Medium'
+        else:
+            risk_level = 'Low'
+        
+        # Add general risk mitigation strategies
+        if risk_level in ['High', 'Very High']:
+            risk_mitigation.extend([
+                "Reduce position size",
+                "Use tighter stop losses",
+                "Monitor closely for exit signals"
+            ])
+        
+        logger.info(f"Risk level assessed: {risk_level} (score: {risk_score:.2f})")
         
         return {
-            'valid': True,
-            'confidence': confidence,
-            'reason': f'Valid transition: {current_phase} → {new_phase}',
-            'suggested_phase': new_phase
+            'risk_level': risk_level,
+            'risk_score': float(risk_score),
+            'risk_factors': risk_factors,
+            'risk_mitigation': risk_mitigation,
+            'confidence': 0.8  # High confidence in risk assessment
         }
         
     except Exception as e:
-        logger.error(f"Error validating phase transition: {e}")
+        logger.error(f"Error assessing risk level: {e}")
         return {
-            'valid': False,
-            'confidence': 0.0,
-            'reason': f'Error: {str(e)}',
-            'suggested_phase': current_phase
+            'risk_level': 'High',
+            'risk_score': 0.8,
+            'risk_factors': [f'Error in risk assessment: {str(e)}'],
+            'risk_mitigation': ['Manual risk assessment required'],
+            'confidence': 0.0
+        }
+
+
+def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: str, 
+                           vnindex_df: Optional[pd.DataFrame] = None) -> Dict[str, Any]:
+    """
+    Generate comprehensive trading recommendations based on enhanced Wyckoff analysis.
+    
+    This updated version integrates all Phase 1A-1F improvements:
+    - Enhanced phase determination with scoring system
+    - Schematic phase mapping (A, B, C, D, E)
+    - Phase strength and classification analysis
+    - Market correlation and divergence assessment
+    - Risk/Reward ratio calculation
+    - Comprehensive risk assessment
+    
+    Args:
+        df: Analysis dataframe with features and event scores
+        summary: Summary statistics
+        symbol: Stock symbol
+        vnindex_df: Optional VN-Index data for market correlation
+        
+    Returns:
+        Dictionary containing comprehensive recommendations and analysis
+        
+    Example:
+        >>> recs = generate_recommendations(df, summary, "DIG", vni_df)
+        >>> print(f"Phase: {recs['wyckoff_phase']}")
+    """
+    try:
+        if df.empty:
+            return {"error": "No data available"}
+        
+        # Get latest data
+        latest = df.iloc[-1]
+        tr_low = summary.get('tr_low', 0)
+        tr_high = summary.get('tr_high', 0)
+        tr_confidence = summary.get('tr_confidence', 0)
+        
+        # Calculate current position in TR
+        current_price = latest['close']
+        tr_width = max(tr_high - tr_low, 1e-6)
+        position_in_tr = (current_price - tr_low) / tr_width
+        
+        # Enhanced Wyckoff phase determination
+        wyckoff_phase = determine_wyckoff_phase(df, summary, latest)
+        
+        # Schematic phase identification
+        schematic_phase = identify_wyckoff_schematic_phase(df, wyckoff_phase, tr_low, tr_high)
+        
+        # Phase strength calculation
+        phase_strength = calculate_phase_strength(df, wyckoff_phase, latest)
+        
+        # Phase classification
+        phase_classification = None
+        if wyckoff_phase.startswith('Accumulation'):
+            phase_classification = classify_accumulation_type(df, tr_low, tr_high)
+        elif wyckoff_phase.startswith('Distribution'):
+            phase_classification = classify_distribution_type(df, tr_low, tr_high)
+        
+        # Market correlation analysis
+        market_correlation = None
+        market_divergence = None
+        if vnindex_df is not None and not vnindex_df.empty:
+            market_correlation = calculate_market_correlation(df, vnindex_df)
+            market_divergence = assess_market_divergence(df, vnindex_df)
+        
+        # Risk/Reward analysis
+        risk_reward = calculate_risk_reward_ratio(df, wyckoff_phase, tr_low, tr_high, current_price)
+        
+        # Comprehensive risk assessment
+        risk_assessment = assess_risk_level(df, wyckoff_phase, latest, vnindex_df)
+        
+        # Generate signals analysis
+        recent_signals = analyze_recent_signals(df)
+        
+        # Generate enhanced recommendations
+        recommendations = {
+            "symbol": symbol,
+            "current_price": float(current_price),
+            "trading_range": {
+                "low": float(tr_low),
+                "high": float(tr_high),
+                "confidence": float(tr_confidence)
+            },
+            "position_in_tr": float(position_in_tr),
+            "wyckoff_phase": wyckoff_phase,
+            "schematic_phase": schematic_phase,
+            "phase_strength": float(phase_strength),
+            "phase_classification": phase_classification,
+            "market_regime": {
+                "risk_on": bool(latest.get('risk_on', False)),
+                "high_volatility": bool(latest.get('high_volatility', False))
+            },
+            "market_correlation": market_correlation,
+            "market_divergence": market_divergence,
+            "risk_reward": risk_reward,
+            "risk_assessment": risk_assessment,
+            "recent_signals": recent_signals,
+            "recommendations": generate_phase_recommendations(wyckoff_phase, position_in_tr, recent_signals),
+            "next_steps": generate_next_steps(wyckoff_phase, position_in_tr, recent_signals),
+            "risk_level": risk_assessment['risk_level']  # Backward compatibility
+        }
+        
+        # Validate output schema
+        recommendations = validate_recommendations_output(recommendations)
+        
+        logger.info(f"Enhanced recommendations generated for {symbol}: {wyckoff_phase} (strength: {phase_strength:.2f})")
+        
+        return recommendations
+        
+    except Exception as e:
+        logger.error(f"Error generating enhanced recommendations for {symbol}: {e}")
+        return {
+            "symbol": symbol,
+            "error": f"Error generating recommendations: {str(e)}",
+            "wyckoff_phase": "Chưa xác định",
+            "risk_level": "High"
         }
 
 
