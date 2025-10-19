@@ -1396,33 +1396,499 @@ def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: 
     return recommendations
 
 
+# ============================================================================
+# PHASE 1D: CORE WYCKOFF LOGIC
+# ============================================================================
+
 def determine_wyckoff_phase(df: pd.DataFrame, summary: Dict[str, Any], latest: pd.Series) -> str:
-    """Determine current Wyckoff phase."""
-    tr_low = summary.get('tr_low', 0)
-    tr_high = summary.get('tr_high', 0)
-    current_price = latest['close']
+    """
+    Determine current Wyckoff phase using comprehensive analysis.
     
-    if tr_low == 0 or tr_high == 0:
+    This improved version considers:
+    - Price position in Trading Range
+    - Recent Wyckoff events (SOS/SOW, Spring/UT, SC/BC, AR, ST)
+    - Volume patterns and EVR analysis
+    - Market correlation and divergence signals
+    - Phase strength calculation
+    
+    Args:
+        df: DataFrame with OHLCV data and Wyckoff events
+        summary: Summary statistics including TR boundaries
+        latest: Latest row data (pd.Series)
+        
+    Returns:
+        Wyckoff phase string
+        
+    Example:
+        >>> phase = determine_wyckoff_phase(df, summary, latest_row)
+        >>> print(f"Current phase: {phase}")
+    """
+    try:
+        tr_low = summary.get('tr_low', 0)
+        tr_high = summary.get('tr_high', 0)
+        current_price = latest['close']
+        
+        if tr_low == 0 or tr_high == 0:
+            logger.debug("Invalid TR boundaries for phase determination")
+            return "Chưa xác định"
+        
+        # Calculate position in TR (0-1 scale)
+        tr_width = tr_high - tr_low
+        position_in_tr = (current_price - tr_low) / tr_width if tr_width > 0 else 0.5
+        
+        # Analyze recent data (last 20 days)
+        recent_df = df.tail(20)
+        
+        # Event analysis
+        has_strong_sos = recent_df['sos_sow'].max() > 0.7
+        has_strong_spring = recent_df['spring_ut'].max() > 0.7
+        has_sc_bc = recent_df['sc_bc'].max() > 0.5
+        has_ar = recent_df['ar'].max() > 0.5
+        has_st = recent_df['st'].max() > 0.5
+        
+        # Volume analysis
+        vol_pattern = analyze_volume_pattern(df)
+        evr = calculate_effort_vs_result(df)
+        
+        # Price momentum
+        momentum = calculate_price_momentum(df)
+        
+        # Determine phase based on comprehensive analysis
+        phase_scores = {
+            'Accumulation (Tích lũy)': 0.0,
+            'Distribution (Phân phối)': 0.0,
+            'Markup (Tăng giá)': 0.0,
+            'Markdown (Giảm giá)': 0.0,
+            'Trading Range (Biên ngang)': 0.0
+        }
+        
+        # Accumulation scoring
+        if position_in_tr < 0.4:  # Lower part of TR
+            phase_scores['Accumulation (Tích lũy)'] += 0.3
+            
+            if has_strong_spring:
+                phase_scores['Accumulation (Tích lũy)'] += 0.4
+            if vol_pattern['bias'] == 'bullish':
+                phase_scores['Accumulation (Tích lũy)'] += 0.2
+            if evr > 1.5:  # High effort, low result
+                phase_scores['Accumulation (Tích lũy)'] += 0.2
+            if vol_pattern['has_dryup']:
+                phase_scores['Accumulation (Tích lũy)'] += 0.1
+        
+        # Distribution scoring
+        if position_in_tr > 0.6:  # Upper part of TR
+            phase_scores['Distribution (Phân phối)'] += 0.3
+            
+            if vol_pattern['bias'] == 'bearish':
+                phase_scores['Distribution (Phân phối)'] += 0.2
+            if evr > 1.5:  # High effort, low result
+                phase_scores['Distribution (Phân phối)'] += 0.2
+            if has_sc_bc:
+                phase_scores['Distribution (Phân phối)'] += 0.2
+        
+        # Markup scoring
+        if current_price > tr_high * 1.02:  # Above TR with margin
+            phase_scores['Markup (Tăng giá)'] += 0.4
+            
+            if has_strong_sos:
+                phase_scores['Markup (Tăng giá)'] += 0.3
+            if momentum > 0:
+                phase_scores['Markup (Tăng giá)'] += 0.2
+            if vol_pattern['bias'] == 'bullish':
+                phase_scores['Markup (Tăng giá)'] += 0.1
+        
+        # Markdown scoring
+        if current_price < tr_low * 0.98:  # Below TR with margin
+            phase_scores['Markdown (Giảm giá)'] += 0.4
+            
+            if momentum < 0:
+                phase_scores['Markdown (Giảm giá)'] += 0.2
+            if vol_pattern['bias'] == 'bearish':
+                phase_scores['Markdown (Giảm giá)'] += 0.1
+            if has_sc_bc:
+                phase_scores['Markdown (Giảm giá)'] += 0.2
+        
+        # Trading Range scoring
+        if 0.2 <= position_in_tr <= 0.8:  # Middle range
+            phase_scores['Trading Range (Biên ngang)'] += 0.3
+            
+            if not has_strong_sos and not has_strong_spring:
+                phase_scores['Trading Range (Biên ngang)'] += 0.2
+            if vol_pattern['trend'] == 'stable':
+                phase_scores['Trading Range (Biên ngang)'] += 0.1
+        
+        # Find phase with highest score
+        best_phase = max(phase_scores, key=phase_scores.get)
+        best_score = phase_scores[best_phase]
+        
+        # If no clear winner, return transition
+        if best_score < 0.3:
+            logger.debug(f"Low phase confidence: {best_score:.2f}, returning transition")
+            return "Chuyển tiếp"
+        
+        logger.info(f"Phase determined: {best_phase} (score: {best_score:.2f})")
+        return best_phase
+        
+    except Exception as e:
+        logger.error(f"Error determining Wyckoff phase: {e}")
         return "Chưa xác định"
+
+
+def identify_wyckoff_schematic_phase(df: pd.DataFrame, phase: str, tr_low: float, tr_high: float) -> Dict[str, Any]:
+    """
+    Identify Wyckoff Schematic Phase (A, B, C, D, E).
     
-    # Check recent signals
-    recent_df = df.tail(20)
-    has_recent_sos = recent_df['sos_sow'].max() > 0.5
-    has_recent_spring = recent_df['spring_ut'].max() > 0.5
+    Wyckoff schematics provide detailed phase breakdown:
+    - Phase A: Preliminary Support/Resistance
+    - Phase B: Building the Cause
+    - Phase C: The Spring/Upthrust
+    - Phase D: Sign of Strength/Weakness
+    - Phase E: Markup/Markdown
     
-    # Determine phase based on price position and signals
-    if current_price > tr_high and has_recent_sos:
-        return "Markup (Tăng giá)"
-    elif current_price < tr_low and has_recent_sos:
-        return "Markdown (Giảm giá)"
-    elif (current_price - tr_low) / (tr_high - tr_low) < 0.3 and has_recent_spring:
-        return "Accumulation (Tích lũy)"
-    elif (current_price - tr_low) / (tr_high - tr_low) > 0.7 and not latest.get('risk_on', True):
-        return "Distribution (Phân phối)"
-    elif 0.3 <= (current_price - tr_low) / (tr_high - tr_low) <= 0.7:
-        return "Trading Range (Biên ngang)"
-    else:
-        return "Chuyển tiếp"
+    Args:
+        df: DataFrame with OHLCV data
+        phase: Current Wyckoff phase
+        tr_low: Trading Range low price
+        tr_high: Trading Range high price
+        
+    Returns:
+        Dict containing:
+        - schematic_phase: A, B, C, D, or E
+        - description: Phase description
+        - confidence: Identification confidence (0-1)
+        - characteristics: List of phase characteristics
+        
+    Example:
+        >>> schematic = identify_wyckoff_schematic_phase(df, "Accumulation", 100, 120)
+        >>> print(f"Schematic phase: {schematic['schematic_phase']}")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {
+                'schematic_phase': 'Unknown',
+                'description': 'Invalid TR boundaries',
+                'confidence': 0.0,
+                'characteristics': []
+            }
+        
+        recent_df = df.tail(30)  # Look at recent 30 days
+        current_price = df['close'].iloc[-1]
+        tr_mid = (tr_high + tr_low) / 2
+        
+        # Analyze recent events
+        has_ps = detect_preliminary_support(df)['detected']
+        has_spring = recent_df['spring_ut'].max() > 0.7
+        has_sos = recent_df['sos_sow'].max() > 0.7
+        has_lps = detect_last_point_of_support(df, tr_high)['detected']
+        
+        # Position analysis
+        position_in_tr = (current_price - tr_low) / (tr_high - tr_low)
+        
+        # Volume analysis
+        vol_pattern = analyze_volume_pattern(df)
+        
+        if phase.startswith('Accumulation'):
+            # Phase A: Preliminary Support
+            if has_ps and position_in_tr < 0.3:
+                return {
+                    'schematic_phase': 'A',
+                    'description': 'Preliminary Support - First signs of demand',
+                    'confidence': 0.8,
+                    'characteristics': [
+                        'Volume spike at support',
+                        'Price holds above previous low',
+                        'Early accumulation signs'
+                    ]
+                }
+            
+            # Phase B: Building the Cause
+            elif 0.2 <= position_in_tr <= 0.6 and vol_pattern['trend'] == 'stable':
+                return {
+                    'schematic_phase': 'B',
+                    'description': 'Building the Cause - Accumulation continues',
+                    'confidence': 0.7,
+                    'characteristics': [
+                        'Sideways price action',
+                        'Stable volume',
+                        'Building accumulation base'
+                    ]
+                }
+            
+            # Phase C: The Spring
+            elif has_spring and position_in_tr < 0.4:
+                return {
+                    'schematic_phase': 'C',
+                    'description': 'The Spring - Final shakeout before markup',
+                    'confidence': 0.9,
+                    'characteristics': [
+                        'Spring below TR low',
+                        'Quick recovery',
+                        'Volume confirmation'
+                    ]
+                }
+            
+            # Phase D: Sign of Strength
+            elif has_sos and position_in_tr > 0.5:
+                return {
+                    'schematic_phase': 'D',
+                    'description': 'Sign of Strength - Breakout preparation',
+                    'confidence': 0.8,
+                    'characteristics': [
+                        'Strong upward move',
+                        'Volume expansion',
+                        'Approaching TR high'
+                    ]
+                }
+            
+            # Phase E: Markup
+            elif current_price > tr_high:
+                return {
+                    'schematic_phase': 'E',
+                    'description': 'Markup - Uptrend begins',
+                    'confidence': 0.9,
+                    'characteristics': [
+                        'Breakout above TR high',
+                        'Volume confirmation',
+                        'Uptrend established'
+                    ]
+                }
+            
+            else:
+                return {
+                    'schematic_phase': 'B',
+                    'description': 'Building the Cause - General accumulation',
+                    'confidence': 0.5,
+                    'characteristics': ['Accumulation phase in progress']
+                }
+        
+        elif phase.startswith('Distribution'):
+            # Similar logic for Distribution phases
+            if position_in_tr > 0.7:
+                return {
+                    'schematic_phase': 'A',
+                    'description': 'Preliminary Resistance - First signs of supply',
+                    'confidence': 0.8,
+                    'characteristics': [
+                        'Volume spike at resistance',
+                        'Price holds below previous high',
+                        'Early distribution signs'
+                    ]
+                }
+            elif 0.4 <= position_in_tr <= 0.8:
+                return {
+                    'schematic_phase': 'B',
+                    'description': 'Building the Cause - Distribution continues',
+                    'confidence': 0.7,
+                    'characteristics': [
+                        'Sideways price action',
+                        'Stable volume',
+                        'Building distribution base'
+                    ]
+                }
+            elif current_price < tr_low:
+                return {
+                    'schematic_phase': 'E',
+                    'description': 'Markdown - Downtrend begins',
+                    'confidence': 0.9,
+                    'characteristics': [
+                        'Breakdown below TR low',
+                        'Volume confirmation',
+                        'Downtrend established'
+                    ]
+                }
+            else:
+                return {
+                    'schematic_phase': 'B',
+                    'description': 'Building the Cause - General distribution',
+                    'confidence': 0.5,
+                    'characteristics': ['Distribution phase in progress']
+                }
+        
+        elif phase.startswith('Markup'):
+            return {
+                'schematic_phase': 'E',
+                'description': 'Markup - Uptrend in progress',
+                'confidence': 0.9,
+                'characteristics': [
+                    'Above TR high',
+                    'Uptrend established',
+                    'Volume supporting trend'
+                ]
+            }
+        
+        elif phase.startswith('Markdown'):
+            return {
+                'schematic_phase': 'E',
+                'description': 'Markdown - Downtrend in progress',
+                'confidence': 0.9,
+                'characteristics': [
+                    'Below TR low',
+                    'Downtrend established',
+                    'Volume supporting trend'
+                ]
+            }
+        
+        else:
+            return {
+                'schematic_phase': 'Unknown',
+                'description': 'Phase not identified',
+                'confidence': 0.0,
+                'characteristics': []
+            }
+        
+    except Exception as e:
+        logger.error(f"Error identifying schematic phase: {e}")
+        return {
+            'schematic_phase': 'Unknown',
+            'description': f'Error: {str(e)}',
+            'confidence': 0.0,
+            'characteristics': []
+        }
+
+
+def validate_phase_transition(current_phase: str, new_phase: str, 
+                              df: pd.DataFrame, tr_low: float, tr_high: float) -> Dict[str, Any]:
+    """
+    Validate Wyckoff phase transitions (SIMPLIFIED - 4 major transitions only).
+    
+    Wyckoff phase transitions must follow logical sequence:
+    - Accumulation → Markup (requires LPS + SOS + breakout)
+    - Distribution → Markdown (requires UT + SOW + breakdown)
+    - Markup → Distribution (requires topping pattern)
+    - Markdown → Accumulation (requires Spring + Test)
+    
+    Args:
+        current_phase: Current Wyckoff phase
+        new_phase: Proposed new phase
+        df: DataFrame with OHLCV data
+        tr_low: Trading Range low price
+        tr_high: Trading Range high price
+        
+    Returns:
+        Dict containing:
+        - valid: Whether transition is valid
+        - confidence: Transition confidence (0-1)
+        - reason: Explanation of validation result
+        - suggested_phase: Alternative phase if invalid
+        
+    Example:
+        >>> validation = validate_phase_transition("Accumulation", "Markup", df, 100, 120)
+        >>> print(f"Valid: {validation['valid']}")
+    """
+    try:
+        # Define major transitions
+        major_transitions = [
+            ('Accumulation (Tích lũy)', 'Markup (Tăng giá)'),
+            ('Distribution (Phân phối)', 'Markdown (Giảm giá)'),
+            ('Markup (Tăng giá)', 'Distribution (Phân phối)'),
+            ('Markdown (Giảm giá)', 'Accumulation (Tích lũy)')
+        ]
+        
+        # If not a major transition, accept it
+        if (current_phase, new_phase) not in major_transitions:
+            return {
+                'valid': True,
+                'confidence': 0.7,
+                'reason': 'Minor transition - no special validation required',
+                'suggested_phase': new_phase
+            }
+        
+        confidence = 0.7
+        recent_df = df.tail(20)
+        current_price = df['close'].iloc[-1]
+        
+        # Validate Accumulation → Markup
+        if current_phase == 'Accumulation (Tích lũy)' and new_phase == 'Markup (Tăng giá)':
+            # Check for LPS
+            lps_result = detect_last_point_of_support(df, tr_high)
+            has_lps = lps_result['detected']
+            
+            # Check for recent SOS
+            has_recent_sos = recent_df['sos_sow'].max() > 0.7
+            
+            # Check for breakout
+            has_breakout = current_price > tr_high * 1.02
+            
+            if not (has_lps and has_recent_sos and has_breakout):
+                return {
+                    'valid': False,
+                    'confidence': 0.4,
+                    'reason': 'Missing LPS, SOS, or breakout for Markup transition',
+                    'suggested_phase': 'Accumulation (Tích lũy)'
+                }
+            
+            confidence = 0.9
+        
+        # Validate Distribution → Markdown
+        elif current_phase == 'Distribution (Phân phối)' and new_phase == 'Markdown (Giảm giá)':
+            # Check for Upthrust/UTAD
+            has_upthrust = recent_df['spring_ut'].max() > 0.7
+            
+            # Check for recent SOW
+            has_recent_sow = recent_df['sos_sow'].max() > 0.7
+            
+            # Check for breakdown
+            has_breakdown = current_price < tr_low * 0.98
+            
+            if not (has_upthrust and has_recent_sow and has_breakdown):
+                return {
+                    'valid': False,
+                    'confidence': 0.4,
+                    'reason': 'Missing Upthrust, SOW, or breakdown for Markdown transition',
+                    'suggested_phase': 'Distribution (Phân phối)'
+                }
+            
+            confidence = 0.9
+        
+        # Validate Markup → Distribution
+        elif current_phase == 'Markup (Tăng giá)' and new_phase == 'Distribution (Phân phối)':
+            # Check for topping pattern (price near TR high, volume divergence)
+            vol_pattern = analyze_volume_pattern(df)
+            near_tr_high = current_price > tr_high * 0.95
+            
+            if not (near_tr_high and vol_pattern['bias'] == 'bearish'):
+                return {
+                    'valid': False,
+                    'confidence': 0.4,
+                    'reason': 'Missing topping pattern for Distribution transition',
+                    'suggested_phase': 'Markup (Tăng giá)'
+                }
+            
+            confidence = 0.8
+        
+        # Validate Markdown → Accumulation
+        elif current_phase == 'Markdown (Giảm giá)' and new_phase == 'Accumulation (Tích lũy)':
+            # Check for Spring + Test
+            has_spring = recent_df['spring_ut'].max() > 0.7
+            has_test = recent_df['st'].max() > 0.5
+            
+            if not (has_spring and has_test):
+                return {
+                    'valid': False,
+                    'confidence': 0.4,
+                    'reason': 'Missing Spring + Test for Accumulation transition',
+                    'suggested_phase': 'Markdown (Giảm giá)'
+                }
+            
+            confidence = 0.8
+        
+        logger.info(f"Phase transition validated: {current_phase} → {new_phase} (confidence: {confidence:.2f})")
+        
+        return {
+            'valid': True,
+            'confidence': confidence,
+            'reason': f'Valid transition: {current_phase} → {new_phase}',
+            'suggested_phase': new_phase
+        }
+        
+    except Exception as e:
+        logger.error(f"Error validating phase transition: {e}")
+        return {
+            'valid': False,
+            'confidence': 0.0,
+            'reason': f'Error: {str(e)}',
+            'suggested_phase': current_phase
+        }
 
 
 def analyze_recent_signals(df: pd.DataFrame) -> List[Dict[str, Any]]:
