@@ -84,7 +84,7 @@ def generate_phase_history(df: pd.DataFrame, summary: Dict[str, Any], symbol: st
                         'phase': current_phase,
                         'start_date': phase_start_date.strftime('%Y-%m-%d'),
                         'end_date': date.strftime('%Y-%m-%d'),
-                        'duration_days': (date - phase_start_date).days,
+                        'duration_days': (date - phase_start_date).days + 1,  # +1 để bao gồm cả ngày bắt đầu và kết thúc
                         'start_price': float(start_row['close']),
                         'end_price': float(prev_row['close']),
                         'end_event_score': float(prev_row.get('event_score', 0)),
@@ -104,7 +104,7 @@ def generate_phase_history(df: pd.DataFrame, summary: Dict[str, Any], symbol: st
                 'phase': current_phase,
                 'start_date': phase_start_date.strftime('%Y-%m-%d'),
                 'end_date': df.index[-1].strftime('%Y-%m-%d'),
-                'duration_days': (df.index[-1] - phase_start_date).days,
+                'duration_days': (df.index[-1] - phase_start_date).days + 1,  # +1 để bao gồm cả ngày bắt đầu và kết thúc
                 'start_price': float(start_row['close']),
                 'end_price': float(last_row['close']),
                 'end_event_score': float(last_row.get('event_score', 0)),
