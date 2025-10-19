@@ -1,0 +1,106 @@
+{
+  "symbol": "HHV",
+  "current_price": 15700.0,
+  "trading_range": {
+    "low": 15050.0,
+    "high": 16450.0,
+    "confidence": 0.44300941391780424
+  },
+  "position_in_tr": 0.4642857142857143,
+  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-03 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-03 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-12 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-12 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-18 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-18 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-24 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-24 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-19 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-19 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "confidence": 0.8,
+      "priority": "low"
+    },
+    {
+      "text": "Stop loss ngoài TR boundaries",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-09-03 00:00:00 (score: 2.97)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

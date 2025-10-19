@@ -1,0 +1,106 @@
+{
+  "symbol": "EVF",
+  "current_price": 13850.0,
+  "trading_range": {
+    "low": 13200.0,
+    "high": 16350.0,
+    "confidence": 0.7958120845566357
+  },
+  "position_in_tr": 0.20634920634920634,
+  "wyckoff_phase": "Accumulation (Tích lũy)",
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-11 00:00:00",
+      "type": "Spring/UT",
+      "score": 3.033333333333333,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-11 00:00:00",
+      "type": "ST",
+      "score": 3.033333333333333,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-11 00:00:00",
+      "type": "SC/BC",
+      "score": 3.033333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-01 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-01 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-09 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-09 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-30 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-30 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-15 00:00:00",
+      "type": "Spring/UT",
+      "score": 1.9666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Smart money đang tích lũy",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại Spring + Test thành công",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi SOS breakout qua TR High để xác nhận chuyển sang Markup",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss dưới Spring low",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-09-11 00:00:00 (score: 3.03)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
+}

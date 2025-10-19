@@ -1,0 +1,106 @@
+{
+  "symbol": "NLG",
+  "current_price": 38650.0,
+  "trading_range": {
+    "low": 36193.85,
+    "high": 38530.415,
+    "confidence": 0.4081876939334284
+  },
+  "position_in_tr": 1.051179830220858,
+  "wyckoff_phase": "Markup (Tăng giá)",
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-24 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.966666666666667,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-24 00:00:00",
+      "type": "ST",
+      "score": 2.966666666666667,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-07 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-07 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-09 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-09-09 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Xu hướng tăng đã được xác lập sau SOS breakout",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại BU/LPS (Back-up/Last Point of Support)",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi continuation patterns: spread rộng, close gần high, volume ủng hộ",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss dưới TR Low hoặc LPS gần nhất",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-08-25 00:00:00 (score: 2.97)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
+}

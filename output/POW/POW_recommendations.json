@@ -1,0 +1,101 @@
+{
+  "symbol": "POW",
+  "current_price": 14150.0,
+  "trading_range": {
+    "low": 13950.0,
+    "high": 16150.0,
+    "confidence": 0.48219075419127216
+  },
+  "position_in_tr": 0.09090909090909091,
+  "wyckoff_phase": "Chuyển tiếp",
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-21 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.7666666666666666,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-21 00:00:00",
+      "type": "ST",
+      "score": 2.7666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.5,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "ST",
+      "score": 2.5,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "Spring/UT",
+      "score": 2.1666666666666665,
+      "description": "Spring hoặc Upthrust pattern"
+    },
+    {
+      "date": "2025-08-19 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-14 00:00:00",
+      "type": "ST",
+      "score": 1.2666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-18 00:00:00",
+      "type": "ST",
+      "score": 1.2666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SC/BC",
+      "score": 1.2,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.7,
+      "priority": "medium"
+    },
+    {
+      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "confidence": 0.8,
+      "priority": "medium"
+    },
+    {
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu Spring/UT ngày 2025-08-21 00:00:00 (score: 2.77)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

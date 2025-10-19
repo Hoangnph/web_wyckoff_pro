@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN100 Wyckoff Analysis Dashboard</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wyckoff-green': '#10b981',
+                        'wyckoff-red': '#ef4444',
+                        'wyckoff-blue': '#3b82f6',
+                        'wyckoff-yellow': '#f59e0b',
+                        'wyckoff-gray': '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <div id="app" class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">VN100 Wyckoff Analysis Dashboard</h1>
+                        <p class="text-sm text-gray-600">Phân tích Wyckoff cho 100 mã cổ phiếu VN100</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-500">{{ lastUpdated }}</span>
+                        <button @click="refreshData" 
+                                :disabled="loading"
+                                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50">
+                            {{ loading ? 'Đang tải...' : 'Làm mới' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- Wyckoff Glossary -->
+            <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                <h2 class="text-lg font-semibold text-blue-900 mb-4">📚 Thuật ngữ Wyckoff Analysis</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <h3 class="font-semibold text-blue-800 mb-2">Các Pha Wyckoff:</h3>
+                        <ul class="space-y-1 text-blue-700">
+                            <li><span class="inline-block w-3 h-3 bg-green-100 rounded-full mr-2"></span><strong>Accumulation:</strong> Smart money tích lũy</li>
+                            <li><span class="inline-block w-3 h-3 bg-red-100 rounded-full mr-2"></span><strong>Distribution:</strong> Smart money phân phối</li>
+                            <li><span class="inline-block w-3 h-3 bg-blue-100 rounded-full mr-2"></span><strong>Markup:</strong> Xu hướng tăng</li>
+                            <li><span class="inline-block w-3 h-3 bg-yellow-100 rounded-full mr-2"></span><strong>Markdown:</strong> Xu hướng giảm</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-blue-800 mb-2">Các Events:</h3>
+                        <ul class="space-y-1 text-blue-700">
+                            <li><strong>SC/BC:</strong> Selling/Buying Climax</li>
+                            <li><strong>AR:</strong> Automatic Rally</li>
+                            <li><strong>ST:</strong> Secondary Test</li>
+                            <li><strong>Spring/UT:</strong> Spring/Upthrust</li>
+                            <li><strong>SOS/SOW:</strong> Sign of Strength/Weakness</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-blue-800 mb-2">Chỉ số:</h3>
+                        <ul class="space-y-1 text-blue-700">
+                            <li><strong>Event Score:</strong> Điểm tín hiệu Wyckoff</li>
+                            <li><strong>TR Confidence:</strong> Độ tin cậy Trading Range</li>
+                            <li><strong>Risk Level:</strong> Mức rủi ro đầu tư</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-xs text-blue-600 mt-3">
+                    💡 <strong>Mẹo:</strong> Di chuột vào các badge màu để xem giải thích chi tiết về từng trạng thái
+                </p>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Search -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tìm kiếm mã</label>
+                        <input v-model="searchTerm" 
+                               type="text" 
+                               placeholder="Nhập mã cổ phiếu..."
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    
+                    <!-- Phase Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Lọc theo pha</label>
+                        <select v-model="selectedPhase" 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Tất cả pha</option>
+                            <option value="Accumulation (Tích lũy)">Accumulation (Tích lũy)</option>
+                            <option value="Distribution (Phân phối)">Distribution (Phân phối)</option>
+                            <option value="Markup (Tăng giá)">Markup (Tăng giá)</option>
+                            <option value="Markdown (Giảm giá)">Markdown (Giảm giá)</option>
+                            <option value="Trading Range (Biên ngang)">Trading Range (Biên ngang)</option>
+                            <option value="Chuyển tiếp">Chuyển tiếp</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sort -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Sắp xếp theo</label>
+                        <select v-model="sortBy" 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="symbol">Mã cổ phiếu</option>
+                            <option value="phase">Pha Wyckoff</option>
+                            <option value="last_close">Giá đóng cửa</option>
+                            <option value="event_score">Event Score</option>
+                            <option value="risk_level">Mức rủi ro</option>
+                            <option value="tr_confidence">TR Confidence</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Summary Stats -->
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-6 gap-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900">{{ totalSymbols }}</div>
+                        <div class="text-sm text-gray-600">Tổng mã</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-wyckoff-green">{{ phaseCounts.accumulation }}</div>
+                        <div class="text-sm text-gray-600">Accumulation</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-wyckoff-red">{{ phaseCounts.distribution }}</div>
+                        <div class="text-sm text-gray-600">Distribution</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-wyckoff-blue">{{ phaseCounts.markup }}</div>
+                        <div class="text-sm text-gray-600">Markup</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-wyckoff-yellow">{{ phaseCounts.markdown }}</div>
+                        <div class="text-sm text-gray-600">Markdown</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-wyckoff-gray">{{ phaseCounts.transition }}</div>
+                        <div class="text-sm text-gray-600">Chuyển tiếp</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th @click="toggleSort('symbol')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    Mã cổ phiếu
+                                    <span v-if="sortBy === 'symbol'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th @click="toggleSort('phase')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    Pha Wyckoff
+                                    <span v-if="sortBy === 'phase'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th @click="toggleSort('last_close')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    Giá đóng cửa
+                                    <span v-if="sortBy === 'last_close'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th @click="toggleSort('event_score')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    Event Score
+                                    <span v-if="sortBy === 'event_score'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th @click="toggleSort('risk_level')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    Mức rủi ro
+                                    <span v-if="sortBy === 'risk_level'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th @click="toggleSort('tr_confidence')" 
+                                    class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
+                                    TR Confidence
+                                    <span v-if="sortBy === 'tr_confidence'" class="ml-1">{{ sortOrder === 'asc' ? '↑' : '↓' }}</span>
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                    Hành động
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr v-for="stock in filteredStocks" 
+                                :key="stock.symbol"
+                                @click="viewStock(stock.symbol)"
+                                class="hover:bg-gray-50 cursor-pointer">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-gray-900">{{ stock.symbol }}</div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span :class="getPhaseColor(stock.phase)" 
+                                          class="inline-flex px-2 py-1 text-xs font-semibold rounded-full cursor-help"
+                                          :title="getPhaseTooltip(stock.phase)">
+                                        {{ stock.phase }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ formatPrice(stock.last_close) }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 cursor-help" 
+                                    :title="getEventScoreTooltip(stock.event_score)">
+                                    {{ stock.event_score.toFixed(2) }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span :class="getRiskColor(stock.risk_level)" 
+                                          class="inline-flex px-2 py-1 text-xs font-semibold rounded-full cursor-help"
+                                          :title="getRiskTooltip(stock.risk_level)">
+                                        {{ stock.risk_level }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 cursor-help" 
+                                    :title="getTRConfidenceTooltip(stock.tr_confidence)">
+                                    {{ (stock.tr_confidence * 100).toFixed(1) }}%
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button @click.stop="viewStock(stock.symbol)"
+                                            class="text-blue-600 hover:text-blue-900">
+                                        Xem chi tiết
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Loading State -->
+                <div v-if="loading" class="text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                    <p class="mt-2 text-gray-600">Đang tải dữ liệu...</p>
+                </div>
+                
+                <!-- Empty State -->
+                <div v-if="!loading && filteredStocks.length === 0" class="text-center py-8">
+                    <p class="text-gray-600">Không tìm thấy mã cổ phiếu nào phù hợp</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    stocks: [],
+                    loading: false,
+                    searchTerm: '',
+                    selectedPhase: '',
+                    sortBy: 'symbol',
+                    sortOrder: 'asc',
+                    lastUpdated: ''
+                }
+            },
+            computed: {
+                filteredStocks() {
+                    let filtered = this.stocks.filter(stock => {
+                        const matchesSearch = stock.symbol.toLowerCase().includes(this.searchTerm.toLowerCase());
+                        const matchesPhase = !this.selectedPhase || stock.phase === this.selectedPhase;
+                        return matchesSearch && matchesPhase;
+                    });
+                    
+                    // Sort
+                    filtered.sort((a, b) => {
+                        let aVal = a[this.sortBy];
+                        let bVal = b[this.sortBy];
+                        
+                        if (typeof aVal === 'string') {
+                            aVal = aVal.toLowerCase();
+                            bVal = bVal.toLowerCase();
+                        }
+                        
+                        if (this.sortOrder === 'asc') {
+                            return aVal > bVal ? 1 : -1;
+                        } else {
+                            return aVal < bVal ? 1 : -1;
+                        }
+                    });
+                    
+                    return filtered;
+                },
+                totalSymbols() {
+                    return this.stocks.length;
+                },
+                phaseCounts() {
+                    const counts = {
+                        accumulation: 0,
+                        distribution: 0,
+                        markup: 0,
+                        markdown: 0,
+                        tradingRange: 0,
+                        transition: 0
+                    };
+                    
+                    this.stocks.forEach(stock => {
+                        if (stock.phase.includes('Accumulation')) counts.accumulation++;
+                        else if (stock.phase.includes('Distribution')) counts.distribution++;
+                        else if (stock.phase.includes('Markup')) counts.markup++;
+                        else if (stock.phase.includes('Markdown')) counts.markdown++;
+                        else if (stock.phase.includes('Trading Range')) counts.tradingRange++;
+                        else counts.transition++;
+                    });
+                    
+                    return counts;
+                }
+            },
+            methods: {
+                async loadDashboardData() {
+                    this.loading = true;
+                    try {
+                        const response = await fetch('/output/dashboard_data.json');
+                        if (!response.ok) {
+                            throw new Error('Failed to load dashboard data');
+                        }
+                        const data = await response.json();
+                        this.stocks = data.symbols || [];
+                        this.lastUpdated = new Date(data.generated_at).toLocaleString('vi-VN');
+                    } catch (error) {
+                        console.error('Error loading dashboard data:', error);
+                        this.stocks = [];
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                refreshData() {
+                    this.loadDashboardData();
+                },
+                toggleSort(column) {
+                    if (this.sortBy === column) {
+                        this.sortOrder = this.sortOrder === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        this.sortBy = column;
+                        this.sortOrder = 'asc';
+                    }
+                },
+                viewStock(symbol) {
+                    window.open(`index.html?symbol=${symbol}`, '_blank');
+                },
+                formatPrice(price) {
+                    return new Intl.NumberFormat('vi-VN').format(price);
+                },
+                getPhaseColor(phase) {
+                    if (phase.includes('Accumulation')) return 'bg-green-100 text-green-800';
+                    if (phase.includes('Distribution')) return 'bg-red-100 text-red-800';
+                    if (phase.includes('Markup')) return 'bg-blue-100 text-blue-800';
+                    if (phase.includes('Markdown')) return 'bg-yellow-100 text-yellow-800';
+                    if (phase.includes('Trading Range')) return 'bg-purple-100 text-purple-800';
+                    return 'bg-gray-100 text-gray-800';
+                },
+                getRiskColor(riskLevel) {
+                    if (riskLevel.includes('Thấp')) return 'bg-green-100 text-green-800';
+                    if (riskLevel.includes('Trung bình')) return 'bg-yellow-100 text-yellow-800';
+                    if (riskLevel.includes('Cao')) return 'bg-red-100 text-red-800';
+                    return 'bg-gray-100 text-gray-800';
+                },
+                getPhaseTooltip(phase) {
+                    const tooltips = {
+                        'Accumulation (Tích lũy)': 'Smart money đang tích lũy cổ phiếu. Giá thường ở gần đáy TR, chờ Spring + Test để mua.',
+                        'Distribution (Phân phối)': 'Smart money đang phân phối cổ phiếu. Giá thường ở gần đỉnh TR, cảnh giác Upthrust.',
+                        'Markup (Tăng giá)': 'Xu hướng tăng đã được xác lập sau SOS breakout. Ưu tiên mua tại BU/LPS.',
+                        'Markdown (Giảm giá)': 'Xu hướng giảm đã được xác lập sau SOW breakdown. Tránh mua, xem xét bán.',
+                        'Trading Range (Biên ngang)': 'Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng.',
+                        'Chuyển tiếp': 'Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng.'
+                    };
+                    return tooltips[phase] || 'Pha Wyckoff không xác định';
+                },
+                getRiskTooltip(riskLevel) {
+                    const tooltips = {
+                        'Thấp - Smart money đang tích lũy/phân phối': 'Rủi ro thấp: Smart money đang tích lũy hoặc phân phối, thị trường có tính toán.',
+                        'Trung bình - Xu hướng đã xác lập': 'Rủi ro trung bình: Xu hướng đã rõ ràng, theo dõi continuation patterns.',
+                        'Trung bình - Chờ confirmation': 'Rủi ro trung bình: Cần thêm tín hiệu xác nhận trước khi vào lệnh.',
+                        'Cao - TR không rõ ràng': 'Rủi ro cao: Trading Range không rõ ràng, khó xác định điểm vào/ra.',
+                        'Cao - Nhiều tín hiệu mâu thuẫn': 'Rủi ro cao: Có nhiều tín hiệu mâu thuẫn, thị trường không nhất quán.'
+                    };
+                    return tooltips[riskLevel] || 'Mức rủi ro không xác định';
+                },
+                getEventScoreTooltip(eventScore) {
+                    if (eventScore === 0) {
+                        return 'Event Score: 0 - Không có tín hiệu Wyckoff events gần đây';
+                    } else if (eventScore < 1) {
+                        return `Event Score: ${eventScore.toFixed(2)} - Có một số tín hiệu Wyckoff nhẹ`;
+                    } else if (eventScore < 2) {
+                        return `Event Score: ${eventScore.toFixed(2)} - Có tín hiệu Wyckoff rõ ràng`;
+                    } else {
+                        return `Event Score: ${eventScore.toFixed(2)} - Nhiều tín hiệu Wyckoff mạnh, cần chú ý`;
+                    }
+                },
+                getTRConfidenceTooltip(confidence) {
+                    const percentage = (confidence * 100).toFixed(1);
+                    if (confidence < 0.3) {
+                        return `TR Confidence: ${percentage}% - Trading Range không rõ ràng, độ tin cậy thấp`;
+                    } else if (confidence < 0.6) {
+                        return `TR Confidence: ${percentage}% - Trading Range có thể xác định được, độ tin cậy trung bình`;
+                    } else {
+                        return `TR Confidence: ${percentage}% - Trading Range rõ ràng, độ tin cậy cao`;
+                    }
+                }
+            },
+            mounted() {
+                this.loadDashboardData();
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

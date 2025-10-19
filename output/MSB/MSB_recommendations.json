@@ -1,0 +1,106 @@
+{
+  "symbol": "MSB",
+  "current_price": 13050.0,
+  "trading_range": {
+    "low": 14332.76,
+    "high": 15416.05,
+    "confidence": 0.4332451569794178
+  },
+  "position_in_tr": -1.1841335191869227,
+  "wyckoff_phase": "Markdown (Giảm giá)",
+  "market_regime": {
+    "risk_on": true,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-15 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.3333333333333335,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-08-15 00:00:00",
+      "type": "SC/BC",
+      "score": 2.3333333333333335,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.2,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SC/BC",
+      "score": 2.2,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.1333333333333333,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-08-25 00:00:00",
+      "type": "SC/BC",
+      "score": 2.1333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.1333333333333333,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "SC/BC",
+      "score": 2.1333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-10-07 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.6666666666666665,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-08-01 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Xu hướng giảm đã được xác lập sau SOW breakdown",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Tránh mua, xem xét bán/hedge",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Chờ Spring + Test thành công để cân nhắc mua lại",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss trên TR High hoặc resistance gần nhất",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SOS/SOW ngày 2025-08-15 00:00:00 (score: 2.33)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
+}

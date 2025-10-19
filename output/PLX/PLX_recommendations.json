@@ -1,0 +1,71 @@
+{
+  "symbol": "PLX",
+  "current_price": 33550.0,
+  "trading_range": {
+    "low": 33300.0,
+    "high": 39750.0,
+    "confidence": 0.4912928330082409
+  },
+  "position_in_tr": 0.03875968992248062,
+  "wyckoff_phase": "Chuyển tiếp",
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-07-29 00:00:00",
+      "type": "SC/BC",
+      "score": 0.8,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "SC/BC",
+      "score": 0.7333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-24 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-08 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-15 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.5800000000000001,
+      "priority": "medium"
+    },
+    {
+      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "confidence": 0.6799999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 0.8800000000000001,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SC/BC ngày 2025-07-29 00:00:00 (score: 0.80)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

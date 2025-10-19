@@ -1,0 +1,82 @@
+{
+  "symbol": "TLG",
+  "current_price": 52800.0,
+  "trading_range": {
+    "low": 50100.0,
+    "high": 56200.0,
+    "confidence": 0.46354144754779336
+  },
+  "position_in_tr": 0.4426229508196721,
+  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-04 00:00:00",
+      "type": "SOS/SOW",
+      "score": 2.0,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-09-04 00:00:00",
+      "type": "SC/BC",
+      "score": 2.0,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-05 00:00:00",
+      "type": "SC/BC",
+      "score": 1.1333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-07-25 00:00:00",
+      "type": "ST",
+      "score": 1.0,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-08 00:00:00",
+      "type": "SC/BC",
+      "score": 0.9333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-09-15 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
+      "confidence": 0.8999999999999999,
+      "priority": "medium"
+    },
+    {
+      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "confidence": 0.8,
+      "priority": "low"
+    },
+    {
+      "text": "Stop loss ngoài TR boundaries",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SOS/SOW ngày 2025-09-04 00:00:00 (score: 2.00)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}

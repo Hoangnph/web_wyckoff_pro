@@ -1,0 +1,106 @@
+{
+  "symbol": "REE",
+  "current_price": 62900.0,
+  "trading_range": {
+    "low": 49654.16,
+    "high": 56871.84,
+    "confidence": 0.4595165465338067
+  },
+  "position_in_tr": 1.8351935802086001,
+  "wyckoff_phase": "Markup (Tăng giá)",
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-08-08 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.7333333333333334,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-08-08 00:00:00",
+      "type": "SC/BC",
+      "score": 1.7333333333333334,
+      "description": "Selling Climax hoặc Buying Climax"
+    },
+    {
+      "date": "2025-08-11 00:00:00",
+      "type": "ST",
+      "score": 1.6666666666666665,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-12 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.6666666666666665,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-08-18 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-08-26 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-09-15 00:00:00",
+      "type": "SOS/SOW",
+      "score": 1.4666666666666666,
+      "description": "Sign of Strength hoặc Sign of Weakness"
+    },
+    {
+      "date": "2025-09-29 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-10-03 00:00:00",
+      "type": "ST",
+      "score": 1.4666666666666666,
+      "description": "Secondary Test"
+    },
+    {
+      "date": "2025-07-30 00:00:00",
+      "type": "ST",
+      "score": 1.4,
+      "description": "Secondary Test"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Xu hướng tăng đã được xác lập sau SOS breakout",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại BU/LPS (Back-up/Last Point of Support)",
+      "confidence": 0.9733333333333334,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi continuation patterns: spread rộng, close gần high, volume ủng hộ",
+      "confidence": 0.8733333333333333,
+      "priority": "medium"
+    },
+    {
+      "text": "Stop loss dưới TR Low hoặc LPS gần nhất",
+      "confidence": 1.0,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SOS/SOW ngày 2025-08-08 00:00:00 (score: 1.73)",
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
+  ],
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
+}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wyckoff Report</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 24px; color: #222; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; position: sticky; top: 0; background: white; z-index: 50; padding: 12px 0; border-bottom: 1px solid #e0e0e0; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 14px; font-size: 12px; margin-left: 8px; }
+    .bull { background: #e8f5e9; color: #1b5e20; }
+    .bear { background: #ffebee; color: #b71c1c; }
+    .neutral { background: #eceff1; color: #37474f; }
+    
+    /* Wyckoff Phase & Risk Level Colors */
+    .bg-green-100 { background-color: #dcfce7; }
+    .text-green-800 { color: #166534; }
+    .bg-red-100 { background-color: #fee2e2; }
+    .text-red-800 { color: #991b1b; }
+    .bg-blue-100 { background-color: #dbeafe; }
+    .text-blue-800 { color: #1e40af; }
+    .bg-yellow-100 { background-color: #fef3c7; }
+    .text-yellow-800 { color: #92400e; }
+    .bg-purple-100 { background-color: #e9d5ff; }
+    .text-purple-800 { color: #6b21a8; }
+    .bg-gray-100 { background-color: #f3f4f6; }
+    .text-gray-800 { color: #1f2937; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 18px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .muted { color: #666; }
+    #chart { border: 1px solid #e0e0e0; border-radius: 8px; }
+    h2 { margin: 16px 0 8px; }
+    ul { margin: 8px 0 0 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    .section-title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #607d8b; margin: 8px 0; }
+    .small { font-size: 12px; }
+    .controls { margin-bottom: 12px; display: flex; gap: 8px; position: sticky; top: 60px; background: white; z-index: 49; padding: 8px 0; }
+    input[type=text]{ padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; }
+    button { padding: 6px 12px; border: 1px solid #ddd; background: #fafafa; border-radius: 6px; cursor: pointer; }
+    .navigation { display: flex; gap: 8px; align-items: center; }
+    .nav-btn { padding: 8px 12px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    .nav-btn:hover:not(:disabled) { background: #0056b3; }
+    .nav-btn:disabled { background: #ccc; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div id="app" class="container">
+    <div class="header">
+      <div>
+        <h1>{{ symbol }} Wyckoff Analysis</h1>
+        <div class="muted">Nguồn: summary/analysis CSV</div>
+      </div>
+      <div class="navigation">
+        <button @click="goToDashboard" class="nav-btn">← Dashboard</button>
+        <button @click="previousStock" :disabled="!hasPrevious" class="nav-btn">← Trước</button>
+        <button @click="nextStock" :disabled="!hasNext" class="nav-btn">Tiếp →</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select v-model="symbol" @change="loadData" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+        <option value="">Chọn mã cổ phiếu</option>
+        <option v-for="sym in availableSymbols" :key="sym" :value="sym">{{ sym }}</option>
+      </select>
+      <input v-model="symbol" @input="loadData" placeholder="Hoặc nhập mã khác" style="padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <button @click="exportPDF" :disabled="!canExportPDF">Xuất PDF</button>
+      <div style="margin-left: 10px; font-size: 12px; color: #666;">
+        Có {{ availableSymbols.length }} mã: {{ availableSymbols.join(', ') }}
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="chart"></div>
+      <p class="muted">Biểu đồ tương tác: di chuột để xem chi tiết; đường đứt đoạn là biên TR; đường cam là SMA200.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Trạng thái & Định hướng
+          <span class="badge" :class="badgeClass">{{ bias }}</span>
+        </h2>
+        <ul>
+          <li>Last close: <b>{{ lastCloseFmt }}</b></li>
+          <li>Event score (latest): <b>{{ lastEventScoreFmt }}</b></li>
+          <li>Risk regime: <b>{{ riskOn ? 'Risk-On' : 'Risk-Off' }}</b></li>
+          <li>Volatility: <b>{{ highVol ? 'High' : 'Normal' }}</b></li>
+          <li>Pha (ước lượng): <b>{{ phaseVi }}</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Trading Range (TR)</h2>
+        <ul>
+          <li>TR Low: <b>{{ trLow == null ? '—' : (trLow / 1000).toFixed(2) }}</b></li>
+          <li>TR High: <b>{{ trHigh == null ? '—' : (trHigh / 1000).toFixed(2) }}</b></li>
+          <li>Confidence: <b>{{ trConf.toFixed(2) }}</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h2>Lịch sử các pha Wyckoff</h2>
+        <button @click="showAllPhases = !showAllPhases" 
+                :style="{ 
+                  background: showAllPhases ? '#e3f2fd' : '#f5f5f5', 
+                  color: showAllPhases ? '#1976d2' : '#666',
+                  border: '1px solid #ddd',
+                  borderRadius: '6px',
+                  padding: '6px 12px',
+                  fontSize: '12px',
+                  cursor: 'pointer'
+                }">
+          {{ showAllPhases ? 'Thu gọn' : `Xem tất cả (${phaseHistory.length})` }}
+        </button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Pha</th>
+            <th>Bắt đầu</th>
+            <th>Kết thúc</th>
+            <th>Thời gian</th>
+            <th>Giá cuối</th>
+            <th>Event Score</th>
+            <th>Risk Level</th>
+            <th>TR Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="phase in displayedPhaseHistory" :key="`${phase.startDate}_${phase.phase}`">
+            <td>
+              <span :class="getPhaseColor(phase.phase)" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
+                {{ phase.phase }}
+              </span>
+            </td>
+            <td>{{ formatDate(phase.startDate) }}</td>
+            <td>{{ formatDate(phase.endDate) }}</td>
+            <td>{{ phase.duration }} ngày</td>
+            <td>{{ fmt(phase.endPrice / 1000) }}</td>
+            <td>{{ phase.endEventScore?.toFixed(2) || '—' }}</td>
+            <td>
+              <span :class="getRiskColor(phase.endRiskLevel)" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
+                {{ phase.endRiskLevel || '—' }}
+              </span>
+            </td>
+            <td>{{ (phase.trConfidence * 100).toFixed(0) }}%</td>
+          </tr>
+          <tr v-if="displayedPhaseHistory.length===0">
+            <td colspan="8" class="muted">Chưa có dữ liệu lịch sử pha</td>
+          </tr>
+          <tr v-if="!showAllPhases && phaseHistory.length > 5">
+            <td colspan="8" class="muted" style="text-align: center; font-style: italic;">
+              ... và {{ phaseHistory.length - 5 }} pha khác
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Tín hiệu gần đây</h2>
+      <div style="margin-bottom: 15px;">
+        <label>
+          <input type="checkbox" v-model="showOnlyRecent" @change="filterSignals"> Chỉ 30 ngày gần đây
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Sự kiện</th>
+            <th>Điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(s,i) in filteredSignals" :key="i">
+            <td>{{ formatDate(s.date) }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.score.toFixed(2) }}</td>
+          </tr>
+          <tr v-if="filteredSignals.length===0">
+            <td colspan="3" class="muted">Chưa có tín hiệu nổi bật gần đây</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small muted">Tổng cộng: {{ filteredSignals.length }} tín hiệu ({{ signals.length }} tổng)</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Chiến lược theo dõi - Mua</h2>
+        <p>Theo dõi Spring/Test thành công gần TR Low hoặc phá vỡ SOS qua TR High kèm khối lượng tăng và spread rộng; ưu tiên vào tại nhịp Back-Up/LPS.</p>
+      </div>
+      <div class="card">
+        <h2>Chiến lược theo dõi - Bán/Giảm tỷ trọng</h2>
+        <p>Cảnh giác Upthrust/UTAD thất bại gần TR High với khối lượng tăng, hoặc SOW breakdown khỏi TR Low; cơ hội bán/giảm tỷ trọng tại LPSY.</p>
+      </div>
+    </div>
+
+    <div class="card conclusion-section">
+      <h2>Kết luận xu hướng & Hành động hiện tại</h2>
+      <p><b>{{ conclusionTitle }}</b></p>
+      <ul>
+        <li v-for="(item, i) in conclusionItems" :key="i" v-html="item"></li>
+      </ul>
+      <p class="muted small">Gợi ý dựa trên heuristic Wyckoff, cần tự chịu trách nhiệm và xác nhận thêm bằng quản trị rủi ro.</p>
+    </div>
+
+    <div class="card recommendations-section" v-if="recommendations">
+      <h2>Phân tích Wyckoff chi tiết</h2>
+      <div class="grid">
+        <div>
+          <h3>Pha hiện tại</h3>
+          <p><strong>{{ recommendations.wyckoff_phase }}</strong></p>
+          <p>Vị trí trong TR: {{ (recommendations.position_in_tr * 100).toFixed(1) }}%</p>
+          <p>Mức rủi ro: {{ recommendations.risk_level }}</p>
+        </div>
+        <div>
+          <h3>Khuyến nghị</h3>
+          <ul>
+            <li v-for="rec in recommendations.recommendations" :key="rec.text" 
+                :title="`Confidence: ${(rec.confidence * 100).toFixed(0)}% | Priority: ${rec.priority}`">
+              {{ rec.text }}
+              <span class="small muted">({{ (rec.confidence * 100).toFixed(0) }}%)</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Các bước tiếp theo</h3>
+          <ul>
+            <li v-for="step in recommendations.next_steps" :key="step">{{ step }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card next-steps-section">
+      <h2>Khuyến nghị các bước tiếp theo</h2>
+      <ul>
+        <li v-for="(s, i) in nextSteps" :key="i">{{ s }}</li>
+      </ul>
+      <p class="muted small">Mẹo: ghi nhật ký giao dịch, đặt cảnh báo giá tại TR High/Low và các mốc SMA200/AVWAP quan trọng.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Phương pháp & Thuật ngữ</div>
+      <h2>Glossary (Wyckoff & Kỹ thuật)</h2>
+      <ul class="small">
+        <li><b>TR (Trading Range)</b>: Vùng đi ngang xác định bởi TR Low/High; nền tảng pha tích lũy/phân phối.</li>
+        <li><b>SC/BC</b>: Nến climax biên độ rất rộng với volume lớn; thường khởi tạo TR.</li>
+        <li><b>AR</b>: Nhịp hồi/phản ứng đầu tiên sau Climax; giúp xác định biên TR còn lại.</li>
+        <li><b>ST</b>: Test lại biên TR với biên độ hẹp và volume giảm; đánh giá cung/cầu.</li>
+        <li><b>Spring/Test</b>: Undercut nhẹ TR Low rồi đóng quay lại TR; Test xác nhận hấp thụ cung.</li>
+        <li><b>UT/UTAD</b>: Chọc qua TR High rồi thất bại; thường trong phân phối.</li>
+        <li><b>SOS/SOW</b>: Phá TR tăng/giảm với spread rộng, volume tăng.</li>
+        <li><b>BU/LPS</b>: Kiểm định sau SOS; điểm vào rủi ro thấp.</li>
+        <li><b>Risk-On/Off</b>: Theo SMA200: giá trên và SMA200 dốc lên → Risk-On.</li>
+        <li><b>SMA200</b>: Trung bình 200 phiên; xu hướng dài hạn.</li>
+        <li><b>ATR%</b>: Biến động tương đối; quá cao → tăng rủi ro.</li>
+        <li><b>Event score</b>: Tổng hợp có trọng số các sự kiện Wyckoff để ưu tiên theo dõi.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

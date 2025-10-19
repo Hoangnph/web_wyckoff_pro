@@ -1,0 +1,52 @@
+{
+  "symbol": "PHR",
+  "current_price": 52300.0,
+  "trading_range": {
+    "low": 39877.77,
+    "high": 66772.08,
+    "confidence": 0.4999730484251782
+  },
+  "position_in_tr": 0.4618906378338021,
+  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "market_regime": {
+    "risk_on": false,
+    "high_volatility": false
+  },
+  "recent_signals": [
+    {
+      "date": "2025-09-11 00:00:00",
+      "type": "SC/BC",
+      "score": 0.5333333333333333,
+      "description": "Selling Climax hoặc Buying Climax"
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
+      "confidence": 0.8533333333333334,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
+      "confidence": 0.7533333333333333,
+      "priority": "medium"
+    },
+    {
+      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "confidence": 0.6533333333333333,
+      "priority": "low"
+    },
+    {
+      "text": "Stop loss ngoài TR boundaries",
+      "confidence": 0.9533333333333334,
+      "priority": "high"
+    }
+  ],
+  "next_steps": [
+    "Theo dõi tín hiệu SC/BC ngày 2025-09-11 00:00:00 (score: 0.53)",
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
+  ],
+  "risk_level": "Trung bình - Chờ confirmation"
+}
