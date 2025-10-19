@@ -324,6 +324,461 @@ def analyze_volume_pattern(df: pd.DataFrame, window: int = 20) -> Dict[str, Any]
         }
 
 
+# ============================================================================
+# PHASE 1B: WYCKOFF EVENT DETECTION
+# ============================================================================
+
+def validate_trading_range(
+    df: pd.DataFrame,
+    tr_low: float,
+    tr_high: float,
+    min_duration: int = 15,
+    min_tests: int = 2
+) -> Dict[str, Any]:
+    """
+    Validate Trading Range according to Wyckoff principles.
+    
+    A valid TR must have:
+    - Sufficient width (> 5% of midpoint)
+    - Minimum duration (>= 15 days)
+    - Multiple tests at both boundaries (>= 2 each)
+    
+    Args:
+        df: DataFrame with OHLC data
+        tr_low: Trading Range low boundary
+        tr_high: Trading Range high boundary
+        min_duration: Minimum days in TR (default: 15)
+        min_tests: Minimum tests at each boundary (default: 2)
+        
+    Returns:
+        Dict containing:
+            - valid: Boolean indicating if TR is valid
+            - reason: String explaining validation result
+            - width_pct: TR width as percentage of midpoint
+            - high_tests: Number of tests at TR High
+            - low_tests: Number of tests at TR Low
+            - duration: Number of days in TR
+            
+    Example:
+        >>> tr_validation = validate_trading_range(df, 20000, 25000)
+        >>> if tr_validation['valid']:
+        >>>     print(f"Valid TR with {tr_validation['duration']} days")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {'valid': False, 'reason': 'TR không xác định'}
+        
+        # Check TR width (must be > 5% of midpoint)
+        tr_mid = (tr_high + tr_low) / 2
+        tr_width_pct = (tr_high - tr_low) / tr_mid * 100
+        
+        if tr_width_pct < 5:
+            return {'valid': False, 'reason': f'TR quá hẹp ({tr_width_pct:.1f}%)'}
+        
+        # Count tests at TR boundaries (within 5% tolerance)
+        tolerance = (tr_high - tr_low) * 0.05
+        high_tests = ((df['high'] >= tr_high - tolerance) & (df['close'] < tr_high)).sum()
+        low_tests = ((df['low'] <= tr_low + tolerance) & (df['close'] > tr_low)).sum()
+        
+        if high_tests < min_tests or low_tests < min_tests:
+            return {
+                'valid': False,
+                'reason': f'Không đủ tests (High: {high_tests}, Low: {low_tests}, cần >= {min_tests})'
+            }
+        
+        # Check duration
+        in_tr = df[(df['close'] >= tr_low) & (df['close'] <= tr_high)]
+        duration = len(in_tr)
+        
+        if duration < min_duration:
+            return {'valid': False, 'reason': f'TR quá ngắn ({duration} ngày, cần >= {min_duration})'}
+        
+        logger.info(f"Valid TR: width={tr_width_pct:.1f}%, duration={duration} days, tests=H:{high_tests}/L:{low_tests}")
+        
+        return {
+            'valid': True,
+            'width_pct': float(tr_width_pct),
+            'high_tests': int(high_tests),
+            'low_tests': int(low_tests),
+            'duration': int(duration)
+        }
+    
+    except Exception as e:
+        logger.error(f"Error validating trading range: {e}")
+        return {'valid': False, 'reason': f'Error: {str(e)}'}
+
+
+def detect_preliminary_support(df: pd.DataFrame, window: int = 50) -> Dict[str, Any]:
+    """
+    Detect Preliminary Support (PS) - first sign of demand entering market.
+    
+    PS characteristics:
+    - Volume spike (> 1.5x average)
+    - Price near previous low but doesn't break it
+    - Occurs before Selling Climax (SC)
+    
+    Args:
+        df: DataFrame with OHLC and volume data
+        window: Number of periods to analyze (default: 50)
+        
+    Returns:
+        Dict containing:
+            - detected: Boolean indicating if PS found
+            - index: Row index of PS (-1 if not found)
+            - score: Confidence score (0.0-1.0)
+            - date: Date of PS (if detected)
+            - price: Price at PS (if detected)
+            
+    Example:
+        >>> ps = detect_preliminary_support(df)
+        >>> if ps['detected']:
+        >>>     print(f"PS detected at {ps['price']} on {ps['date']}")
+    """
+    try:
+        if len(df) < window:
+            return {'detected': False, 'index': -1, 'score': 0.0}
+        
+        recent = df.tail(window)
+        
+        # Look for PS in the window (not too recent, 5-10 bars ago)
+        for i in range(len(recent) - 10, len(recent) - 5):
+            if i < 0:
+                continue
+                
+            row = recent.iloc[i]
+            prev_low = recent.iloc[:i]['low'].min() if i > 0 else row['low']
+            
+            # PS criteria:
+            # 1. Volume spike
+            vol_spike = row['volume'] > recent['volume'].mean() * 1.5
+            # 2. Price near previous low (within 2%)
+            near_low = row['low'] <= prev_low * 1.02
+            # 3. Doesn't break previous low
+            no_breakdown = row['close'] > prev_low
+            
+            if vol_spike and near_low and no_breakdown:
+                logger.info(f"Preliminary Support detected at index {i}, price={row['close']:.0f}")
+                return {
+                    'detected': True,
+                    'index': i,
+                    'score': 0.7,
+                    'date': row.get('date', ''),
+                    'price': float(row['close'])
+                }
+        
+        return {'detected': False, 'index': -1, 'score': 0.0}
+    
+    except Exception as e:
+        logger.error(f"Error detecting preliminary support: {e}")
+        return {'detected': False, 'index': -1, 'score': 0.0}
+
+
+def detect_last_point_of_support(df: pd.DataFrame, tr_high: float, window: int = 20) -> Dict[str, Any]:
+    """
+    Detect Last Point of Support (LPS) - final test before Markup.
+    
+    LPS characteristics:
+    - Occurs after SOS (Sign of Strength)
+    - Small pullback with declining volume
+    - Price stays above TR High support
+    - Indicates readiness for Markup phase
+    
+    Args:
+        df: DataFrame with OHLC and volume data
+        tr_high: Trading Range high boundary
+        window: Number of recent periods to check (default: 20)
+        
+    Returns:
+        Dict containing:
+            - detected: Boolean indicating if LPS found
+            - index: Row index of LPS
+            - score: Confidence score (0.0-1.0)
+            - date: Date of LPS
+            - price: Price at LPS
+            
+    Example:
+        >>> lps = detect_last_point_of_support(df, tr_high=25000)
+        >>> if lps['detected']:
+        >>>     print("LPS confirmed - Markup phase likely")
+    """
+    try:
+        if len(df) < window or tr_high == 0:
+            return {'detected': False, 'index': -1, 'score': 0.0}
+        
+        recent = df.tail(window)
+        
+        # Look for LPS in recent bars
+        for i in range(len(recent) - 5, len(recent)):
+            if i < 1:
+                continue
+                
+            row = recent.iloc[i]
+            prev_row = recent.iloc[i-1]
+            
+            # LPS criteria:
+            # 1. Near TR High (within 5%)
+            near_tr_high = row['close'] >= tr_high * 0.95
+            # 2. Small pullback
+            pullback = row['close'] < prev_row['close']
+            # 3. Low volume (< 80% average)
+            low_volume = row['volume'] < recent['volume'].mean() * 0.8
+            # 4. Stays above support (TR High * 0.90)
+            above_support = row['low'] > tr_high * 0.90
+            
+            if near_tr_high and pullback and low_volume and above_support:
+                logger.info(f"Last Point of Support detected at index {i}, price={row['close']:.0f}")
+                return {
+                    'detected': True,
+                    'index': i,
+                    'score': 0.8,
+                    'date': row.get('date', ''),
+                    'price': float(row['close'])
+                }
+        
+        return {'detected': False, 'index': -1, 'score': 0.0}
+    
+    except Exception as e:
+        logger.error(f"Error detecting last point of support: {e}")
+        return {'detected': False, 'index': -1, 'score': 0.0}
+
+
+def detect_backup_to_edge(
+    df: pd.DataFrame,
+    tr_high: float,
+    tr_low: float,
+    window: int = 10
+) -> Dict[str, Any]:
+    """
+    Detect Backup to the Edge (BU) - pullback after breakout.
+    
+    BU characteristics:
+    - Occurs after breakout above TR High
+    - Price pulls back to test TR High as support
+    - Low volume on pullback
+    - Confirms breakout validity
+    
+    Args:
+        df: DataFrame with OHLC and volume data
+        tr_high: Trading Range high boundary
+        tr_low: Trading Range low boundary
+        window: Number of recent periods to check (default: 10)
+        
+    Returns:
+        Dict containing:
+            - detected: Boolean indicating if BU found
+            - index: Row index of BU
+            - score: Confidence score (0.0-1.0)
+            - date: Date of BU
+            - price: Price at BU
+            
+    Example:
+        >>> bu = detect_backup_to_edge(df, tr_high=25000, tr_low=20000)
+        >>> if bu['detected']:
+        >>>     print("Backup confirmed - breakout is valid")
+    """
+    try:
+        if len(df) < window or tr_high == 0:
+            return {'detected': False, 'index': -1, 'score': 0.0}
+        
+        recent = df.tail(window)
+        
+        # First, find if there was a breakout
+        breakout_idx = -1
+        for i in range(len(recent)):
+            if recent.iloc[i]['close'] > tr_high:
+                breakout_idx = i
+                break
+        
+        if breakout_idx == -1 or breakout_idx >= len(recent) - 2:
+            return {'detected': False, 'index': -1, 'score': 0.0}
+        
+        # Look for pullback after breakout
+        for i in range(breakout_idx + 1, len(recent)):
+            row = recent.iloc[i]
+            
+            # BU criteria:
+            # 1. Pullback to near TR High (within 3%)
+            near_tr_high = abs(row['low'] - tr_high) / tr_high < 0.03
+            # 2. Low volume (< 90% average)
+            low_volume = row['volume'] < recent['volume'].mean() * 0.9
+            # 3. Holds above TR High
+            holds_support = row['close'] > tr_high
+            
+            if near_tr_high and low_volume and holds_support:
+                logger.info(f"Backup to Edge detected at index {i}, price={row['close']:.0f}")
+                return {
+                    'detected': True,
+                    'index': i,
+                    'score': 0.75,
+                    'date': row.get('date', ''),
+                    'price': float(row['close'])
+                }
+        
+        return {'detected': False, 'index': -1, 'score': 0.0}
+    
+    except Exception as e:
+        logger.error(f"Error detecting backup to edge: {e}")
+        return {'detected': False, 'index': -1, 'score': 0.0}
+
+
+def validate_multiple_secondary_tests(
+    df: pd.DataFrame,
+    tr_low: float,
+    tr_high: float,
+    min_tests: int = 2
+) -> Dict[str, Any]:
+    """
+    Validate multiple Secondary Tests (ST) - Wyckoff requires 2-3 STs.
+    
+    ST characteristics:
+    - Tests TR Low with lower volume than SC
+    - Price holds above TR Low
+    - Each ST should have lower volume than previous
+    - Indicates supply absorption
+    
+    Args:
+        df: DataFrame with OHLC and volume data
+        tr_low: Trading Range low boundary
+        tr_high: Trading Range high boundary
+        min_tests: Minimum number of STs required (default: 2)
+        
+    Returns:
+        Dict containing:
+            - valid: Boolean indicating if sufficient STs found
+            - count: Number of STs detected
+            - tests: List of ST details (index, date, price, volume)
+            
+    Example:
+        >>> st_validation = validate_multiple_secondary_tests(df, 20000, 25000)
+        >>> if st_validation['valid']:
+        >>>     print(f"Found {st_validation['count']} Secondary Tests")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {'valid': False, 'count': 0, 'tests': []}
+        
+        st_tests = []
+        tolerance = (tr_high - tr_low) * 0.05  # 5% tolerance
+        
+        # Find all ST candidates
+        for i in range(len(df)):
+            row = df.iloc[i]
+            
+            # ST criteria:
+            # 1. Near TR Low (within 5%)
+            near_tr_low = abs(row['low'] - tr_low) / tr_low < 0.05
+            # 2. Not climax volume (< 1.2x average)
+            lower_volume = row['volume'] < df['volume'].tail(50).mean() * 1.2
+            # 3. Holds above TR Low
+            holds_above = row['close'] > tr_low
+            
+            if near_tr_low and lower_volume and holds_above:
+                st_tests.append({
+                    'index': i,
+                    'date': row.get('date', ''),
+                    'price': float(row['close']),
+                    'volume': float(row['volume'])
+                })
+        
+        # Keep only last 3 STs if more found
+        if len(st_tests) > 3:
+            st_tests = st_tests[-3:]
+        
+        is_valid = len(st_tests) >= min_tests
+        
+        if is_valid:
+            logger.info(f"Found {len(st_tests)} Secondary Tests (valid: {is_valid})")
+        
+        return {
+            'valid': is_valid,
+            'count': len(st_tests),
+            'tests': st_tests
+        }
+    
+    except Exception as e:
+        logger.error(f"Error validating secondary tests: {e}")
+        return {'valid': False, 'count': 0, 'tests': []}
+
+
+def calculate_price_target_horizontal_count(
+    df: pd.DataFrame,
+    tr_low: float,
+    tr_high: float
+) -> Dict[str, Any]:
+    """
+    Calculate price targets using Horizontal Count method (Point & Figure).
+    
+    Wyckoff formula: Target = Breakout Point + (TR Width × Count Factor)
+    Count factor based on TR duration and volume accumulation.
+    
+    Args:
+        df: DataFrame with OHLC and volume data
+        tr_low: Trading Range low boundary
+        tr_high: Trading Range high boundary
+        
+    Returns:
+        Dict containing:
+            - markup_target: Target price for Markup phase
+            - markdown_target: Target price for Markdown phase
+            - tr_duration: Number of days in TR
+            - count_factor: Calculated count factor
+            - confidence: Confidence in projection (0.0-1.0)
+            
+    Example:
+        >>> targets = calculate_price_target_horizontal_count(df, 20000, 25000)
+        >>> print(f"Markup target: {targets['markup_target']:.0f}")
+    """
+    try:
+        if tr_low == 0 or tr_high == 0:
+            return {
+                'markup_target': 0,
+                'markdown_target': 0,
+                'tr_duration': 0,
+                'count_factor': 0,
+                'confidence': 0
+            }
+        
+        # Count days in TR
+        in_tr = df[(df['close'] >= tr_low) & (df['close'] <= tr_high)]
+        tr_duration = len(in_tr)
+        
+        # Calculate volume factor
+        avg_volume = in_tr['volume'].mean()
+        total_volume = in_tr['volume'].sum()
+        volume_factor = total_volume / (avg_volume * len(df)) if len(df) > 0 else 1.0
+        
+        # Count factor: Duration × Volume Factor (normalized by 20 days)
+        count_factor = (tr_duration / 20) * volume_factor
+        
+        # Calculate targets
+        tr_width = tr_high - tr_low
+        markup_target = tr_high + (tr_width * count_factor)
+        markdown_target = tr_low - (tr_width * count_factor)
+        
+        # Confidence based on TR quality
+        confidence = min(1.0, count_factor / 2)
+        
+        logger.info(f"Price targets calculated: Markup={markup_target:.0f}, Markdown={markdown_target:.0f}, confidence={confidence:.2f}")
+        
+        return {
+            'markup_target': float(markup_target),
+            'markdown_target': float(markdown_target),
+            'tr_duration': int(tr_duration),
+            'count_factor': float(count_factor),
+            'confidence': float(confidence)
+        }
+    
+    except Exception as e:
+        logger.error(f"Error calculating price targets: {e}")
+        return {
+            'markup_target': 0,
+            'markdown_target': 0,
+            'tr_duration': 0,
+            'count_factor': 0,
+            'confidence': 0
+        }
+
+
 def generate_recommendations(df: pd.DataFrame, summary: Dict[str, Any], symbol: str) -> Dict[str, Any]:
     """
     Generate trading recommendations based on Wyckoff analysis.
