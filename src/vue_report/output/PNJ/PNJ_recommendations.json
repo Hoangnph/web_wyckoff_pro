@@ -1,12 +1,12 @@
 {
   "symbol": "PNJ",
-  "current_price": 90100.0,
+  "current_price": 90.1,
   "trading_range": {
-    "low": 72997.96,
-    "high": 82737.58,
-    "confidence": 0.6639819511584577
+    "low": 73.0,
+    "high": 82.74,
+    "confidence": 0.6639878615173258
   },
-  "position_in_tr": 1.7559247691388373,
+  "position_in_tr": 1.7556468172484603,
   "wyckoff_phase": "Markup (Tăng giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 2.0337795769147573,
-    "risk_amount": 18561.99919999999,
-    "reward_amount": 37751.014879668044,
-    "stop_loss": 71538.00080000001,
-    "price_target": 127851.01487966804,
-    "confidence": 0.9359999999999999
+    "risk_reward_ratio": 0.49987814289106325,
+    "risk_amount": 18.560000000000002,
+    "reward_amount": 9.277738332058135,
+    "stop_loss": 71.53999999999999,
+    "price_target": 99.37773833205813,
+    "confidence": 0.8338653404743687
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"

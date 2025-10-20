@@ -1,16 +1,42 @@
 {
   "symbol": "PVD",
-  "current_price": 20000.0,
+  "current_price": 20.0,
   "trading_range": {
-    "low": 20000.0,
-    "high": 22491.7,
-    "confidence": 0.4694231627557217
+    "low": 20.0,
+    "high": 22.49,
+    "confidence": 0.46937512105927515
   },
   "position_in_tr": 0.0,
   "wyckoff_phase": "Accumulation (Tích lũy)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Accumulation Phase A - Initial selling pressure"
+  },
+  "phase_strength": 0.42666666666666664,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 22.970614035087788,
+    "risk_amount": 0.3999999999999986,
+    "reward_amount": 9.188245614035083,
+    "stop_loss": 19.6,
+    "price_target": 29.188245614035083,
+    "confidence": 0.828
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
   },
   "recent_signals": [
     {

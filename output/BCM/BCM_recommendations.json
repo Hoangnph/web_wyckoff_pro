@@ -1,16 +1,35 @@
 {
   "symbol": "BCM",
-  "current_price": 65900.0,
+  "current_price": 65.9,
   "trading_range": {
-    "low": 51400.0,
-    "high": 61500.0,
+    "low": 51.4,
+    "high": 61.5,
     "confidence": 0.6817374335300354
   },
-  "position_in_tr": 1.4356435643564356,
+  "position_in_tr": 1.4356435643564363,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.7666666666666666,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 0.9328773065473751,
+    "risk_amount": 15.528000000000006,
+    "reward_amount": 14.485718816067646,
+    "stop_loss": 50.372,
+    "price_target": 80.38571881606765,
+    "confidence": 0.8844556025369978
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

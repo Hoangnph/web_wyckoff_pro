@@ -1,12 +1,12 @@
 {
   "symbol": "HDG",
-  "current_price": 34550.0,
+  "current_price": 34.55,
   "trading_range": {
-    "low": 30800.0,
-    "high": 35700.0,
-    "confidence": 0.47585436310337725
+    "low": 30.8,
+    "high": 35.7,
+    "confidence": 0.4758543631033773
   },
-  "position_in_tr": 0.7653061224489796,
+  "position_in_tr": 0.7653061224489786,
   "wyckoff_phase": "Distribution (Phân phối)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -15,11 +15,11 @@
   "phase_strength": 0.42666666666666664,
   "phase_classification": {
     "type": "re-distribution",
-    "confidence": 0.21544060150375943,
+    "confidence": 0.21533834586466166,
     "context": "Secondary distribution during Markdown phase",
     "factors": [
-      "Previous low: 23636.60",
-      "TR low: 30800.00",
+      "Previous low: 23.64",
+      "TR low: 30.80",
       "Gap: 21.5%"
     ]
   },
@@ -30,12 +30,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 3.047470141598603,
-    "risk_amount": 2214.0,
-    "reward_amount": 6747.098893499307,
-    "stop_loss": 36764.0,
-    "price_target": 27802.901106500693,
-    "confidence": 0.3420784923928077
+    "risk_reward_ratio": 2.2076021854951766,
+    "risk_amount": 2.2139999999999986,
+    "reward_amount": 4.887631238686318,
+    "stop_loss": 36.763999999999996,
+    "price_target": 29.66236876131368,
+    "confidence": 0.20925937419188
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

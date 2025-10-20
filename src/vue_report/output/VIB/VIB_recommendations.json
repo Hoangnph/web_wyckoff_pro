@@ -1,12 +1,12 @@
 {
   "symbol": "VIB",
-  "current_price": 19700.0,
+  "current_price": 19.7,
   "trading_range": {
-    "low": 22050.0,
-    "high": 24800.0,
+    "low": 22.05,
+    "high": 24.8,
     "confidence": 0.4744046586063167
   },
-  "position_in_tr": -0.8545454545454545,
+  "position_in_tr": -0.854545454545455,
   "wyckoff_phase": "Markdown (Giảm giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": -0.41855973019544873,
-    "risk_amount": 5596.0,
-    "reward_amount": -2342.260250173731,
-    "stop_loss": 25296.0,
-    "price_target": 22042.26025017373,
-    "confidence": 0.1949850590687978
+    "risk_reward_ratio": -0.41903027118014113,
+    "risk_amount": 5.596000000000004,
+    "reward_amount": -2.3448933975240713,
+    "stop_loss": 25.296000000000003,
+    "price_target": 22.04489339752407,
+    "confidence": 0.1946499312242091
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"

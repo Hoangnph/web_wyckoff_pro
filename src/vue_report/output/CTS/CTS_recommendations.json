@@ -1,12 +1,12 @@
 {
   "symbol": "CTS",
-  "current_price": 44900.0,
+  "current_price": 44.9,
   "trading_range": {
-    "low": 39550.0,
-    "high": 46500.0,
-    "confidence": 0.4826871427097524
+    "low": 39.55,
+    "high": 46.5,
+    "confidence": 0.48268714270975244
   },
-  "position_in_tr": 0.7697841726618705,
+  "position_in_tr": 0.7697841726618704,
   "wyckoff_phase": "Distribution (Phân phối)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -15,11 +15,11 @@
   "phase_strength": 0.5,
   "phase_classification": {
     "type": "re-distribution",
-    "confidence": 0.3503660662405578,
+    "confidence": 0.35026147588611267,
     "context": "Secondary distribution during Markdown phase",
     "factors": [
-      "Previous low: 24475.50",
-      "TR low: 39550.00",
+      "Previous low: 24.48",
+      "TR low: 39.55",
       "Gap: 35.0%"
     ]
   },
@@ -30,12 +30,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 2.3156178417769624,
-    "risk_amount": 2530.0,
-    "reward_amount": 5858.513139695715,
-    "stop_loss": 47430.0,
-    "price_target": 39041.486860304285,
-    "confidence": 0.1756085753803596
+    "risk_reward_ratio": 2.18848381053784,
+    "risk_amount": 2.530000000000001,
+    "reward_amount": 5.536864040660738,
+    "stop_loss": 47.43,
+    "price_target": 39.36313595933926,
+    "confidence": 0.15941041931385005
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

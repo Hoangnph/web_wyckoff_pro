@@ -1,16 +1,35 @@
 {
   "symbol": "TPB",
-  "current_price": 19250.0,
+  "current_price": 19.25,
   "trading_range": {
-    "low": 20550.0,
-    "high": 22800.0,
-    "confidence": 0.463999664191639
+    "low": 20.55,
+    "high": 22.8,
+    "confidence": 0.46399966419163896
   },
-  "position_in_tr": -0.5777777777777777,
+  "position_in_tr": -0.5777777777777781,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.5266666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.3178975527093972,
+    "risk_amount": 4.006,
+    "reward_amount": -1.2734975961538453,
+    "stop_loss": 23.256,
+    "price_target": 20.523497596153845,
+    "confidence": 0.16212259615384617
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

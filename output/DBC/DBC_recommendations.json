@@ -1,16 +1,35 @@
 {
   "symbol": "DBC",
-  "current_price": 26900.0,
+  "current_price": 26.9,
   "trading_range": {
-    "low": 29088.12,
-    "high": 32044.76,
-    "confidence": 0.3578401655727237
+    "low": 29.09,
+    "high": 32.04,
+    "confidence": 0.3576586750462323
   },
-  "position_in_tr": -0.7400698089723468,
-  "wyckoff_phase": "Chuyển tiếp",
+  "position_in_tr": -0.7423728813559328,
+  "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.6266666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.36846023298216385,
+    "risk_amount": 5.780799999999999,
+    "reward_amount": -2.1299949148232926,
+    "stop_loss": 32.6808,
+    "price_target": 29.02999491482329,
+    "confidence": 0.19511924739384695
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {
@@ -76,17 +95,22 @@
   ],
   "recommendations": [
     {
-      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
-      "confidence": 0.7,
+      "text": "Xu hướng giảm đã được xác lập sau SOW breakdown",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Tránh mua, xem xét bán/hedge",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Chờ Spring + Test thành công để cân nhắc mua lại",
+      "confidence": 0.8999999999999999,
       "priority": "medium"
     },
     {
-      "text": "Theo dõi volume và spread để xác định breakout direction",
-      "confidence": 0.8,
-      "priority": "medium"
-    },
-    {
-      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "text": "Stop loss trên TR High hoặc resistance gần nhất",
       "confidence": 1.0,
       "priority": "high"
     }
@@ -97,5 +121,5 @@
     "Monitor volume và spread behavior",
     "Chờ pullback để vào lệnh tốt hơn"
   ],
-  "risk_level": "Trung bình - Chờ confirmation"
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
 }

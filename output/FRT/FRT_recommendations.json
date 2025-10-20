@@ -1,16 +1,35 @@
 {
   "symbol": "FRT",
-  "current_price": 138900.0,
+  "current_price": 138.9,
   "trading_range": {
-    "low": 114000.0,
-    "high": 127840.0,
+    "low": 114.0,
+    "high": 127.84,
     "confidence": 0.3520156439696136
   },
   "position_in_tr": 1.7991329479768785,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.7999999999999999,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.3793466413256051,
+    "risk_amount": 27.180000000000007,
+    "reward_amount": -10.310641711229948,
+    "stop_loss": 111.72,
+    "price_target": 128.58935828877006,
+    "confidence": 0.25895053475935825
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

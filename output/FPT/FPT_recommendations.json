@@ -1,16 +1,42 @@
 {
   "symbol": "FPT",
-  "current_price": 88100.0,
+  "current_price": 88.1,
   "trading_range": {
-    "low": 88100.0,
-    "high": 98205.53676,
-    "confidence": 0.4633550877793491
+    "low": 88.1,
+    "high": 98.21,
+    "confidence": 0.4633888017234552
   },
   "position_in_tr": 0.0,
   "wyckoff_phase": "Accumulation (Tích lũy)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Accumulation Phase A - Initial selling pressure"
+  },
+  "phase_strength": 0.5733333333333334,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 5.927477830860729,
+    "risk_amount": 1.7620000000000005,
+    "reward_amount": 10.444215937976608,
+    "stop_loss": 86.338,
+    "price_target": 98.5442159379766,
+    "confidence": 0.1835702846975089
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
   },
   "recent_signals": [
     {

@@ -104,7 +104,6 @@
                             <option value="Markup (Tăng giá)">Markup (Tăng giá)</option>
                             <option value="Markdown (Giảm giá)">Markdown (Giảm giá)</option>
                             <option value="Trading Range (Biên ngang)">Trading Range (Biên ngang)</option>
-                            <option value="Chuyển tiếp">Chuyển tiếp</option>
                         </select>
                     </div>
                     
@@ -146,8 +145,8 @@
                         <div class="text-sm text-gray-600">Markdown</div>
                     </div>
                     <div class="text-center">
-                        <div class="text-2xl font-bold text-wyckoff-gray">{{ phaseCounts.transition }}</div>
-                        <div class="text-sm text-gray-600">Chuyển tiếp</div>
+                        <div class="text-2xl font-bold text-wyckoff-gray">{{ phaseCounts.tradingRange }}</div>
+                        <div class="text-sm text-gray-600">Trading Range</div>
                     </div>
                 </div>
             </div>
@@ -302,8 +301,7 @@
                         distribution: 0,
                         markup: 0,
                         markdown: 0,
-                        tradingRange: 0,
-                        transition: 0
+                        tradingRange: 0
                     };
                     
                     this.stocks.forEach(stock => {
@@ -312,7 +310,6 @@
                         else if (stock.phase.includes('Markup')) counts.markup++;
                         else if (stock.phase.includes('Markdown')) counts.markdown++;
                         else if (stock.phase.includes('Trading Range')) counts.tradingRange++;
-                        else counts.transition++;
                     });
                     
                     return counts;
@@ -373,8 +370,7 @@
                         'Distribution (Phân phối)': 'Smart money đang phân phối cổ phiếu. Giá thường ở gần đỉnh TR, cảnh giác Upthrust.',
                         'Markup (Tăng giá)': 'Xu hướng tăng đã được xác lập sau SOS breakout. Ưu tiên mua tại BU/LPS.',
                         'Markdown (Giảm giá)': 'Xu hướng giảm đã được xác lập sau SOW breakdown. Tránh mua, xem xét bán.',
-                        'Trading Range (Biên ngang)': 'Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng.',
-                        'Chuyển tiếp': 'Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng.'
+                        'Trading Range (Biên ngang)': 'Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng.'
                     };
                     return tooltips[phase] || 'Pha Wyckoff không xác định';
                 },

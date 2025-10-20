@@ -1,16 +1,42 @@
 {
   "symbol": "PTB",
-  "current_price": 51000.0,
+  "current_price": 51.0,
   "trading_range": {
-    "low": 45698.1,
-    "high": 51531.9,
-    "confidence": 0.8623934886826135
+    "low": 45.7,
+    "high": 51.53,
+    "confidence": 0.8623431791828883
   },
-  "position_in_tr": 0.9088244369021905,
+  "position_in_tr": 0.9090909090909088,
   "wyckoff_phase": "Distribution (Phân phối)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Distribution Phase A - Initial buying pressure"
+  },
+  "phase_strength": 0.54,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 5.518107917552076,
+    "risk_amount": 1.5606000000000009,
+    "reward_amount": 8.611559216131774,
+    "stop_loss": 52.5606,
+    "price_target": 42.388440783868226,
+    "confidence": 0.36080715705765404
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
   },
   "recent_signals": [
     {

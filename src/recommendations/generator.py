@@ -1496,8 +1496,7 @@ def assess_risk_level(df: pd.DataFrame, phase: str, latest: pd.Series,
             'Distribution (Phân phối)': 0.4,
             'Markup (Tăng giá)': 0.2,
             'Markdown (Giảm giá)': 0.6,
-            'Trading Range (Biên ngang)': 0.5,
-            'Chuyển tiếp': 0.7
+            'Trading Range (Biên ngang)': 0.5
         }
         
         risk_score += phase_risk_scores.get(phase, 0.5)
@@ -1806,7 +1805,7 @@ def generate_phase_recommendations(phase: str, position_in_tr: float, recent_sig
             {"text": "Range trading: mua gần TR Low, bán gần TR High", "confidence": 0.6, "priority": "low"},
             {"text": "Stop loss ngoài TR boundaries", "confidence": 0.9, "priority": "high"}
         ],
-        "Chuyển tiếp": [
+        "Trading Range (Biên ngang)": [
             {"text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng", "confidence": 0.5, "priority": "medium"},
             {"text": "Theo dõi volume và spread để xác định breakout direction", "confidence": 0.6, "priority": "medium"},
             {"text": "Chờ confirmation signals trước khi vào lệnh", "confidence": 0.8, "priority": "high"}
@@ -1814,7 +1813,7 @@ def generate_phase_recommendations(phase: str, position_in_tr: float, recent_sig
     }
     
     # Get recommendations for current phase
-    recommendations = phase_templates.get(phase, phase_templates["Chuyển tiếp"])
+    recommendations = phase_templates.get(phase, phase_templates["Trading Range (Biên ngang)"])
     
     # Adjust confidence based on position in TR and recent signals
     if recent_signals:

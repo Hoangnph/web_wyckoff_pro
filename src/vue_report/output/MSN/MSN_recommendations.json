@@ -1,9 +1,9 @@
 {
   "symbol": "MSN",
-  "current_price": 88000.0,
+  "current_price": 88.0,
   "trading_range": {
-    "low": 88000.0,
-    "high": 94000.0,
+    "low": 88.0,
+    "high": 94.0,
     "confidence": 0.4185400265991123
   },
   "position_in_tr": 0.0,
@@ -28,12 +28,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 0.7007430362984404,
-    "risk_amount": 9394.0,
-    "reward_amount": 6582.780082987549,
-    "stop_loss": 78606.0,
-    "price_target": 94582.78008298755,
-    "confidence": 0.24999550484094052
+    "risk_reward_ratio": 0.6699102359465576,
+    "risk_amount": 9.393999999999991,
+    "reward_amount": 6.293136756481957,
+    "stop_loss": 78.60600000000001,
+    "price_target": 94.29313675648196,
+    "confidence": 0.23309964412811388
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

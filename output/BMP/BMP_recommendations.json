@@ -1,16 +1,35 @@
 {
   "symbol": "BMP",
-  "current_price": 161000.0,
+  "current_price": 161.0,
   "trading_range": {
-    "low": 129249.0,
-    "high": 138248.56,
-    "confidence": 0.41085563528472846
+    "low": 129.25,
+    "high": 138.25,
+    "confidence": 0.41085986590444284
   },
-  "position_in_tr": 3.5280613718892933,
+  "position_in_tr": 3.5277777777777777,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.94,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.658949151820985,
+    "risk_amount": 34.33500000000001,
+    "reward_amount": -22.625019127773527,
+    "stop_loss": 126.66499999999999,
+    "price_target": 138.37498087222647,
+    "confidence": 0.2868603672532517
+  },
+  "risk_assessment": {
+    "risk_level": "Cao - Nhiều tín hiệu mâu thuẫn"
   },
   "recent_signals": [
     {

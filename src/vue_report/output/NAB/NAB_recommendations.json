@@ -1,12 +1,12 @@
 {
   "symbol": "NAB",
-  "current_price": 14800.0,
+  "current_price": 14.8,
   "trading_range": {
-    "low": 14650.0,
-    "high": 16500.0,
+    "low": 14.65,
+    "high": 16.5,
     "confidence": 0.5694198442139732
   },
-  "position_in_tr": 0.08108108108108109,
+  "position_in_tr": 0.0810810810810813,
   "wyckoff_phase": "Accumulation (Tích lũy)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -28,11 +28,11 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 4.588529005324995,
-    "risk_amount": 443.0,
-    "reward_amount": 2032.7183493589728,
-    "stop_loss": 14357.0,
-    "price_target": 16832.718349358973,
+    "risk_reward_ratio": 4.588529005324981,
+    "risk_amount": 0.4430000000000014,
+    "reward_amount": 2.032718349358973,
+    "stop_loss": 14.357,
+    "price_target": 16.832718349358974,
     "confidence": 0.21294671474358973
   },
   "risk_assessment": {

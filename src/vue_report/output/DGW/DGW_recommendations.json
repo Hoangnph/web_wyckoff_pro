@@ -1,12 +1,12 @@
 {
   "symbol": "DGW",
-  "current_price": 40200.0,
+  "current_price": 40.2,
   "trading_range": {
-    "low": 39950.0,
-    "high": 43850.0,
-    "confidence": 0.4482767694773211
+    "low": 39.95,
+    "high": 43.85,
+    "confidence": 0.44827676947732104
   },
-  "position_in_tr": 0.0641025641025641,
+  "position_in_tr": 0.06410256410256412,
   "wyckoff_phase": "Accumulation (Tích lũy)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -28,12 +28,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 4.372994554595148,
-    "risk_amount": 2382.0,
-    "reward_amount": 10416.473029045643,
-    "stop_loss": 37818.0,
-    "price_target": 50616.47302904564,
-    "confidence": 0.7412475795297372
+    "risk_reward_ratio": 3.1437840163195987,
+    "risk_amount": 2.381999999999998,
+    "reward_amount": 7.4884935268732775,
+    "stop_loss": 37.818000000000005,
+    "price_target": 47.68849352687328,
+    "confidence": 0.47848018830914085
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

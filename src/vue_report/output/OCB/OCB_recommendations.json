@@ -1,12 +1,12 @@
 {
   "symbol": "OCB",
-  "current_price": 12900.0,
+  "current_price": 12.9,
   "trading_range": {
-    "low": 13800.0,
-    "high": 15400.0,
+    "low": 13.8,
+    "high": 15.4,
     "confidence": 0.5682861662391582
   },
-  "position_in_tr": -0.5625,
+  "position_in_tr": -0.5625000000000003,
   "wyckoff_phase": "Markdown (Giảm giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,11 +21,11 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": -0.3108223346318587,
-    "risk_amount": 2808.0,
-    "reward_amount": -872.7891156462592,
-    "stop_loss": 15708.0,
-    "price_target": 13772.78911564626,
+    "risk_reward_ratio": -0.3108223346318589,
+    "risk_amount": 2.808,
+    "reward_amount": -0.8727891156462597,
+    "stop_loss": 15.708,
+    "price_target": 13.77278911564626,
     "confidence": 0.15595238095238095
   },
   "risk_assessment": {

@@ -1,1232 +1,16 @@
 {
   "symbols": [
     {
-      "symbol": "GMD",
+      "symbol": "HDB",
       "phase": "Markup (Tăng giá)",
-      "last_close": 68000.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4222746217519007,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 61800.0,
-      "tr_high": 66600.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VRE",
-      "phase": "Chuyển tiếp",
-      "last_close": 41000.0,
-      "event_score": 0.9333333333333333,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4519193121934947,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 41000.0,
-      "tr_high": 45200.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "TLG",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 52800.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.46354144754779336,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 50100.0,
-      "tr_high": 56200.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PHR",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 52300.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4999730484251782,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 39877.77,
-      "tr_high": 66772.08,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "CTG",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 52200.0,
-      "event_score": 0.5333333333333333,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.5646654025803086,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 49500.8,
-      "tr_high": 55849.6,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PVD",
-      "phase": "Accumulation (Tích lũy)",
-      "last_close": 20000.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.4694231627557217,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 20000.0,
-      "tr_high": 22491.7,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VPB",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 31950.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4962577558302783,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 29300.0,
-      "tr_high": 36550.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "BCM",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 65900.0,
-      "event_score": 1.6666666666666665,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.6817374335300354,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 51400.0,
-      "tr_high": 61500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "EVF",
-      "phase": "Accumulation (Tích lũy)",
-      "last_close": 13850.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.7958120845566357,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 13200.0,
-      "tr_high": 16350.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PPC",
-      "phase": "Chuyển tiếp",
-      "last_close": 10250.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.47769483508276367,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 10250.0,
-      "tr_high": 11700.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "CMG",
-      "phase": "Chuyển tiếp",
-      "last_close": 37300.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.49175144722979025,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 37300.0,
-      "tr_high": 44500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "TCH",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 24500.0,
+      "last_close": 32.5,
       "event_score": 0.4666666666666667,
       "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4469318313154333,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 21400.0,
-      "tr_high": 23700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "BWE",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 48150.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.49918853440104916,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 39100.0,
-      "tr_high": 54100.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VIB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 19700.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4744046586063167,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 22050.0,
-      "tr_high": 24800.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "GVR",
-      "phase": "Chuyển tiếp",
-      "last_close": 27100.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4951868863124904,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 26650.0,
-      "tr_high": 32700.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "OCB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 12900.0,
-      "event_score": 1.0,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.5682861662391582,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 13800.0,
-      "tr_high": 15400.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PVT",
-      "phase": "Chuyển tiếp",
-      "last_close": 17350.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.45537692773690375,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 17350.0,
-      "tr_high": 19150.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HDG",
-      "phase": "Chuyển tiếp",
-      "last_close": 34550.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.47585436310337725,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 30800.0,
-      "tr_high": 35700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "MSN",
-      "phase": "Chuyển tiếp",
-      "last_close": 88000.0,
-      "event_score": 1.2,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4185400265991123,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 88000.0,
-      "tr_high": 94000.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DCM",
-      "phase": "Chuyển tiếp",
-      "last_close": 33800.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.49895699281838946,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 33800.0,
-      "tr_high": 43850.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VSC",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 27000.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4999470514038182,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 22850.0,
-      "tr_high": 36200.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VND",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 23550.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4979664724042019,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 21050.0,
-      "tr_high": 27250.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SSB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 18450.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.44968702351255196,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 21900.0,
-      "tr_high": 23800.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PTB",
-      "phase": "Distribution (Phân phối)",
-      "last_close": 51000.0,
-      "event_score": 0.39999999999999997,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.8623934886826135,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 45698.1,
-      "tr_high": 51531.9,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VHC",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 54400.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4995097861629524,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 45420.8,
-      "tr_high": 64072.32,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "STB",
-      "phase": "Chuyển tiếp",
-      "last_close": 59000.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4998845391937662,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 36550.0,
-      "tr_high": 61000.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VIC",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 204000.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.41590029878657453,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 205900.0,
-      "tr_high": 219700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SHB",
-      "phase": "Chuyển tiếp",
-      "last_close": 18100.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.5932865304022376,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 15487.5,
-      "tr_high": 19100.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HAG",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 16200.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.40520237820230565,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 13950.0,
-      "tr_high": 14900.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VJC",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 175000.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.42967989243202953,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 130000.0,
-      "tr_high": 142600.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DSE",
-      "phase": "Accumulation (Tích lũy)",
-      "last_close": 26000.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.41989249137763157,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 25600.0,
-      "tr_high": 27400.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "BID",
-      "phase": "Chuyển tiếp",
-      "last_close": 39050.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.478013619714727,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 39050.0,
-      "tr_high": 44603.9,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SJS",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 69400.0,
-      "event_score": 0.39999999999999997,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4829604063330503,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 65200.0,
-      "tr_high": 76000.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PC1",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 23250.0,
-      "event_score": 1.7333333333333334,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.698018400046857,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 25600.0,
-      "tr_high": 32500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VIX",
-      "phase": "Chuyển tiếp",
-      "last_close": 38400.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4998920677529085,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 23950.0,
-      "tr_high": 40200.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "NT2",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 22450.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4811070567557666,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 21200.0,
-      "tr_high": 24700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "REE",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 62900.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4595165465338067,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 49654.16,
-      "tr_high": 56871.84,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HCM",
-      "phase": "Chuyển tiếp",
-      "last_close": 26500.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.484796628894826,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 25450.0,
-      "tr_high": 29800.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "KOS",
-      "phase": "Distribution (Phân phối)",
-      "last_close": 38400.0,
-      "event_score": 0.0,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.5967717374667572,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 36850.0,
-      "tr_high": 38900.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DXG",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 22600.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4959262299738655,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 19500.0,
-      "tr_high": 24500.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "BSI",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 43150.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.596166230254036,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 45950.0,
-      "tr_high": 57000.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VPI",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 59500.0,
-      "event_score": 0.7333333333333333,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.3402306323373544,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 51500.0,
-      "tr_high": 56400.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PLX",
-      "phase": "Chuyển tiếp",
-      "last_close": 33550.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4912928330082409,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 33300.0,
-      "tr_high": 39750.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "IMP",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 50600.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.5811031615192839,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 47539.2,
-      "tr_high": 55500.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "TCB",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 40650.0,
-      "event_score": 0.19999999999999998,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.39447909334148856,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 34876.36,
-      "tr_high": 36824.76,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DGW",
-      "phase": "Chuyển tiếp",
-      "last_close": 40200.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4482767694773211,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 39950.0,
-      "tr_high": 43850.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "BVH",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 50500.0,
-      "event_score": 0.39999999999999997,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4539188763586214,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 59700.0,
-      "tr_high": 65500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VCG",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 27650.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.5259993177907107,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 26600.0,
-      "tr_high": 28650.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SSI",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 40800.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.437715487474903,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 31694.0,
-      "tr_high": 35009.68,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "MSB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 13050.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4332451569794178,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 14332.76,
-      "tr_high": 15416.05,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "LPB",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 49500.0,
-      "event_score": 0.5333333333333333,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.5593902259232632,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 27013.5,
-      "tr_high": 30692.925,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DGC",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 93200.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.39372372243048287,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 73100.0,
-      "tr_high": 78000.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VHM",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 116000.0,
-      "event_score": 0.5333333333333333,
-      "risk_level": "Cao - TR không rõ ràng",
-      "tr_confidence": 0.294246636995718,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 46100.0,
-      "tr_high": 50600.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VCB",
-      "phase": "Chuyển tiếp",
-      "last_close": 61900.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.7641531962002872,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 61355.04,
-      "tr_high": 68602.48,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "NLG",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 38650.0,
-      "event_score": 0.8666666666666667,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4081876939334284,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 36193.85,
-      "tr_high": 38530.415,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "MWG",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 84500.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.3193259997592468,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 74000.0,
-      "tr_high": 79400.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PDR",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 26000.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.47686842762621884,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 21600.0,
-      "tr_high": 24900.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "NKG",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 17750.0,
-      "event_score": 0.19999999999999998,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.47958165744584524,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 16600.0,
-      "tr_high": 19150.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VNM",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 58800.0,
-      "event_score": 0.7333333333333333,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4913721581179718,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 51938.560608,
-      "tr_high": 63234.24,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DBC",
-      "phase": "Chuyển tiếp",
-      "last_close": 26900.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.3578401655727237,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 29088.12,
-      "tr_high": 32044.76,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "ACB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 25750.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.44626397901100645,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 25950.0,
-      "tr_high": 28400.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SZC",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 32500.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4614043039618734,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 35474.35,
-      "tr_high": 39313.355,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DPM",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 23150.0,
-      "event_score": 1.6666666666666665,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.3324672051026151,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 27800.0,
-      "tr_high": 29900.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "GAS",
-      "phase": "Distribution (Phân phối)",
-      "last_close": 58600.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.43162257868745235,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 47818.04,
-      "tr_high": 52712.8,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SBT",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 25400.0,
-      "event_score": 0.19999999999999998,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.40999026536018196,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 14750.0,
-      "tr_high": 16050.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SCS",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 55300.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.5073058999230611,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 61444.04,
-      "tr_high": 65069.62,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PNJ",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 90100.0,
-      "event_score": 0.8666666666666667,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.6639819511584577,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 72997.96,
-      "tr_high": 82737.58,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SAB",
-      "phase": "Accumulation (Tích lũy)",
-      "last_close": 45250.0,
-      "event_score": 0.0,
-      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.644701973597813,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 45247.67,
-      "tr_high": 49500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HHV",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 15700.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.44300941391780424,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 15050.0,
-      "tr_high": 16450.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "KDH",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 33900.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.46548660138481857,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 31200.0,
-      "tr_high": 35200.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "DXS",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 12300.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4952757624457832,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 11050.0,
-      "tr_high": 13850.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HT1",
-      "phase": "Chuyển tiếp",
-      "last_close": 17650.0,
-      "event_score": 1.2,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4285477862975443,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 15315.3,
-      "tr_high": 16657.875,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HSG",
-      "phase": "Chuyển tiếp",
-      "last_close": 18250.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.48332759707109074,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 18050.0,
-      "tr_high": 20950.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VGC",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 50000.0,
-      "event_score": 1.7333333333333334,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4476519630657326,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 63100.0,
-      "tr_high": 68600.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "GEE",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 182000.0,
-      "event_score": 1.2,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.49681942171628124,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 101200.0,
-      "tr_high": 129700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HPG",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 28000.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.30093447954437136,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 25450.0,
-      "tr_high": 27050.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "CII",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 30350.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.3603057443955466,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 20701.62,
-      "tr_high": 23442.26,
+      "tr_confidence": 0.4232392724060381,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 28.7,
+      "tr_high": 30.95,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1234,95 +18,111 @@
     },
     {
       "symbol": "DIG",
-      "phase": "Chuyển tiếp",
-      "last_close": 24600.0,
+      "phase": "Distribution (Phân phối)",
+      "last_close": 24.6,
       "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4915077693711877,
-      "last_updated": "2025-10-18",
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.49149458190533873,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 19888.05,
-      "tr_high": 24600.0,
+      "tr_low": 19.89,
+      "tr_high": 24.6,
       "market_regime": {
         "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "HDB",
-      "phase": "Markup (Tăng giá)",
-      "last_close": 32500.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4232392724060381,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 28700.0,
-      "tr_high": 30950.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "CTD",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 83500.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.46639751612570934,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 78700.0,
-      "tr_high": 88800.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "FTS",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 34350.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.35874664029448894,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 41050.0,
-      "tr_high": 45100.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "CTR",
-      "phase": "Chuyển tiếp",
-      "last_close": 80000.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4911821911152518,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 79600.0,
-      "tr_high": 94769.6,
-      "market_regime": {
-        "risk_on": false,
         "high_volatility": false
       }
     },
     {
       "symbol": "BMP",
       "phase": "Markup (Tăng giá)",
-      "last_close": 161000.0,
+      "last_close": 161.0,
       "event_score": 2.4,
       "risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-      "tr_confidence": 0.41085563528472846,
-      "last_updated": "2025-10-18",
+      "tr_confidence": 0.41085986590444284,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 129249.0,
-      "tr_high": 138248.56,
+      "tr_low": 129.25,
+      "tr_high": 138.25,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "CTR",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 80.0,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.491183053416487,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 79.6,
+      "tr_high": 94.77,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "FTS",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 34.35,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.358746640294489,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 41.05,
+      "tr_high": 45.1,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "CTD",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 83.5,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4663975161257093,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 78.7,
+      "tr_high": 88.8,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VTP",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 100.0,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.48802721620370304,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 94.6,
+      "tr_high": 111.54,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "EIB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 25.8,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.485102791578067,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 27.3,
+      "tr_high": 31.65,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1331,14 +131,14 @@
     {
       "symbol": "FRT",
       "phase": "Markup (Tăng giá)",
-      "last_close": 138900.0,
+      "last_close": 138.9,
       "event_score": 0.0,
       "risk_level": "Trung bình - Xu hướng đã xác lập",
       "tr_confidence": 0.3520156439696136,
-      "last_updated": "2025-10-18",
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 114000.0,
-      "tr_high": 127840.0,
+      "tr_low": 114.0,
+      "tr_high": 127.84,
       "market_regime": {
         "risk_on": false,
         "high_volatility": false
@@ -1347,78 +147,46 @@
     {
       "symbol": "VCI",
       "phase": "Accumulation (Tích lũy)",
-      "last_close": 41950.0,
+      "last_close": 41.95,
       "event_score": 0.4666666666666667,
       "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.48102965072897336,
-      "last_updated": "2025-10-18",
+      "tr_confidence": 0.4810296507289734,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 41300.0,
-      "tr_high": 47750.0,
+      "tr_low": 41.3,
+      "tr_high": 47.75,
       "market_regime": {
         "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "EIB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 25800.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.48510279157806707,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 27300.0,
-      "tr_high": 31650.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "VTP",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 100000.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.48801920037351754,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 94600.0,
-      "tr_high": 111536.64,
-      "market_regime": {
-        "risk_on": false,
         "high_volatility": false
       }
     },
     {
       "symbol": "FPT",
       "phase": "Accumulation (Tích lũy)",
-      "last_close": 88100.0,
+      "last_close": 88.1,
       "event_score": 1.7333333333333332,
       "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-      "tr_confidence": 0.4633550877793491,
-      "last_updated": "2025-10-18",
+      "tr_confidence": 0.4633888017234552,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 88100.0,
-      "tr_high": 98205.53676,
+      "tr_low": 88.1,
+      "tr_high": 98.21,
       "market_regime": {
         "risk_on": false,
         "high_volatility": false
       }
     },
     {
-      "symbol": "TPB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 19250.0,
-      "event_score": 1.2666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.463999664191639,
-      "last_updated": "2025-10-18",
+      "symbol": "CTS",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 44.9,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.48268714270975244,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 20550.0,
-      "tr_high": 22800.0,
+      "tr_low": 39.55,
+      "tr_high": 46.5,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1426,79 +194,31 @@
     },
     {
       "symbol": "NAB",
-      "phase": "Chuyển tiếp",
-      "last_close": 14800.0,
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 14.8,
       "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
       "tr_confidence": 0.5694198442139732,
-      "last_updated": "2025-10-18",
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 14650.0,
-      "tr_high": 16500.0,
+      "tr_low": 14.65,
+      "tr_high": 16.5,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
       }
     },
     {
-      "symbol": "CTS",
-      "phase": "Chuyển tiếp",
-      "last_close": 44900.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.4826871427097524,
-      "last_updated": "2025-10-18",
+      "symbol": "TPB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 19.25,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.46399966419163896,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 39550.0,
-      "tr_high": 46500.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "GEX",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 61500.0,
-      "event_score": 0.9333333333333333,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.5940905708440406,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 52375.4,
-      "tr_high": 65700.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "KBC",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 36000.0,
-      "event_score": 0.4666666666666667,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.48609645880994407,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 34200.0,
-      "tr_high": 40100.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "PAN",
-      "phase": "Chuyển tiếp",
-      "last_close": 31850.0,
-      "event_score": 0.0,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.8179734556479747,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 29857.62,
-      "tr_high": 32025.5,
+      "tr_low": 20.55,
+      "tr_high": 22.8,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1507,14 +227,78 @@
     {
       "symbol": "HDC",
       "phase": "Markup (Tăng giá)",
-      "last_close": 41000.0,
+      "last_close": 41.0,
       "event_score": 0.26666666666666666,
       "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.4333510084100285,
-      "last_updated": "2025-10-18",
+      "tr_confidence": 0.4333510084100284,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 36100.0,
-      "tr_high": 39400.0,
+      "tr_low": 36.1,
+      "tr_high": 39.4,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PAN",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 31.85,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.8180598193842212,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 29.86,
+      "tr_high": 32.03,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "KBC",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 36.0,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.486096458809944,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 34.2,
+      "tr_high": 40.1,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "GEX",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 61.5,
+      "event_score": 0.9333333333333333,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.5940821230490232,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 52.38,
+      "tr_high": 65.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "MBB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 27.1,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.426416773627067,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 27.5,
+      "tr_high": 29.5,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1522,15 +306,15 @@
     },
     {
       "symbol": "ANV",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 31950.0,
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 31.95,
       "event_score": 0.19999999999999998,
       "risk_level": "Trung bình - Chờ confirmation",
       "tr_confidence": 0.4955915336945391,
-      "last_updated": "2025-10-18",
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 27350.0,
-      "tr_high": 34500.0,
+      "tr_low": 27.35,
+      "tr_high": 34.5,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1539,46 +323,14 @@
     {
       "symbol": "KDC",
       "phase": "Accumulation (Tích lũy)",
-      "last_close": 52000.0,
+      "last_close": 52.0,
       "event_score": 0.0,
       "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
       "tr_confidence": 0.4172305692292252,
-      "last_updated": "2025-10-18",
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 51000.0,
-      "tr_high": 54500.0,
-      "market_regime": {
-        "risk_on": false,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "MBB",
-      "phase": "Markdown (Giảm giá)",
-      "last_close": 27100.0,
-      "event_score": 1.4666666666666666,
-      "risk_level": "Trung bình - Xu hướng đã xác lập",
-      "tr_confidence": 0.426416773627067,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 27500.0,
-      "tr_high": 29500.0,
-      "market_regime": {
-        "risk_on": true,
-        "high_volatility": false
-      }
-    },
-    {
-      "symbol": "SIP",
-      "phase": "Trading Range (Biên ngang)",
-      "last_close": 53600.0,
-      "event_score": 0.26666666666666666,
-      "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.6855783071196201,
-      "last_updated": "2025-10-18",
-      "has_data": true,
-      "tr_low": 48124.5336,
-      "tr_high": 57852.7488,
+      "tr_low": 51.0,
+      "tr_high": 54.5,
       "market_regime": {
         "risk_on": false,
         "high_volatility": false
@@ -1586,15 +338,1279 @@
     },
     {
       "symbol": "POW",
-      "phase": "Chuyển tiếp",
-      "last_close": 14150.0,
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 14.15,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4821907541912721,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 13.95,
+      "tr_high": 16.15,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SIP",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 53.6,
       "event_score": 0.26666666666666666,
       "risk_level": "Trung bình - Chờ confirmation",
-      "tr_confidence": 0.48219075419127216,
-      "last_updated": "2025-10-18",
+      "tr_confidence": 0.685586593197563,
+      "last_updated": "2025-10-20",
       "has_data": true,
-      "tr_low": 13950.0,
-      "tr_high": 16150.0,
+      "tr_low": 48.12,
+      "tr_high": 57.85,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "LPB",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 49.5,
+      "event_score": 0.5333333333333333,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.5594026568051406,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 27.01,
+      "tr_high": 30.69,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PDR",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 26.0,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4768684276262187,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 21.6,
+      "tr_high": 24.9,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "NLG",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 38.65,
+      "event_score": 0.8666666666666667,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.40831402605064604,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 36.19,
+      "tr_high": 38.53,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "MWG",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 84.5,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.3193259997592469,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 74.0,
+      "tr_high": 79.4,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VCB",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 61.9,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.7640732732254056,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 61.36,
+      "tr_high": 68.6,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VHM",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 116.0,
+      "event_score": 0.5333333333333333,
+      "risk_level": "Cao - TR không rõ ràng",
+      "tr_confidence": 0.294246636995718,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 46.1,
+      "tr_high": 50.6,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DGC",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 93.2,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.393723722430483,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 73.1,
+      "tr_high": 78.0,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "NKG",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 17.75,
+      "event_score": 0.19999999999999998,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.47958165744584513,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 16.6,
+      "tr_high": 19.15,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VNM",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 58.8,
+      "event_score": 0.7333333333333333,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.49135725879811876,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 51.94,
+      "tr_high": 63.23,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SZC",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 32.5,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4614245161410424,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 35.47,
+      "tr_high": 39.31,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "ACB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 25.75,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.44626397901100645,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 25.95,
+      "tr_high": 28.4,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DBC",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 26.9,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.3576586750462323,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 29.09,
+      "tr_high": 32.04,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SBT",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 25.4,
+      "event_score": 0.19999999999999998,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.409990265360182,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 14.75,
+      "tr_high": 16.05,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SCS",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 55.3,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.507409913399607,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 61.44,
+      "tr_high": 65.07,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PNJ",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 90.1,
+      "event_score": 0.8666666666666667,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.6639878615173258,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 73.0,
+      "tr_high": 82.74,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "GAS",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 58.6,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.43153549005315595,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 47.82,
+      "tr_high": 52.71,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DPM",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 23.15,
+      "event_score": 1.6666666666666665,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.332467205102615,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 27.8,
+      "tr_high": 29.9,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DXS",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 12.3,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4952757624457832,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 11.05,
+      "tr_high": 13.85,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HHV",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 15.7,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.44300941391780413,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 15.05,
+      "tr_high": 16.45,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SAB",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 45.25,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.6446541747474444,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 45.25,
+      "tr_high": 49.5,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "KDH",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 33.9,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4654866013848187,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 31.2,
+      "tr_high": 35.2,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VGC",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 50.0,
+      "event_score": 1.7333333333333334,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4476519630657325,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 63.1,
+      "tr_high": 68.6,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "GEE",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 182.0,
+      "event_score": 1.2,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.49681942171628124,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 101.2,
+      "tr_high": 129.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HSG",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 18.25,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.48332759707109074,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 18.05,
+      "tr_high": 20.95,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HT1",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 17.65,
+      "event_score": 1.2,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4283758937359771,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 15.32,
+      "tr_high": 16.66,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HPG",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 28.0,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.30093447954437147,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 25.45,
+      "tr_high": 27.05,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "CII",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 30.35,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.3602873234429742,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 20.7,
+      "tr_high": 23.44,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VIX",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 38.4,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4998920677529085,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 23.95,
+      "tr_high": 40.2,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PC1",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 23.25,
+      "event_score": 1.7333333333333334,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.698018400046857,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 25.6,
+      "tr_high": 32.5,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DXG",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 22.6,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4959262299738655,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 19.5,
+      "tr_high": 24.5,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HCM",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 26.5,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.484796628894826,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 25.45,
+      "tr_high": 29.8,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "KOS",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 38.4,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.596771737466757,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 36.85,
+      "tr_high": 38.9,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "REE",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 62.9,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.45954208127084584,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 49.65,
+      "tr_high": 56.87,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "NT2",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 22.45,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4811070567557666,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 21.2,
+      "tr_high": 24.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VPI",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 59.5,
+      "event_score": 0.7333333333333333,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.3402306323373544,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 51.5,
+      "tr_high": 56.4,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "BSI",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 43.15,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.596166230254036,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 45.95,
+      "tr_high": 57.0,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "TCB",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 40.65,
+      "event_score": 0.19999999999999998,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.39413384899985393,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 34.88,
+      "tr_high": 36.82,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "IMP",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 50.6,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.5810977255726422,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 47.54,
+      "tr_high": 55.5,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PLX",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 33.55,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4912928330082409,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 33.3,
+      "tr_high": 39.75,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VCG",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 27.65,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.5259993177907106,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 26.6,
+      "tr_high": 28.65,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "BVH",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 50.5,
+      "event_score": 0.39999999999999997,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4539188763586214,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 59.7,
+      "tr_high": 65.5,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DGW",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 40.2,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.44827676947732104,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 39.95,
+      "tr_high": 43.85,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SSI",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 40.8,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.43783670584339374,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 31.69,
+      "tr_high": 35.01,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "MSB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 13.05,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4337971942463077,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 14.33,
+      "tr_high": 15.42,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "CTG",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 52.2,
+      "event_score": 0.5333333333333333,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.5646796117331339,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 49.5,
+      "tr_high": 55.85,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PHR",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 52.3,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4999730069098599,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 39.88,
+      "tr_high": 66.77,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VRE",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 41.0,
+      "event_score": 0.9333333333333333,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4519193121934948,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 41.0,
+      "tr_high": 45.2,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "TLG",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 52.8,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.46354144754779336,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 50.1,
+      "tr_high": 56.2,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "GMD",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 68.0,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.42227462175190067,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 61.8,
+      "tr_high": 66.6,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VNINDEX",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 1731.19,
+      "event_score": 0.7333333333333333,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4834856979143532,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 1493.41,
+      "tr_high": 1768.45,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VPB",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 31.95,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4962577558302783,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 29.3,
+      "tr_high": 36.55,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PVD",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 20.0,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.46937512105927515,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 20.0,
+      "tr_high": 22.49,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "TCH",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 24.5,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.44693183131543335,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 21.4,
+      "tr_high": 23.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "CMG",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 37.3,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.49175144722979025,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 37.3,
+      "tr_high": 44.5,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PPC",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 10.25,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.47769483508276367,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 10.25,
+      "tr_high": 11.7,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "EVF",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 13.85,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.7958120845566357,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 13.2,
+      "tr_high": 16.35,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "BCM",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 65.9,
+      "event_score": 1.6666666666666665,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.6817374335300354,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 51.4,
+      "tr_high": 61.5,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "OCB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 12.9,
+      "event_score": 1.0,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.5682861662391582,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 13.8,
+      "tr_high": 15.4,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "GVR",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 27.1,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.49518688631249047,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 26.65,
+      "tr_high": 32.7,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VIB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 19.7,
+      "event_score": 1.4666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4744046586063167,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 22.05,
+      "tr_high": 24.8,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "BWE",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 48.15,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.49918853440104916,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 39.1,
+      "tr_high": 54.1,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DCM",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 33.8,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.49895699281838946,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 33.8,
+      "tr_high": 43.85,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "MSN",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 88.0,
+      "event_score": 1.2,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4185400265991123,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 88.0,
+      "tr_high": 94.0,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HDG",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 34.55,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4758543631033773,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 30.8,
+      "tr_high": 35.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PVT",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 17.35,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.45537692773690364,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 17.35,
+      "tr_high": 19.15,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "PTB",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 51.0,
+      "event_score": 0.39999999999999997,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.8623431791828883,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 45.7,
+      "tr_high": 51.53,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SSB",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 18.45,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4496870235125521,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 21.9,
+      "tr_high": 23.8,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VND",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 23.55,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4979664724042019,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 21.05,
+      "tr_high": 27.25,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VSC",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 27.0,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4999470514038182,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 22.85,
+      "tr_high": 36.2,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "HAG",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 16.2,
+      "event_score": 1.2666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.40520237820230576,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 13.95,
+      "tr_high": 14.9,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SHB",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 18.1,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.5932679112878657,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 15.49,
+      "tr_high": 19.1,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VIC",
+      "phase": "Markdown (Giảm giá)",
+      "last_close": 204.0,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4159002987865744,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 205.9,
+      "tr_high": 219.7,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "STB",
+      "phase": "Distribution (Phân phối)",
+      "last_close": 59.0,
+      "event_score": 0.0,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.4998845391937662,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 36.55,
+      "tr_high": 61.0,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VHC",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 54.4,
+      "event_score": 0.0,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.4995095186284816,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 45.42,
+      "tr_high": 64.07,
+      "market_regime": {
+        "risk_on": false,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "SJS",
+      "phase": "Trading Range (Giao dịch)",
+      "last_close": 69.4,
+      "event_score": 0.39999999999999997,
+      "risk_level": "Trung bình - Chờ confirmation",
+      "tr_confidence": 0.48296040633305026,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 65.2,
+      "tr_high": 76.0,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "BID",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 39.05,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.477972080255345,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 39.05,
+      "tr_high": 44.6,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "VJC",
+      "phase": "Markup (Tăng giá)",
+      "last_close": 175.0,
+      "event_score": 0.26666666666666666,
+      "risk_level": "Trung bình - Xu hướng đã xác lập",
+      "tr_confidence": 0.4296798924320295,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 130.0,
+      "tr_high": 142.6,
+      "market_regime": {
+        "risk_on": true,
+        "high_volatility": false
+      }
+    },
+    {
+      "symbol": "DSE",
+      "phase": "Accumulation (Tích lũy)",
+      "last_close": 26.0,
+      "event_score": 0.4666666666666667,
+      "risk_level": "Thấp - Smart money đang tích lũy/phân phối",
+      "tr_confidence": 0.41989249137763146,
+      "last_updated": "2025-10-20",
+      "has_data": true,
+      "tr_low": 25.6,
+      "tr_high": 27.4,
       "market_regime": {
         "risk_on": true,
         "high_volatility": false
@@ -1602,10 +1618,10 @@
     }
   ],
   "failed_symbols": [],
-  "total_symbols": 100,
-  "successful_analysis": 100,
+  "total_symbols": 101,
+  "successful_analysis": 101,
   "failed_analysis": 0,
-  "generated_at": "2025-10-18T11:04:16.919126",
-  "input_directory": "input",
-  "output_directory": "output"
+  "generated_at": "2025-10-20T15:43:09.211963",
+  "input_directory": "/Users/macintoshhd/Project/Project/stock_playing/wyckoff_analystis/input",
+  "output_directory": "/Users/macintoshhd/Project/Project/stock_playing/wyckoff_analystis/output"
 }

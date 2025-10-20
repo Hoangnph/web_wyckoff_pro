@@ -1,16 +1,44 @@
 {
   "symbol": "SHB",
-  "current_price": 18100.0,
+  "current_price": 18.1,
   "trading_range": {
-    "low": 15487.5,
-    "high": 19100.0,
-    "confidence": 0.5932865304022376
+    "low": 15.49,
+    "high": 19.1,
+    "confidence": 0.5932679112878657
   },
-  "position_in_tr": 0.7231833910034602,
-  "wyckoff_phase": "Chuyển tiếp",
+  "position_in_tr": 0.7229916897506926,
+  "wyckoff_phase": "Distribution (Phân phối)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Distribution Phase A - Initial buying pressure"
+  },
+  "phase_strength": 0.4,
+  "phase_classification": {
+    "type": "re-distribution",
+    "confidence": 0.24342295461115931,
+    "context": "Secondary distribution during Markdown phase",
+    "factors": [
+      "Previous low: 11.28",
+      "TR low: 15.49",
+      "Gap: 24.3%"
+    ]
+  },
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.981754327473922,
+    "risk_amount": 1.3820000000000014,
+    "reward_amount": 2.738784480568963,
+    "stop_loss": 19.482000000000003,
+    "price_target": 15.361215519431038,
+    "confidence": 0.13248602997205994
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
   },
   "recent_signals": [
     {
@@ -76,26 +104,31 @@
   ],
   "recommendations": [
     {
-      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
-      "confidence": 0.7,
+      "text": "Smart money đang phân phối",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Cảnh giác Upthrust/UTAD gần TR High",
+      "confidence": 0.8999999999999999,
       "priority": "medium"
     },
     {
-      "text": "Theo dõi volume và spread để xác định breakout direction",
+      "text": "Chuẩn bị cho SOW breakdown và chuyển sang Markdown",
       "confidence": 0.8,
       "priority": "medium"
     },
     {
-      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "text": "Stop loss trên TR High",
       "confidence": 1.0,
       "priority": "high"
     }
   ],
   "next_steps": [
     "Theo dõi tín hiệu Spring/UT ngày 2025-08-18 00:00:00 (score: 2.97)",
-    "Theo dõi continuation patterns",
-    "Monitor volume và spread behavior",
-    "Chờ pullback để vào lệnh tốt hơn"
+    "Chờ Upthrust pattern tại TR High",
+    "Theo dõi volume decline khi test TR boundaries",
+    "Xác nhận SOW breakdown dưới TR Low"
   ],
-  "risk_level": "Trung bình - Chờ confirmation"
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
 }

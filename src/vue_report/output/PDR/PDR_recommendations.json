@@ -1,12 +1,12 @@
 {
   "symbol": "PDR",
-  "current_price": 26000.0,
+  "current_price": 26.0,
   "trading_range": {
-    "low": 21600.0,
-    "high": 24900.0,
-    "confidence": 0.47686842762621884
+    "low": 21.6,
+    "high": 24.9,
+    "confidence": 0.4768684276262187
   },
-  "position_in_tr": 1.3333333333333333,
+  "position_in_tr": 1.3333333333333341,
   "wyckoff_phase": "Markup (Tăng giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 0.755114588771949,
-    "risk_amount": 4832.0,
-    "reward_amount": 3648.7136929460576,
-    "stop_loss": 21168.0,
-    "price_target": 29648.713692946058,
-    "confidence": 0.6836514522821575
+    "risk_reward_ratio": 0.1614737094071646,
+    "risk_amount": 4.832000000000001,
+    "reward_amount": 0.7802409638554195,
+    "stop_loss": 21.168,
+    "price_target": 26.78024096385542,
+    "confidence": 0.3794194961664841
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"

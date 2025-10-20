@@ -1,12 +1,12 @@
 {
   "symbol": "HDB",
-  "current_price": 32500.0,
+  "current_price": 32.5,
   "trading_range": {
-    "low": 28700.0,
-    "high": 30950.0,
+    "low": 28.7,
+    "high": 30.95,
     "confidence": 0.4232392724060381
   },
-  "position_in_tr": 1.6888888888888889,
+  "position_in_tr": 1.688888888888889,
   "wyckoff_phase": "Markup (Tăng giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": -0.33758036129109065,
-    "risk_amount": 4532.5,
-    "reward_amount": -1530.0829875518684,
-    "stop_loss": 27967.5,
-    "price_target": 30969.91701244813,
-    "confidence": 0.2270982019363762
+    "risk_reward_ratio": -0.3387010010988817,
+    "risk_amount": 4.532499999999999,
+    "reward_amount": -1.5351622874806807,
+    "stop_loss": 27.9675,
+    "price_target": 30.96483771251932,
+    "confidence": 0.22630808861411641
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"

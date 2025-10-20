@@ -1,7 +1,7 @@
 {
-  "tr_low": 21400.0,
-  "tr_high": 23700.0,
-  "tr_confidence": 0.4469318313154333,
+  "tr_low": 21.4,
+  "tr_high": 23.7,
+  "tr_confidence": 0.44693183131543335,
   "last_event_score": 0.4666666666666667,
   "risk_on": true,
   "high_volatility": false

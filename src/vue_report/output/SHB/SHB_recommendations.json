@@ -1,12 +1,12 @@
 {
   "symbol": "SHB",
-  "current_price": 18100.0,
+  "current_price": 18.1,
   "trading_range": {
-    "low": 15487.5,
-    "high": 19100.0,
-    "confidence": 0.5932865304022376
+    "low": 15.49,
+    "high": 19.1,
+    "confidence": 0.5932679112878657
   },
-  "position_in_tr": 0.7231833910034602,
+  "position_in_tr": 0.7229916897506926,
   "wyckoff_phase": "Distribution (Phân phối)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -15,11 +15,11 @@
   "phase_strength": 0.4,
   "phase_classification": {
     "type": "re-distribution",
-    "confidence": 0.24307914709071196,
+    "confidence": 0.24342295461115931,
     "context": "Secondary distribution during Markdown phase",
     "factors": [
-      "Previous low: 11283.75",
-      "TR low: 15487.50",
+      "Previous low: 11.28",
+      "TR low: 15.49",
       "Gap: 24.3%"
     ]
   },
@@ -30,12 +30,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 2.1447985960467872,
-    "risk_amount": 1382.0,
-    "reward_amount": 2964.11165973666,
-    "stop_loss": 19482.0,
-    "price_target": 15135.88834026334,
-    "confidence": 0.15406618156618157
+    "risk_reward_ratio": 1.981754327473922,
+    "risk_amount": 1.3820000000000014,
+    "reward_amount": 2.738784480568963,
+    "stop_loss": 19.482000000000003,
+    "price_target": 15.361215519431038,
+    "confidence": 0.13248602997205994
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

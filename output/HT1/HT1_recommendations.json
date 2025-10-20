@@ -1,16 +1,35 @@
 {
   "symbol": "HT1",
-  "current_price": 17650.0,
+  "current_price": 17.65,
   "trading_range": {
-    "low": 15315.3,
-    "high": 16657.875,
-    "confidence": 0.4285477862975443
+    "low": 15.32,
+    "high": 16.66,
+    "confidence": 0.4283758937359771
   },
-  "position_in_tr": 1.7389717520436472,
-  "wyckoff_phase": "Chuyển tiếp",
+  "position_in_tr": 1.7388059701492526,
+  "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.72,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.11936603509131168,
+    "risk_amount": 2.6363999999999983,
+    "reward_amount": -0.3146966149147339,
+    "stop_loss": 15.0136,
+    "price_target": 17.335303385085265,
+    "confidence": 0.3923852125222703
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {
@@ -76,17 +95,22 @@
   ],
   "recommendations": [
     {
-      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
-      "confidence": 0.7,
+      "text": "Xu hướng tăng đã được xác lập sau SOS breakout",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại BU/LPS (Back-up/Last Point of Support)",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi continuation patterns: spread rộng, close gần high, volume ủng hộ",
+      "confidence": 0.8999999999999999,
       "priority": "medium"
     },
     {
-      "text": "Theo dõi volume và spread để xác định breakout direction",
-      "confidence": 0.8,
-      "priority": "medium"
-    },
-    {
-      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "text": "Stop loss dưới TR Low hoặc LPS gần nhất",
       "confidence": 1.0,
       "priority": "high"
     }
@@ -97,5 +121,5 @@
     "Monitor volume và spread behavior",
     "Chờ pullback để vào lệnh tốt hơn"
   ],
-  "risk_level": "Trung bình - Chờ confirmation"
+  "risk_level": "Trung bình - Xu hướng đã xác lập"
 }

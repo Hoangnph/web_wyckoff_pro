@@ -1,16 +1,35 @@
 {
   "symbol": "PHR",
-  "current_price": 52300.0,
+  "current_price": 52.3,
   "trading_range": {
-    "low": 39877.77,
-    "high": 66772.08,
-    "confidence": 0.4999730484251782
+    "low": 39.88,
+    "high": 66.77,
+    "confidence": 0.4999730069098599
   },
-  "position_in_tr": 0.4618906378338021,
-  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "position_in_tr": 0.46188174042394936,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.5266666666666666,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.1650563607085351,
+    "risk_amount": 12.419999999999995,
+    "reward_amount": 14.469999999999999,
+    "stop_loss": 39.88,
+    "price_target": 66.77,
+    "confidence": 0.8579999999999999
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
   },
   "recent_signals": [
     {
@@ -22,31 +41,26 @@
   ],
   "recommendations": [
     {
-      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
-      "confidence": 0.8533333333333334,
-      "priority": "high"
-    },
-    {
-      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
-      "confidence": 0.7533333333333333,
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.5533333333333333,
       "priority": "medium"
     },
     {
-      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "text": "Theo dõi volume và spread để xác định breakout direction",
       "confidence": 0.6533333333333333,
-      "priority": "low"
+      "priority": "medium"
     },
     {
-      "text": "Stop loss ngoài TR boundaries",
-      "confidence": 0.9533333333333334,
+      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "confidence": 0.8533333333333334,
       "priority": "high"
     }
   ],
   "next_steps": [
     "Theo dõi tín hiệu SC/BC ngày 2025-09-11 00:00:00 (score: 0.53)",
-    "Chờ Spring pattern tại TR Low",
-    "Theo dõi volume surge khi test TR boundaries",
-    "Xác nhận SOS breakout qua TR High"
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
   ],
   "risk_level": "Trung bình - Chờ confirmation"
 }

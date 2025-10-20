@@ -1,12 +1,12 @@
 {
   "symbol": "PAN",
-  "current_price": 31850.0,
+  "current_price": 31.85,
   "trading_range": {
-    "low": 29857.62,
-    "high": 32025.5,
-    "confidence": 0.8179734556479747
+    "low": 29.86,
+    "high": 32.03,
+    "confidence": 0.8180598193842212
   },
-  "position_in_tr": 0.919045334612617,
+  "position_in_tr": 0.9170506912442399,
   "wyckoff_phase": "Distribution (Phân phối)",
   "schematic_phase": {
     "schematic_phase": "Phase A",
@@ -15,12 +15,12 @@
   "phase_strength": 0.7,
   "phase_classification": {
     "type": "re-distribution",
-    "confidence": 0.14649681528662423,
+    "confidence": 0.14671190822426883,
     "context": "Secondary distribution during Markdown phase",
     "factors": [
-      "Previous low: 25324.78",
-      "TR low: 29857.62",
-      "Gap: 14.6%"
+      "Previous low: 25.32",
+      "TR low: 29.86",
+      "Gap: 14.7%"
     ]
   },
   "market_regime": {
@@ -30,12 +30,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 1.0258111770679323,
-    "risk_amount": 2389.0,
-    "reward_amount": 2450.6629020152905,
-    "stop_loss": 34239.0,
-    "price_target": 29399.33709798471,
-    "confidence": 0.2839888811674774
+    "risk_reward_ratio": 0.9501879615085346,
+    "risk_amount": 2.388999999999996,
+    "reward_amount": 2.269999040043885,
+    "stop_loss": 34.239,
+    "price_target": 29.580000959956116,
+    "confidence": 0.255161135490949
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

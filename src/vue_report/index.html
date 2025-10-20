@@ -36,6 +36,8 @@
         <label for="timeRange">Khoảng thời gian:</label>
         <select id="timeRange">
           <option value="all">Toàn bộ dữ liệu</option>
+          <option value="5Y">5 năm gần nhất</option>
+          <option value="3Y">3 năm gần nhất</option>
           <option value="1Y">1 năm gần nhất</option>
           <option value="6M">6 tháng gần nhất</option>
           <option value="3M">3 tháng gần nhất</option>
@@ -223,6 +225,8 @@
     let filteredData = null; // Dữ liệu đã được lọc theo thời gian
     let phaseHistoryData = null; // Dữ liệu lịch sử các pha Wyckoff
     let showFullHistory = false; // Trạng thái hiển thị lịch sử
+    let signalsExpanded = false; // Trạng thái mở rộng danh sách tín hiệu
+    let signalsRange = '1M'; // Phạm vi thời gian hiển thị danh sách tín hiệu
 
     // Load available symbols
     async function loadAvailableSymbols() {
@@ -327,6 +331,12 @@
       let startDate = null;
       
       switch (timeRange) {
+        case '5Y':
+          startDate = new Date(now.getFullYear() - 5, now.getMonth(), now.getDate());
+          break;
+        case '3Y':
+          startDate = new Date(now.getFullYear() - 3, now.getMonth(), now.getDate());
+          break;
         case '1Y':
           startDate = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
           break;
@@ -417,7 +427,7 @@
       }
       
       const dates = data.map(d => d.date).filter(d => d);
-      const closes = data.map(d => parseFloat(d.close) / 1000).filter(c => !isNaN(c));
+      const closes = data.map(d => parseFloat(d.close)).filter(c => !isNaN(c));
       const volumes = data.map(d => parseFloat(d.volume) || 0);
       
       if (dates.length === 0 || closes.length === 0) {
@@ -444,11 +454,12 @@
         fill: 'tonexty',
         fillcolor: 'rgba(46, 134, 171, 0.1)',
         xaxis: 'x',
-        yaxis: 'y'
+        yaxis: 'y',
+        hovertemplate: 'Giá: %{y:.2f} VND<extra></extra>'
       });
       
       // Add SMA200 if available
-      const sma200 = data.map(d => parseFloat(d.sma200) / 1000).filter(s => !isNaN(s));
+      const sma200 = data.map(d => parseFloat(d.sma200)).filter(s => !isNaN(s));
       if (sma200.length > 0) {
         traces.push({
           x: dates,
@@ -462,7 +473,8 @@
             dash: 'dot'
           },
           xaxis: 'x',
-          yaxis: 'y'
+          yaxis: 'y',
+          hovertemplate: 'SMA200: %{y:.2f}<extra></extra>'
         });
       }
       
@@ -470,7 +482,7 @@
       if (summary.tr_low && summary.tr_high) {
         traces.push({
           x: dates,
-          y: new Array(dates.length).fill(summary.tr_low / 1000),
+          y: new Array(dates.length).fill(summary.tr_low),
           type: 'scatter',
           mode: 'lines',
           name: 'TR Low',
@@ -480,12 +492,13 @@
             width: 2 
           },
           xaxis: 'x',
-          yaxis: 'y'
+          yaxis: 'y',
+          hovertemplate: 'TR Low: %{y:.2f}<extra></extra>'
         });
         
         traces.push({
           x: dates,
-          y: new Array(dates.length).fill(summary.tr_high / 1000),
+          y: new Array(dates.length).fill(summary.tr_high),
           type: 'scatter',
           mode: 'lines',
           name: 'TR High',
@@ -495,13 +508,14 @@
             width: 2 
           },
           xaxis: 'x',
-          yaxis: 'y'
+          yaxis: 'y',
+          hovertemplate: 'TR High: %{y:.2f}<extra></extra>'
         });
         
         // Add TR zone background
         traces.push({
           x: dates,
-          y: new Array(dates.length).fill(summary.tr_high / 1000),
+          y: new Array(dates.length).fill(summary.tr_high),
           type: 'scatter',
           mode: 'lines',
           name: 'TR Zone',
@@ -523,7 +537,7 @@
       
       data.forEach((row) => {
         const date = row.date;
-        const close = parseFloat(row.close) / 1000;
+        const close = parseFloat(row.close);
         const scBc = parseFloat(row.sc_bc) || 0;
         const ar = parseFloat(row.ar) || 0;
         const st = parseFloat(row.st) || 0;
@@ -534,7 +548,7 @@
           scBcPoints.push({ 
             x: date, 
             y: close, 
-            text: `SC/BC: ${scBc.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            text: `SC/BC: ${scBc.toFixed(2)}<br>Giá: ${close.toFixed(2)}`,
             customdata: scBc
           });
         }
@@ -542,7 +556,7 @@
           arPoints.push({ 
             x: date, 
             y: close, 
-            text: `AR: ${ar.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            text: `AR: ${ar.toFixed(2)}<br>Giá: ${close.toFixed(2)}`,
             customdata: ar
           });
         }
@@ -550,7 +564,7 @@
           stPoints.push({ 
             x: date, 
             y: close, 
-            text: `ST: ${st.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            text: `ST: ${st.toFixed(2)}<br>Giá: ${close.toFixed(2)}`,
             customdata: st
           });
         }
@@ -558,7 +572,7 @@
           springUtPoints.push({ 
             x: date, 
             y: close, 
-            text: `Spring/UT: ${springUt.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            text: `Spring/UT: ${springUt.toFixed(2)}<br>Giá: ${close.toFixed(2)}`,
             customdata: springUt
           });
         }
@@ -566,7 +580,7 @@
           sosSowPoints.push({ 
             x: date, 
             y: close, 
-            text: `SOS/SOW: ${sosSow.toFixed(2)}<br>Giá: ${close.toFixed(2)} VND`,
+            text: `SOS/SOW: ${sosSow.toFixed(2)}<br>Giá: ${close.toFixed(2)}`,
             customdata: sosSow
           });
         }
@@ -587,7 +601,7 @@
             line: { color: 'white', width: 2 }
           },
           text: scBcPoints.map(p => p.text),
-          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          hovertemplate: '%{text}<extra></extra>',
           xaxis: 'x',
           yaxis: 'y'
         });
@@ -607,7 +621,7 @@
             line: { color: 'white', width: 2 }
           },
           text: arPoints.map(p => p.text),
-          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          hovertemplate: '%{text}<extra></extra>',
           xaxis: 'x',
           yaxis: 'y'
         });
@@ -627,7 +641,7 @@
             line: { color: 'white', width: 2 }
           },
           text: stPoints.map(p => p.text),
-          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          hovertemplate: '%{text}<extra></extra>',
           xaxis: 'x',
           yaxis: 'y'
         });
@@ -647,7 +661,7 @@
             line: { color: 'white', width: 2 }
           },
           text: springUtPoints.map(p => p.text),
-          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          hovertemplate: '%{text}<extra></extra>',
           xaxis: 'x',
           yaxis: 'y'
         });
@@ -667,7 +681,7 @@
             line: { color: 'white', width: 2 }
           },
           text: sosSowPoints.map(p => p.text),
-          hovertemplate: '<b>%{text}</b><br>Ngày: %{x}<extra></extra>',
+          hovertemplate: '%{text}<extra></extra>',
           xaxis: 'x',
           yaxis: 'y'
         });
@@ -693,7 +707,7 @@
         },
         xaxis: 'x',
         yaxis: 'y2',
-        hovertemplate: '<b>%{x}</b><br>Khối lượng: %{y:,.0f}<br>Trạng thái: %{customdata}<extra></extra>',
+        hovertemplate: 'Khối lượng: %{y:,.0f} • %{customdata}<extra></extra>',
         customdata: volumes.map(vol => {
           const avgVol = volumes.reduce((sum, v) => sum + v, 0) / volumes.length;
           return vol > avgVol ? 'Cao (Xanh)' : 'Thấp (Đỏ)';
@@ -721,7 +735,8 @@
           tickformat: '%Y',
           dtick: 'M12', // Mỗi năm một tick
           range: dataDateRange, // Sử dụng range từ dữ liệu thực tế
-          autorange: !dataDateRange // Chỉ autorange nếu không có range
+          autorange: !dataDateRange, // Chỉ autorange nếu không có range
+          hoverformat: '%d/%m/%Y'
         },
         yaxis: { 
           title: { text: 'Giá (VND)', font: { size: 14, color: '#34495E' } },
@@ -805,13 +820,16 @@
       currentLayout = layout;
       currentConfig = config;
       
+      // Clear loading placeholder before rendering
+      const chartEl = document.getElementById('chart');
+      if (chartEl) chartEl.innerHTML = '';
       Plotly.newPlot('chart', traces, layout, config);
     }
 
     function updateStatusContent(summary, recommendations) {
       const content = `
         <ul>
-          <li>Last close: <b>${(recommendations.current_price / 1000).toFixed(2)}</b></li>
+          <li>Last close: <b>${Number(recommendations.current_price).toFixed(2)}</b></li>
           <li>Event score: <b>${summary.last_event_score?.toFixed(2) || 'N/A'}</b></li>
           <li>Risk regime: <b>${summary.risk_on ? 'Risk-On' : 'Risk-Off'}</b></li>
           <li>Volatility: <b>${summary.high_volatility ? 'High' : 'Normal'}</b></li>
@@ -827,9 +845,9 @@
     function updateTRContent(summary) {
       const content = `
         <ul>
-          <li>TR Low: <b>${summary.tr_low ? (summary.tr_low / 1000).toFixed(2) : '-'}</b></li>
-          <li>TR High: <b>${summary.tr_high ? (summary.tr_high / 1000).toFixed(2) : '-'}</b></li>
-          <li>TR Width: <b>${summary.tr_low && summary.tr_high ? ((summary.tr_high - summary.tr_low) / 1000).toFixed(2) : '-'}</b></li>
+          <li>TR Low: <b>${summary.tr_low ? Number(summary.tr_low).toFixed(2) : '-'}</b></li>
+          <li>TR High: <b>${summary.tr_high ? Number(summary.tr_high).toFixed(2) : '-'}</b></li>
+          <li>TR Width: <b>${summary.tr_low && summary.tr_high ? Number(summary.tr_high - summary.tr_low).toFixed(2) : '-'}</b></li>
           <li>Confidence: <b>${(summary.tr_confidence * 100).toFixed(1)}%</b></li>
         </ul>
       `;
@@ -844,12 +862,11 @@
       
       // Sử dụng dữ liệu đã lọc nếu có, nếu không thì dùng toàn bộ dữ liệu
       const data = filteredData || currentData.analysisData;
-      const recentSignals = [];
       
-      // Get last 30 days of data
-      const recentData = data.slice(-30);
-      
-      recentData.forEach((row) => {
+      // Helper to collect signals from a data slice
+      function collectSignals(rows) {
+        const signals = [];
+        rows.forEach((row) => {
         const date = row.date;
         const close = parseFloat(row.close);
         const eventScore = parseFloat(row.event_score) || 0;
@@ -880,51 +897,122 @@
             signalStrength = sosSow.toFixed(2);
           }
           
-          if (signalType) {
-            recentSignals.push({
-              date: date,
-              type: signalType,
-              strength: signalStrength,
-              price: (close / 1000).toFixed(2),
-              eventScore: eventScore.toFixed(2)
-            });
+            if (signalType) {
+              signals.push({
+                date: date,
+                type: signalType,
+                strength: signalStrength,
+                price: (close / 1000).toFixed(2),
+                eventScore: eventScore.toFixed(2)
+              });
+            }
           }
-        }
-      });
+        });
+        // newest first
+        signals.sort((a, b) => new Date(b.date) - new Date(a.date));
+        return signals;
+      }
       
-      // Sort by date (newest first)
-      recentSignals.sort((a, b) => new Date(b.date) - new Date(a.date));
+      // Helper to filter by months from end
+      function filterByMonths(rows, months) {
+        const end = new Date();
+        const start = new Date(end.getFullYear(), end.getMonth() - months, end.getDate());
+        return rows.filter(r => {
+          const d = new Date(r.date);
+          return d >= start && d <= end;
+        });
+      }
       
-      const content = `
-        <p><strong>Tổng cộng: ${recentSignals.length} tín hiệu quan trọng trong 30 ngày gần nhất</strong></p>
-        ${recentSignals.length > 0 ? `
-          <table>
-            <thead>
-              <tr>
-                <th>Ngày</th>
-                <th>Loại tín hiệu</th>
-                <th>Độ mạnh</th>
-                <th>Giá</th>
-                <th>Event Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${recentSignals.slice(0, 10).map(signal => `
-                <tr>
-                  <td>${signal.date}</td>
-                  <td><strong>${signal.type}</strong></td>
-                  <td>${signal.strength}</td>
-                  <td>${signal.price}</td>
-                  <td>${signal.eventScore}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-          ${recentSignals.length > 10 ? `<p><em>... và ${recentSignals.length - 10} tín hiệu khác</em></p>` : ''}
-        ` : '<p><em>Không có tín hiệu quan trọng nào trong 30 ngày gần nhất</em></p>'}
+      // Precompute counts for ranges
+      const signalsAll = collectSignals(data);
+      const count1M = collectSignals(filterByMonths(data, 1)).length;
+      const count3M = collectSignals(filterByMonths(data, 3)).length;
+      const count6M = collectSignals(filterByMonths(data, 6)).length;
+      const count1Y = collectSignals(filterByMonths(data, 12)).length;
+      const count3Y = collectSignals(filterByMonths(data, 36)).length;
+      
+      // Determine list by selected range
+      let listRows = data;
+      if (signalsRange === '1M') listRows = filterByMonths(data, 1);
+      else if (signalsRange === '3M') listRows = filterByMonths(data, 3);
+      else if (signalsRange === '6M') listRows = filterByMonths(data, 6);
+      else if (signalsRange === '1Y') listRows = filterByMonths(data, 12);
+      else if (signalsRange === '3Y') listRows = filterByMonths(data, 36);
+      const listSignals = collectSignals(listRows);
+      const visibleSignals = signalsExpanded ? listSignals : listSignals.slice(0, 5);
+      
+      const controls = `
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap;">
+          <div>
+            <label for="signalsRangeSelect">Khoảng thời gian:</label>
+            <select id="signalsRangeSelect">
+              <option value="1M" ${signalsRange==='1M'?'selected':''}>1 tháng</option>
+              <option value="3M" ${signalsRange==='3M'?'selected':''}>3 tháng</option>
+              <option value="6M" ${signalsRange==='6M'?'selected':''}>6 tháng</option>
+              <option value="1Y" ${signalsRange==='1Y'?'selected':''}>1 năm</option>
+              <option value="3Y" ${signalsRange==='3Y'?'selected':''}>3 năm</option>
+            </select>
+          </div>
+          <button id="toggleSignalsBtn" style="background: ${signalsExpanded ? '#E74C3C' : '#27AE60'}; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;">
+            ${signalsExpanded ? 'Thu gọn' : 'Mở rộng'}
+          </button>
+        </div>
       `;
       
-      document.getElementById('signalsContent').innerHTML = content;
+      const counts = `
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px;">
+          <span><strong>1M:</strong> ${count1M}</span>
+          <span><strong>3M:</strong> ${count3M}</span>
+          <span><strong>6M:</strong> ${count6M}</span>
+          <span><strong>1Y:</strong> ${count1Y}</span>
+          <span><strong>3Y:</strong> ${count3Y}</span>
+          <span style="color:#666">(Tổng: ${signalsAll.length})</span>
+        </div>
+      `;
+      
+      const listTable = listSignals.length > 0 ? `
+        <table>
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Loại tín hiệu</th>
+              <th>Độ mạnh</th>
+              <th>Giá</th>
+              <th>Event Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${visibleSignals.map(signal => `
+              <tr>
+                <td>${signal.date}</td>
+                <td><strong>${signal.type}</strong></td>
+                <td>${signal.strength}</td>
+                <td>${signal.price}</td>
+                <td>${signal.eventScore}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        ${!signalsExpanded && listSignals.length > 5 ? `<p><em>... và ${listSignals.length - 5} tín hiệu khác trong phạm vi đã chọn</em></p>` : ''}
+      ` : '<p><em>Không có tín hiệu trong phạm vi đã chọn</em></p>';
+      
+      document.getElementById('signalsContent').innerHTML = controls + counts + listTable;
+      
+      // Bind events after render
+      const rangeSelect = document.getElementById('signalsRangeSelect');
+      if (rangeSelect) {
+        rangeSelect.addEventListener('change', (e) => {
+          signalsRange = e.target.value;
+          updateSignalsContent();
+        });
+      }
+      const toggleBtn = document.getElementById('toggleSignalsBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          signalsExpanded = !signalsExpanded;
+          updateSignalsContent();
+        });
+      }
     }
 
     function updateRecommendationsContent(recommendations) {
@@ -948,10 +1036,10 @@
           <h3>Risk/Reward Analysis</h3>
           <ul>
             <li><strong>Risk/Reward Ratio:</strong> ${recommendations.risk_reward?.risk_reward_ratio?.toFixed(2) || 'N/A'}</li>
-            <li><strong>Risk Amount:</strong> ${recommendations.risk_reward?.risk_amount ? (recommendations.risk_reward.risk_amount / 1000).toFixed(2) : 'N/A'}</li>
-            <li><strong>Reward Amount:</strong> ${recommendations.risk_reward?.reward_amount ? (recommendations.risk_reward.reward_amount / 1000).toFixed(2) : 'N/A'}</li>
-            <li><strong>Stop Loss:</strong> ${recommendations.risk_reward?.stop_loss ? (recommendations.risk_reward.stop_loss / 1000).toFixed(2) : 'N/A'}</li>
-            <li><strong>Price Target:</strong> ${recommendations.risk_reward?.price_target ? (recommendations.risk_reward.price_target / 1000).toFixed(2) : 'N/A'}</li>
+            <li><strong>Risk Amount:</strong> ${recommendations.risk_reward?.risk_amount ? Number(recommendations.risk_reward.risk_amount).toFixed(2) : 'N/A'}</li>
+            <li><strong>Reward Amount:</strong> ${recommendations.risk_reward?.reward_amount ? Number(recommendations.risk_reward.reward_amount).toFixed(2) : 'N/A'}</li>
+            <li><strong>Stop Loss:</strong> ${recommendations.risk_reward?.stop_loss ? Number(recommendations.risk_reward.stop_loss).toFixed(2) : 'N/A'}</li>
+            <li><strong>Price Target:</strong> ${recommendations.risk_reward?.price_target ? Number(recommendations.risk_reward.price_target).toFixed(2) : 'N/A'}</li>
             <li><strong>Confidence:</strong> ${recommendations.risk_reward?.confidence ? (recommendations.risk_reward.confidence * 100).toFixed(1) + '%' : 'N/A'}</li>
           </ul>
         </div>
@@ -1158,8 +1246,8 @@
                     <td style="padding: 10px; border: 1px solid #dee2e6;">
                       <span style="color: ${phaseColor}; font-weight: bold;">${phase.phase || 'N/A'}</span>
                     </td>
-                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.start_price ? (phase.start_price / 1000).toFixed(2) : 'N/A'}</td>
-                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.end_price ? (phase.end_price / 1000).toFixed(2) : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.start_price ? Number(phase.start_price).toFixed(2) : 'N/A'}</td>
+                    <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.end_price ? Number(phase.end_price).toFixed(2) : 'N/A'}</td>
                     <td style="padding: 10px; border: 1px solid #dee2e6;">${phase.end_event_score !== null && phase.end_event_score !== undefined ? phase.end_event_score.toFixed(2) : 'N/A'}</td>
                     <td style="padding: 10px; border: 1px solid #dee2e6;">
                       <span style="color: ${riskColor}; font-weight: bold;">${phase.end_risk_level || 'N/A'}</span>
@@ -1261,11 +1349,11 @@
       
       // Cập nhật UI với styling động
       document.getElementById('tradingDaysInfo').innerHTML = `<span style="color: #2c3e50; font-weight: bold;">${data.length}</span> ngày`;
-      document.getElementById('priceRangeInfo').innerHTML = `<span style="color: #e74c3c;">${(minPrice/1000).toFixed(2)}</span> - <span style="color: #27ae60;">${(maxPrice/1000).toFixed(2)}</span> VND`;
+      document.getElementById('priceRangeInfo').innerHTML = `<span style="color: #e74c3c;">${minPrice.toFixed(2)}</span> - <span style="color: #27ae60;">${maxPrice.toFixed(2)}</span> VND`;
       document.getElementById('eventsCountInfo').innerHTML = `<span style="color: #8e44ad; font-weight: bold;">${eventsCount}</span> sự kiện`;
       document.getElementById('trConfidenceInfo').innerHTML = `<span style="color: #f39c12; font-weight: bold;">${(summary.tr_confidence * 100).toFixed(1)}%</span>`;
       document.getElementById('volatilityInfo').innerHTML = `<span style="color: #e67e22; font-weight: bold;">${volatility.toFixed(2)}%</span>`;
-      document.getElementById('avgPriceInfo').innerHTML = `<span style="color: #3498db; font-weight: bold;">${(avgPrice/1000).toFixed(2)}</span> VND`;
+      document.getElementById('avgPriceInfo').innerHTML = `<span style="color: #3498db; font-weight: bold;">${avgPrice.toFixed(2)}</span> VND`;
     }
 
     // Chart controls variables
@@ -1354,6 +1442,8 @@
       console.log('Visible traces:', visibleTraces.map(t => t.name));
       
       // Update chart with visible traces
+      const chartEl = document.getElementById('chart');
+      if (chartEl) chartEl.innerHTML = '';
       Plotly.newPlot('chart', visibleTraces, currentLayout, currentConfig);
     }
 
@@ -1371,6 +1461,8 @@
       
       // Show all traces
       if (currentTraces && currentTraces.length > 0) {
+        const chartEl = document.getElementById('chart');
+        if (chartEl) chartEl.innerHTML = '';
         Plotly.newPlot('chart', currentTraces, currentLayout, currentConfig);
       }
     }

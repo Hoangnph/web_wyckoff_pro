@@ -1,12 +1,12 @@
 {
   "symbol": "CTG",
-  "current_price": 52200.0,
+  "current_price": 52.2,
   "trading_range": {
-    "low": 49500.8,
-    "high": 55849.6,
-    "confidence": 0.5646654025803086
+    "low": 49.5,
+    "high": 55.85,
+    "confidence": 0.5646796117331339
   },
-  "position_in_tr": 0.4251512096774192,
+  "position_in_tr": 0.42519685039370114,
   "wyckoff_phase": "Trading Range (Giao dịch)",
   "schematic_phase": {
     "schematic_phase": "Phase B",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 1.3521043272080626,
-    "risk_amount": 2699.199999999997,
-    "reward_amount": 3649.5999999999985,
-    "stop_loss": 49500.8,
-    "price_target": 55849.6,
-    "confidence": 0.18347579529737207
+    "risk_reward_ratio": 1.3518518518518499,
+    "risk_amount": 2.700000000000003,
+    "reward_amount": 3.6499999999999986,
+    "stop_loss": 49.5,
+    "price_target": 55.85,
+    "confidence": 0.172423487544484
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Chờ confirmation"

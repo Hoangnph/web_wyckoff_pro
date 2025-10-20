@@ -1,16 +1,42 @@
 {
   "symbol": "VRE",
-  "current_price": 41000.0,
+  "current_price": 41.0,
   "trading_range": {
-    "low": 41000.0,
-    "high": 45200.0,
-    "confidence": 0.4519193121934947
+    "low": 41.0,
+    "high": 45.2,
+    "confidence": 0.4519193121934948
   },
   "position_in_tr": 0.0,
-  "wyckoff_phase": "Chuyển tiếp",
+  "wyckoff_phase": "Accumulation (Tích lũy)",
+  "schematic_phase": {
+    "schematic_phase": "Phase A",
+    "description": "Accumulation Phase A - Initial selling pressure"
+  },
+  "phase_strength": 0.6933333333333334,
+  "phase_classification": {
+    "type": "initial",
+    "confidence": 0.5,
+    "context": "Unclear classification, defaulting to initial",
+    "factors": [
+      "Insufficient data for clear classification"
+    ]
+  },
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 0.3247807410967855,
+    "risk_amount": 13.4285,
+    "reward_amount": 4.361318181818184,
+    "stop_loss": 27.5715,
+    "price_target": 45.361318181818184,
+    "confidence": 0.22144318181818182
+  },
+  "risk_assessment": {
+    "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
   },
   "recent_signals": [
     {
@@ -76,26 +102,31 @@
   ],
   "recommendations": [
     {
-      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
-      "confidence": 0.7,
+      "text": "Smart money đang tích lũy",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Ưu tiên mua tại Spring + Test thành công",
+      "confidence": 1.0,
+      "priority": "high"
+    },
+    {
+      "text": "Theo dõi SOS breakout qua TR High để xác nhận chuyển sang Markup",
+      "confidence": 0.8999999999999999,
       "priority": "medium"
     },
     {
-      "text": "Theo dõi volume và spread để xác định breakout direction",
-      "confidence": 0.8,
-      "priority": "medium"
-    },
-    {
-      "text": "Chờ confirmation signals trước khi vào lệnh",
+      "text": "Stop loss dưới Spring low",
       "confidence": 1.0,
       "priority": "high"
     }
   ],
   "next_steps": [
     "Theo dõi tín hiệu SOS/SOW ngày 2025-10-07 00:00:00 (score: 2.07)",
-    "Theo dõi continuation patterns",
-    "Monitor volume và spread behavior",
-    "Chờ pullback để vào lệnh tốt hơn"
+    "Chờ Spring pattern tại TR Low",
+    "Theo dõi volume surge khi test TR boundaries",
+    "Xác nhận SOS breakout qua TR High"
   ],
-  "risk_level": "Trung bình - Chờ confirmation"
+  "risk_level": "Thấp - Smart money đang tích lũy/phân phối"
 }

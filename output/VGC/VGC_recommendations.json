@@ -1,16 +1,35 @@
 {
   "symbol": "VGC",
-  "current_price": 50000.0,
+  "current_price": 50.0,
   "trading_range": {
-    "low": 63100.0,
-    "high": 68600.0,
-    "confidence": 0.4476519630657326
+    "low": 63.1,
+    "high": 68.6,
+    "confidence": 0.4476519630657325
   },
-  "position_in_tr": -2.381818181818182,
+  "position_in_tr": -2.381818181818185,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.6733333333333333,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.655362400376272,
+    "risk_amount": 19.971999999999994,
+    "reward_amount": -13.088897860314901,
+    "stop_loss": 69.972,
+    "price_target": 63.0888978603149,
+    "confidence": 0.2027064997981429
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

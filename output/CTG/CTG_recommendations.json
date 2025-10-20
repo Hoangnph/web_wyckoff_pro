@@ -1,16 +1,35 @@
 {
   "symbol": "CTG",
-  "current_price": 52200.0,
+  "current_price": 52.2,
   "trading_range": {
-    "low": 49500.8,
-    "high": 55849.6,
-    "confidence": 0.5646654025803086
+    "low": 49.5,
+    "high": 55.85,
+    "confidence": 0.5646796117331339
   },
-  "position_in_tr": 0.4251512096774192,
-  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "position_in_tr": 0.42519685039370114,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.5533333333333333,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.3518518518518499,
+    "risk_amount": 2.700000000000003,
+    "reward_amount": 3.6499999999999986,
+    "stop_loss": 49.5,
+    "price_target": 55.85,
+    "confidence": 0.172423487544484
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
   },
   "recent_signals": [
     {
@@ -76,31 +95,26 @@
   ],
   "recommendations": [
     {
-      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
-      "confidence": 1.0,
-      "priority": "high"
-    },
-    {
-      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
-      "confidence": 0.8999999999999999,
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.7,
       "priority": "medium"
     },
     {
-      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "text": "Theo dõi volume và spread để xác định breakout direction",
       "confidence": 0.8,
-      "priority": "low"
+      "priority": "medium"
     },
     {
-      "text": "Stop loss ngoài TR boundaries",
+      "text": "Chờ confirmation signals trước khi vào lệnh",
       "confidence": 1.0,
       "priority": "high"
     }
   ],
   "next_steps": [
     "Theo dõi tín hiệu Spring/UT ngày 2025-09-23 00:00:00 (score: 3.17)",
-    "Chờ Spring pattern tại TR Low",
-    "Theo dõi volume surge khi test TR boundaries",
-    "Xác nhận SOS breakout qua TR High"
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
   ],
   "risk_level": "Trung bình - Chờ confirmation"
 }

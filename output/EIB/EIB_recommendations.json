@@ -1,16 +1,35 @@
 {
   "symbol": "EIB",
-  "current_price": 25800.0,
+  "current_price": 25.8,
   "trading_range": {
-    "low": 27300.0,
-    "high": 31650.0,
-    "confidence": 0.48510279157806707
+    "low": 27.3,
+    "high": 31.65,
+    "confidence": 0.485102791578067
   },
-  "position_in_tr": -0.3448275862068966,
+  "position_in_tr": -0.34482758620689674,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.6466666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.22686303414012818,
+    "risk_amount": 6.4830000000000005,
+    "reward_amount": -1.4707530503304511,
+    "stop_loss": 32.283,
+    "price_target": 27.270753050330452,
+    "confidence": 0.1963532028469751
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

@@ -1,16 +1,35 @@
 {
   "symbol": "TCH",
-  "current_price": 24500.0,
+  "current_price": 24.5,
   "trading_range": {
-    "low": 21400.0,
-    "high": 23700.0,
-    "confidence": 0.4469318313154333
+    "low": 21.4,
+    "high": 23.7,
+    "confidence": 0.44693183131543335
   },
-  "position_in_tr": 1.3478260869565217,
+  "position_in_tr": 1.347826086956522,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.7466666666666666,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.16768643997814897,
+    "risk_amount": 4.1555,
+    "reward_amount": -0.696821001329198,
+    "stop_loss": 20.3445,
+    "price_target": 23.803178998670802,
+    "confidence": 0.23970115197164377
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

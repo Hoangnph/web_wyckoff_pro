@@ -1,16 +1,35 @@
 {
   "symbol": "BSI",
-  "current_price": 43150.0,
+  "current_price": 43.15,
   "trading_range": {
-    "low": 45950.0,
-    "high": 57000.0,
+    "low": 45.95,
+    "high": 57.0,
     "confidence": 0.596166230254036
   },
-  "position_in_tr": -0.25339366515837103,
+  "position_in_tr": -0.2533936651583715,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.6466666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 0.07967657625087127,
+    "risk_amount": 14.990000000000002,
+    "reward_amount": 1.1943518780005604,
+    "stop_loss": 58.14,
+    "price_target": 41.95564812199944,
+    "confidence": 0.3205179327873482
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

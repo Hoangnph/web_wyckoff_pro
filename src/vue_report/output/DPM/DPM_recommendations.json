@@ -1,12 +1,12 @@
 {
   "symbol": "DPM",
-  "current_price": 23150.0,
+  "current_price": 23.15,
   "trading_range": {
-    "low": 27800.0,
-    "high": 29900.0,
-    "confidence": 0.3324672051026151
+    "low": 27.8,
+    "high": 29.9,
+    "confidence": 0.332467205102615
   },
-  "position_in_tr": -2.2142857142857144,
+  "position_in_tr": -2.2142857142857175,
   "wyckoff_phase": "Markdown (Giảm giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": -0.629623438901149,
-    "risk_amount": 7348.0,
-    "reward_amount": -4626.473029045643,
-    "stop_loss": 30498.0,
-    "price_target": 27776.473029045643,
-    "confidence": 0.26392116182572617
+    "risk_reward_ratio": -0.6316483823036556,
+    "risk_amount": 7.347999999999999,
+    "reward_amount": -4.6413523131672605,
+    "stop_loss": 30.497999999999998,
+    "price_target": 27.79135231316726,
+    "confidence": 0.26144128113879006
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"

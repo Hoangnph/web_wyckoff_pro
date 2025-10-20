@@ -1,12 +1,12 @@
 {
   "symbol": "DXS",
-  "current_price": 12300.0,
+  "current_price": 12.3,
   "trading_range": {
-    "low": 11050.0,
-    "high": 13850.0,
+    "low": 11.05,
+    "high": 13.85,
     "confidence": 0.4952757624457832
   },
-  "position_in_tr": 0.44642857142857145,
+  "position_in_tr": 0.4464285714285716,
   "wyckoff_phase": "Trading Range (Giao dịch)",
   "schematic_phase": {
     "schematic_phase": "Phase B",
@@ -21,11 +21,11 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 1.24,
-    "risk_amount": 1250.0,
-    "reward_amount": 1550.0,
-    "stop_loss": 11050.0,
-    "price_target": 13850.0,
+    "risk_reward_ratio": 1.239999999999999,
+    "risk_amount": 1.25,
+    "reward_amount": 1.549999999999999,
+    "stop_loss": 11.05,
+    "price_target": 13.85,
     "confidence": 0.4034948162111215
   },
   "risk_assessment": {

@@ -1,16 +1,35 @@
 {
   "symbol": "SBT",
-  "current_price": 25400.0,
+  "current_price": 25.4,
   "trading_range": {
-    "low": 14750.0,
-    "high": 16050.0,
-    "confidence": 0.40999026536018196
+    "low": 14.75,
+    "high": 16.05,
+    "confidence": 0.409990265360182
   },
-  "position_in_tr": 8.192307692307692,
+  "position_in_tr": 8.192307692307686,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.62,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.7956702124681609,
+    "risk_amount": 10.944999999999999,
+    "reward_amount": -8.70861047546402,
+    "stop_loss": 14.455,
+    "price_target": 16.69138952453598,
+    "confidence": 0.3586817950673786
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

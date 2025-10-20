@@ -1,16 +1,35 @@
 {
   "symbol": "SCS",
-  "current_price": 55300.0,
+  "current_price": 55.3,
   "trading_range": {
-    "low": 61444.04,
-    "high": 65069.62,
-    "confidence": 0.5073058999230611
+    "low": 61.44,
+    "high": 65.07,
+    "confidence": 0.507409913399607
   },
-  "position_in_tr": -1.6946364443757957,
+  "position_in_tr": -1.691460055096421,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.6266666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.4436664510681296,
+    "risk_amount": 11.071399999999997,
+    "reward_amount": -4.9120087463556885,
+    "stop_loss": 66.3714,
+    "price_target": 60.212008746355686,
+    "confidence": 0.3064013605442177
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {
@@ -52,13 +71,13 @@
     {
       "date": "2025-08-01 00:00:00",
       "type": "SOS/SOW",
-      "score": 2.2,
+      "score": 2.4,
       "description": "Sign of Strength hoặc Sign of Weakness"
     },
     {
       "date": "2025-08-01 00:00:00",
       "type": "SC/BC",
-      "score": 2.2,
+      "score": 2.4,
       "description": "Selling Climax hoặc Buying Climax"
     },
     {

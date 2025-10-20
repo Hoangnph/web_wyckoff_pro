@@ -1,16 +1,35 @@
 {
   "symbol": "FTS",
-  "current_price": 34350.0,
+  "current_price": 34.35,
   "trading_range": {
-    "low": 41050.0,
-    "high": 45100.0,
-    "confidence": 0.35874664029448894
+    "low": 41.05,
+    "high": 45.1,
+    "confidence": 0.358746640294489
   },
-  "position_in_tr": -1.654320987654321,
+  "position_in_tr": -1.6543209876543181,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.5466666666666667,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.5566914757928063,
+    "risk_amount": 11.652000000000001,
+    "reward_amount": -6.48656907593778,
+    "stop_loss": 46.002,
+    "price_target": 40.83656907593778,
+    "confidence": 0.18244464775846295
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

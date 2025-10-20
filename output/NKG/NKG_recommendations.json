@@ -1,16 +1,35 @@
 {
   "symbol": "NKG",
-  "current_price": 17750.0,
+  "current_price": 17.75,
   "trading_range": {
-    "low": 16600.0,
-    "high": 19150.0,
-    "confidence": 0.47958165744584524
+    "low": 16.6,
+    "high": 19.15,
+    "confidence": 0.47958165744584513
   },
-  "position_in_tr": 0.45098039215686275,
-  "wyckoff_phase": "Trading Range (Biên ngang)",
+  "position_in_tr": 0.4509803921568627,
+  "wyckoff_phase": "Trading Range (Giao dịch)",
+  "schematic_phase": {
+    "schematic_phase": "Phase B",
+    "description": "Transition Phase B - Consolidation"
+  },
+  "phase_strength": 0.52,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 1.2173913043478264,
+    "risk_amount": 1.1499999999999986,
+    "reward_amount": 1.3999999999999986,
+    "stop_loss": 16.6,
+    "price_target": 19.15,
+    "confidence": 0.48788571428571426
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Chờ confirmation"
   },
   "recent_signals": [
     {
@@ -62,45 +81,40 @@
       "description": "Secondary Test"
     },
     {
-      "date": "2025-09-17 00:00:00",
+      "date": "2025-08-22 00:00:00",
       "type": "ST",
-      "score": 1.5333333333333332,
+      "score": 1.2666666666666666,
       "description": "Secondary Test"
     },
     {
-      "date": "2025-09-17 00:00:00",
-      "type": "SC/BC",
-      "score": 1.5333333333333332,
-      "description": "Selling Climax hoặc Buying Climax"
+      "date": "2025-08-26 00:00:00",
+      "type": "ST",
+      "score": 1.2666666666666666,
+      "description": "Secondary Test"
     }
   ],
   "recommendations": [
     {
-      "text": "Giá trong biên TR, chờ breakout hoặc Spring/UT để xác định hướng",
-      "confidence": 1.0,
-      "priority": "high"
-    },
-    {
-      "text": "Ưu tiên chờ: Spring + Test tại TR Low hoặc SOS qua TR High",
-      "confidence": 0.8999999999999999,
+      "text": "Pha chuyển tiếp, cần thêm tín hiệu để xác định rõ hướng",
+      "confidence": 0.7,
       "priority": "medium"
     },
     {
-      "text": "Range trading: mua gần TR Low, bán gần TR High",
+      "text": "Theo dõi volume và spread để xác định breakout direction",
       "confidence": 0.8,
-      "priority": "low"
+      "priority": "medium"
     },
     {
-      "text": "Stop loss ngoài TR boundaries",
+      "text": "Chờ confirmation signals trước khi vào lệnh",
       "confidence": 1.0,
       "priority": "high"
     }
   ],
   "next_steps": [
     "Theo dõi tín hiệu Spring/UT ngày 2025-08-11 00:00:00 (score: 2.50)",
-    "Chờ Spring pattern tại TR Low",
-    "Theo dõi volume surge khi test TR boundaries",
-    "Xác nhận SOS breakout qua TR High"
+    "Theo dõi continuation patterns",
+    "Monitor volume và spread behavior",
+    "Chờ pullback để vào lệnh tốt hơn"
   ],
   "risk_level": "Trung bình - Chờ confirmation"
 }

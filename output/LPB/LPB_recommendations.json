@@ -1,16 +1,35 @@
 {
   "symbol": "LPB",
-  "current_price": 49500.0,
+  "current_price": 49.5,
   "trading_range": {
-    "low": 27013.5,
-    "high": 30692.925,
-    "confidence": 0.5593902259232632
+    "low": 27.01,
+    "high": 30.69,
+    "confidence": 0.5594026568051406
   },
-  "position_in_tr": 6.1114168654069605,
+  "position_in_tr": 6.111413043478261,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.6533333333333333,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.8121287801386233,
+    "risk_amount": 23.0302,
+    "reward_amount": -18.703488232348523,
+    "stop_loss": 26.4698,
+    "price_target": 30.796511767651477,
+    "confidence": 0.20613019529293938
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

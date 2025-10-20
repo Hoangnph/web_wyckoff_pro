@@ -3,1232 +3,1210 @@
     "phase": "Markdown (Giảm giá)",
     "start_date": "2021-03-24",
     "end_date": "2021-06-04",
-    "duration_days": 72,
-    "start_price": 9945.7658465,
-    "end_price": 21224.2143418,
+    "duration_days": 73,
+    "start_price": 9.95,
+    "end_price": 21.22,
     "end_event_score": 0.7333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2021-06-04",
     "end_date": "2021-06-07",
-    "duration_days": 3,
-    "start_price": 22458.1801486,
-    "end_price": 22458.1801486,
+    "duration_days": 4,
+    "start_price": 22.46,
+    "end_price": 22.46,
     "end_event_score": 0.9333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2021-06-07",
     "end_date": "2021-11-24",
-    "duration_days": 170,
-    "start_price": 21471.0073271,
-    "end_price": 21075.7253378,
+    "duration_days": 171,
+    "start_price": 21.47,
+    "end_price": 21.08,
     "end_event_score": 1.2,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2021-11-24",
     "end_date": "2021-11-25",
-    "duration_days": 1,
-    "start_price": 22530.2071749,
-    "end_price": 22530.2071749,
+    "duration_days": 2,
+    "start_price": 22.53,
+    "end_price": 22.53,
     "end_event_score": 2.033333333333333,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2021-11-25",
     "end_date": "2021-11-29",
-    "duration_days": 4,
-    "start_price": 23385.7848297,
-    "end_price": 23271.707633,
+    "duration_days": 5,
+    "start_price": 23.39,
+    "end_price": 23.27,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2021-11-29",
     "end_date": "2021-12-03",
-    "duration_days": 4,
-    "start_price": 22672.8034507,
-    "end_price": 22558.726254,
+    "duration_days": 5,
+    "start_price": 22.67,
+    "end_price": 22.56,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2021-12-03",
     "end_date": "2021-12-06",
-    "duration_days": 3,
-    "start_price": 21959.8220717,
-    "end_price": 21959.8220717,
+    "duration_days": 4,
+    "start_price": 21.96,
+    "end_price": 21.96,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2021-12-06",
     "end_date": "2021-12-07",
-    "duration_days": 1,
-    "start_price": 21674.6295201,
-    "end_price": 21674.6295201,
+    "duration_days": 2,
+    "start_price": 21.67,
+    "end_price": 21.67,
     "end_event_score": 1.2666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2021-12-07",
     "end_date": "2021-12-08",
-    "duration_days": 1,
-    "start_price": 22016.8611102,
-    "end_price": 22016.8611102,
+    "duration_days": 2,
+    "start_price": 22.02,
+    "end_price": 22.02,
     "end_event_score": 2.7666666666666666,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2021-12-08",
     "end_date": "2021-12-17",
-    "duration_days": 9,
-    "start_price": 22530.2071749,
-    "end_price": 22615.7652925,
+    "duration_days": 10,
+    "start_price": 22.53,
+    "end_price": 22.62,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2021-12-17",
     "end_date": "2021-12-24",
-    "duration_days": 7,
-    "start_price": 22444.6499376,
-    "end_price": 22045.3801893,
+    "duration_days": 8,
+    "start_price": 22.44,
+    "end_price": 22.05,
     "end_event_score": 0.5333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2021-12-24",
     "end_date": "2021-12-27",
-    "duration_days": 3,
-    "start_price": 23528.3811055,
-    "end_price": 23528.3811055,
+    "duration_days": 4,
+    "start_price": 23.53,
+    "end_price": 23.53,
     "end_event_score": 1.2,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2021-12-27",
     "end_date": "2022-01-10",
-    "duration_days": 14,
-    "start_price": 25096.9401393,
-    "end_price": 24212.8434054,
+    "duration_days": 15,
+    "start_price": 25.1,
+    "end_price": 24.21,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-01-10",
     "end_date": "2022-01-11",
-    "duration_days": 1,
-    "start_price": 23243.1885539,
-    "end_price": 23243.1885539,
+    "duration_days": 2,
+    "start_price": 23.24,
+    "end_price": 23.24,
     "end_event_score": 1.9666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-01-11",
     "end_date": "2022-01-12",
-    "duration_days": 1,
-    "start_price": 22273.5345827,
-    "end_price": 22273.5345827,
+    "duration_days": 2,
+    "start_price": 22.27,
+    "end_price": 22.27,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-01-12",
     "end_date": "2022-01-20",
-    "duration_days": 8,
-    "start_price": 23385.7848297,
-    "end_price": 23459.3831915,
+    "duration_days": 9,
+    "start_price": 23.39,
+    "end_price": 23.46,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2022-01-20",
     "end_date": "2022-02-08",
-    "duration_days": 19,
-    "start_price": 24072.7005257,
-    "end_price": 24103.3657762,
+    "duration_days": 20,
+    "start_price": 24.07,
+    "end_price": 24.1,
     "end_event_score": 1.2666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-02-08",
     "end_date": "2022-02-14",
-    "duration_days": 6,
-    "start_price": 23428.7170607,
-    "end_price": 23459.3831915,
+    "duration_days": 7,
+    "start_price": 23.43,
+    "end_price": 23.46,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-02-14",
     "end_date": "2022-02-15",
-    "duration_days": 1,
-    "start_price": 22447.4096781,
-    "end_price": 22447.4096781,
+    "duration_days": 2,
+    "start_price": 22.45,
+    "end_price": 22.45,
     "end_event_score": 0.5333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-02-15",
     "end_date": "2022-02-17",
-    "duration_days": 2,
-    "start_price": 22815.3997265,
-    "end_price": 22570.073321,
+    "duration_days": 3,
+    "start_price": 22.82,
+    "end_price": 22.57,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-02-17",
     "end_date": "2022-02-28",
-    "duration_days": 11,
-    "start_price": 22263.4146539,
-    "end_price": 22263.4146539,
+    "duration_days": 12,
+    "start_price": 22.26,
+    "end_price": 22.26,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-02-28",
     "end_date": "2022-03-01",
-    "duration_days": 1,
-    "start_price": 21711.428701,
-    "end_price": 21711.428701,
+    "duration_days": 2,
+    "start_price": 21.71,
+    "end_price": 21.71,
     "end_event_score": 1.2,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-03-01",
     "end_date": "2022-03-04",
-    "duration_days": 3,
-    "start_price": 22631.4047023,
-    "end_price": 23214.0559057,
+    "duration_days": 4,
+    "start_price": 22.63,
+    "end_price": 23.21,
     "end_event_score": 0.6666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-03-04",
     "end_date": "2022-03-07",
-    "duration_days": 3,
-    "start_price": 23306.0534178,
-    "end_price": 23306.0534178,
+    "duration_days": 4,
+    "start_price": 23.31,
+    "end_price": 23.31,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-03-07",
     "end_date": "2022-03-22",
-    "duration_days": 15,
-    "start_price": 23183.3906552,
-    "end_price": 23214.0559057,
+    "duration_days": 16,
+    "start_price": 23.18,
+    "end_price": 23.21,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-03-22",
     "end_date": "2022-03-28",
-    "duration_days": 6,
-    "start_price": 23490.048442,
-    "end_price": 23367.3856794,
+    "duration_days": 7,
+    "start_price": 23.49,
+    "end_price": 23.37,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-03-28",
     "end_date": "2022-03-29",
-    "duration_days": 1,
-    "start_price": 23091.3922628,
-    "end_price": 23091.3922628,
+    "duration_days": 2,
+    "start_price": 23.09,
+    "end_price": 23.09,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-03-29",
     "end_date": "2022-03-30",
-    "duration_days": 1,
-    "start_price": 22386.0782968,
-    "end_price": 22386.0782968,
+    "duration_days": 2,
+    "start_price": 22.39,
+    "end_price": 22.39,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-03-30",
     "end_date": "2022-04-08",
-    "duration_days": 9,
-    "start_price": 23336.7195486,
-    "end_price": 23398.0509299,
+    "duration_days": 10,
+    "start_price": 23.34,
+    "end_price": 23.4,
     "end_event_score": 0.19999999999999998,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-04-08",
     "end_date": "2022-04-12",
-    "duration_days": 4,
-    "start_price": 23183.3906552,
-    "end_price": 23183.3906552,
+    "duration_days": 5,
+    "start_price": 23.18,
+    "end_price": 23.18,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-04-12",
     "end_date": "2022-04-18",
-    "duration_days": 6,
-    "start_price": 23306.0534178,
-    "end_price": 23306.0534178,
+    "duration_days": 7,
+    "start_price": 23.31,
+    "end_price": 23.31,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-04-18",
     "end_date": "2022-04-21",
-    "duration_days": 3,
-    "start_price": 23152.7245244,
-    "end_price": 23152.7245244,
+    "duration_days": 4,
+    "start_price": 23.15,
+    "end_price": 23.15,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-04-21",
     "end_date": "2022-04-22",
-    "duration_days": 1,
-    "start_price": 23275.3881673,
-    "end_price": 23275.3881673,
+    "duration_days": 2,
+    "start_price": 23.28,
+    "end_price": 23.28,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-04-22",
     "end_date": "2022-04-25",
-    "duration_days": 3,
-    "start_price": 23152.7245244,
-    "end_price": 23152.7245244,
+    "duration_days": 4,
+    "start_price": 23.15,
+    "end_price": 23.15,
     "end_event_score": 0.19999999999999998,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-04-25",
     "end_date": "2022-04-26",
-    "duration_days": 1,
-    "start_price": 21772.7609626,
-    "end_price": 21772.7609626,
+    "duration_days": 2,
+    "start_price": 21.77,
+    "end_price": 21.77,
     "end_event_score": 0.5333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-04-26",
     "end_date": "2022-04-27",
-    "duration_days": 1,
-    "start_price": 22355.412166,
-    "end_price": 22355.412166,
+    "duration_days": 2,
+    "start_price": 22.36,
+    "end_price": 22.36,
     "end_event_score": 2.433333333333333,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-04-27",
     "end_date": "2022-05-04",
-    "duration_days": 7,
-    "start_price": 22723.4022144,
-    "end_price": 22539.4071902,
+    "duration_days": 8,
+    "start_price": 22.72,
+    "end_price": 22.54,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-05-04",
     "end_date": "2022-05-06",
-    "duration_days": 2,
-    "start_price": 22232.7485231,
-    "end_price": 22202.0823923,
+    "duration_days": 3,
+    "start_price": 22.23,
+    "end_price": 22.2,
     "end_event_score": 1.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-05-06",
     "end_date": "2022-05-10",
-    "duration_days": 4,
-    "start_price": 21650.0973197,
-    "end_price": 21159.4436284,
+    "duration_days": 5,
+    "start_price": 21.65,
+    "end_price": 21.16,
     "end_event_score": 1.0,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-05-10",
     "end_date": "2022-05-12",
-    "duration_days": 2,
-    "start_price": 22079.4196297,
-    "end_price": 22079.4196297,
+    "duration_days": 3,
+    "start_price": 22.08,
+    "end_price": 22.08,
     "end_event_score": 2.7666666666666666,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-05-12",
     "end_date": "2022-06-16",
-    "duration_days": 35,
-    "start_price": 21466.1022955,
-    "end_price": 20852.7849613,
+    "duration_days": 36,
+    "start_price": 21.47,
+    "end_price": 20.85,
     "end_event_score": 1.1333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-06-16",
     "end_date": "2022-06-22",
-    "duration_days": 6,
-    "start_price": 21995.6819725,
-    "end_price": 21922.4850275,
+    "duration_days": 7,
+    "start_price": 22.0,
+    "end_price": 21.92,
     "end_event_score": 2.7666666666666666,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-06-22",
     "end_date": "2022-07-12",
-    "duration_days": 20,
-    "start_price": 22508.0605875,
-    "end_price": 23203.431565,
+    "duration_days": 21,
+    "start_price": 22.51,
+    "end_price": 23.2,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-07-12",
     "end_date": "2022-07-13",
-    "duration_days": 1,
-    "start_price": 23423.0224,
-    "end_price": 23423.0224,
+    "duration_days": 2,
+    "start_price": 23.42,
+    "end_price": 23.42,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-07-13",
     "end_date": "2022-07-18",
-    "duration_days": 5,
-    "start_price": 23166.8330925,
-    "end_price": 23020.4392025,
-    "end_event_score": 0.26666666666666666,
+    "duration_days": 6,
+    "start_price": 23.17,
+    "end_price": 23.02,
+    "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-07-18",
     "end_date": "2022-07-25",
-    "duration_days": 7,
-    "start_price": 23276.62851,
-    "end_price": 23386.4239275,
+    "duration_days": 8,
+    "start_price": 23.28,
+    "end_price": 23.39,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-07-25",
     "end_date": "2022-07-26",
-    "duration_days": 1,
-    "start_price": 23166.8330925,
-    "end_price": 23166.8330925,
+    "duration_days": 2,
+    "start_price": 23.17,
+    "end_price": 23.17,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-07-26",
     "end_date": "2022-08-05",
-    "duration_days": 10,
-    "start_price": 23240.0300375,
-    "end_price": 23240.0300375,
+    "duration_days": 11,
+    "start_price": 23.24,
+    "end_price": 23.24,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-08-05",
     "end_date": "2022-08-22",
-    "duration_days": 17,
-    "start_price": 23093.6361475,
-    "end_price": 22874.0453125,
+    "duration_days": 18,
+    "start_price": 23.09,
+    "end_price": 22.87,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-08-22",
     "end_date": "2022-09-12",
-    "duration_days": 21,
-    "start_price": 23789.007125,
-    "end_price": 23349.825455,
+    "duration_days": 22,
+    "start_price": 23.79,
+    "end_price": 23.35,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-09-12",
     "end_date": "2022-09-26",
-    "duration_days": 14,
-    "start_price": 23057.037675,
-    "end_price": 22764.249895,
+    "duration_days": 15,
+    "start_price": 23.06,
+    "end_price": 22.76,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-09-26",
     "end_date": "2022-10-03",
-    "duration_days": 7,
-    "start_price": 22325.068225,
-    "end_price": 22398.26517,
+    "duration_days": 8,
+    "start_price": 22.33,
+    "end_price": 22.4,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-10-03",
     "end_date": "2022-10-05",
-    "duration_days": 2,
-    "start_price": 21739.492665,
-    "end_price": 21593.098775,
+    "duration_days": 3,
+    "start_price": 21.74,
+    "end_price": 21.59,
     "end_event_score": 0.9333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-10-05",
     "end_date": "2022-10-06",
-    "duration_days": 1,
-    "start_price": 21959.0835,
-    "end_price": 21959.0835,
+    "duration_days": 2,
+    "start_price": 21.96,
+    "end_price": 21.96,
     "end_event_score": 2.1666666666666665,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-10-06",
     "end_date": "2022-10-27",
-    "duration_days": 21,
-    "start_price": 21812.68961,
-    "end_price": 21227.11405,
+    "duration_days": 22,
+    "start_price": 21.81,
+    "end_price": 21.23,
     "end_event_score": 1.0,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-10-27",
     "end_date": "2022-11-03",
-    "duration_days": 7,
-    "start_price": 22691.05295,
-    "end_price": 22654.4544775,
-    "end_event_score": 0.26666666666666666,
+    "duration_days": 8,
+    "start_price": 22.69,
+    "end_price": 22.65,
+    "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-11-03",
     "end_date": "2022-11-10",
-    "duration_days": 7,
-    "start_price": 22288.4697525,
-    "end_price": 22032.280445,
+    "duration_days": 8,
+    "start_price": 22.29,
+    "end_price": 22.03,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-11-10",
     "end_date": "2022-11-11",
-    "duration_days": 1,
-    "start_price": 21300.310995,
-    "end_price": 21300.310995,
+    "duration_days": 2,
+    "start_price": 21.3,
+    "end_price": 21.3,
     "end_event_score": 1.7333333333333334,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-11-11",
     "end_date": "2022-11-14",
-    "duration_days": 3,
-    "start_price": 21995.6819725,
-    "end_price": 21995.6819725,
+    "duration_days": 4,
+    "start_price": 22.0,
+    "end_price": 22.0,
     "end_event_score": 0.9333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-11-14",
     "end_date": "2022-11-17",
-    "duration_days": 3,
-    "start_price": 21776.0911375,
-    "end_price": 21812.68961,
+    "duration_days": 4,
+    "start_price": 21.78,
+    "end_price": 21.81,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-11-17",
     "end_date": "2022-11-21",
-    "duration_days": 4,
-    "start_price": 22105.47739,
-    "end_price": 21959.0835,
+    "duration_days": 5,
+    "start_price": 22.11,
+    "end_price": 21.96,
     "end_event_score": 2.5,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2022-11-21",
     "end_date": "2022-11-28",
-    "duration_days": 7,
-    "start_price": 21812.68961,
-    "end_price": 21812.68961,
+    "duration_days": 8,
+    "start_price": 21.81,
+    "end_price": 21.81,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2022-11-28",
-    "end_date": "2022-12-05",
-    "duration_days": 7,
-    "start_price": 21995.6819725,
-    "end_price": 22288.4697525,
-    "end_event_score": 0.5333333333333333,
-    "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
-  },
-  {
-    "phase": "Trading Range (Giao dịch)",
-    "start_date": "2022-12-05",
-    "end_date": "2022-12-06",
-    "duration_days": 1,
-    "start_price": 22471.462115,
-    "end_price": 22471.462115,
-    "end_event_score": 0.9333333333333333,
-    "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
-  },
-  {
-    "phase": "Accumulation (Tích lũy)",
-    "start_date": "2022-12-06",
     "end_date": "2022-12-08",
-    "duration_days": 2,
-    "start_price": 22361.6666975,
-    "end_price": 22398.26517,
+    "duration_days": 11,
+    "start_price": 22.0,
+    "end_price": 22.4,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-12-08",
     "end_date": "2022-12-23",
-    "duration_days": 15,
-    "start_price": 22581.2575325,
-    "end_price": 23203.431565,
+    "duration_days": 16,
+    "start_price": 22.58,
+    "end_price": 23.2,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-12-23",
     "end_date": "2022-12-26",
-    "duration_days": 3,
-    "start_price": 23240.0300375,
-    "end_price": 23240.0300375,
+    "duration_days": 4,
+    "start_price": 23.24,
+    "end_price": 23.24,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2022-12-26",
     "end_date": "2022-12-27",
-    "duration_days": 1,
-    "start_price": 23166.8330925,
-    "end_price": 23166.8330925,
+    "duration_days": 2,
+    "start_price": 23.17,
+    "end_price": 23.17,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2022-12-27",
     "end_date": "2022-12-30",
-    "duration_days": 3,
-    "start_price": 23423.0224,
-    "end_price": 23752.4086525,
-    "end_event_score": 1.4666666666666666,
+    "duration_days": 4,
+    "start_price": 23.42,
+    "end_price": 23.75,
+    "end_event_score": 1.2,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2022-12-30",
     "end_date": "2023-02-03",
-    "duration_days": 35,
-    "start_price": 24081.794905,
-    "end_price": 24484.3781025,
+    "duration_days": 36,
+    "start_price": 24.08,
+    "end_price": 24.48,
     "end_event_score": 1.2,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-02-03",
     "end_date": "2023-02-14",
-    "duration_days": 11,
-    "start_price": 23276.62851,
-    "end_price": 23240.0300375,
+    "duration_days": 12,
+    "start_price": 23.28,
+    "end_price": 23.24,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-02-14",
     "end_date": "2023-02-15",
-    "duration_days": 1,
-    "start_price": 23203.431565,
-    "end_price": 23203.431565,
+    "duration_days": 2,
+    "start_price": 23.2,
+    "end_price": 23.2,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-02-15",
     "end_date": "2023-02-24",
-    "duration_days": 9,
-    "start_price": 23313.2269825,
-    "end_price": 23276.62851,
+    "duration_days": 10,
+    "start_price": 23.31,
+    "end_price": 23.28,
     "end_event_score": 0.19999999999999998,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-02-24",
     "end_date": "2023-02-28",
-    "duration_days": 4,
-    "start_price": 23130.23462,
-    "end_price": 23057.037675,
+    "duration_days": 5,
+    "start_price": 23.13,
+    "end_price": 23.06,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-02-28",
     "end_date": "2023-03-09",
-    "duration_days": 9,
-    "start_price": 23240.0300375,
-    "end_price": 23789.007125,
+    "duration_days": 10,
+    "start_price": 23.24,
+    "end_price": 23.79,
     "end_event_score": 1.2666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2023-03-09",
     "end_date": "2023-03-10",
-    "duration_days": 1,
-    "start_price": 23862.20407,
-    "end_price": 23862.20407,
+    "duration_days": 2,
+    "start_price": 23.86,
+    "end_price": 23.86,
     "end_event_score": 1.4666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-03-10",
     "end_date": "2023-03-15",
-    "duration_days": 5,
-    "start_price": 23715.81018,
-    "end_price": 23642.613235,
+    "duration_days": 6,
+    "start_price": 23.72,
+    "end_price": 23.64,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2023-03-15",
     "end_date": "2023-03-16",
-    "duration_days": 1,
-    "start_price": 23825.6055975,
-    "end_price": 23825.6055975,
+    "duration_days": 2,
+    "start_price": 23.83,
+    "end_price": 23.83,
     "end_event_score": 1.2666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-03-16",
     "end_date": "2023-03-24",
-    "duration_days": 8,
-    "start_price": 23569.41629,
-    "end_price": 23532.8178175,
+    "duration_days": 9,
+    "start_price": 23.57,
+    "end_price": 23.53,
     "end_event_score": 0.5333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-03-24",
     "end_date": "2023-04-26",
-    "duration_days": 33,
-    "start_price": 23203.431565,
-    "end_price": 22581.2575325,
+    "duration_days": 34,
+    "start_price": 23.2,
+    "end_price": 22.58,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-04-26",
     "end_date": "2023-04-28",
-    "duration_days": 2,
-    "start_price": 22251.87128,
-    "end_price": 22398.26517,
+    "duration_days": 3,
+    "start_price": 22.25,
+    "end_price": 22.4,
     "end_event_score": 0.6666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-04-28",
     "end_date": "2023-05-04",
-    "duration_days": 6,
-    "start_price": 23386.4239275,
-    "end_price": 23386.4239275,
+    "duration_days": 7,
+    "start_price": 23.39,
+    "end_price": 23.39,
     "end_event_score": 0.7333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-05-04",
     "end_date": "2023-05-16",
-    "duration_days": 12,
-    "start_price": 23020.4392025,
-    "end_price": 22544.65906,
+    "duration_days": 13,
+    "start_price": 23.02,
+    "end_price": 22.54,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-05-16",
     "end_date": "2023-05-24",
-    "duration_days": 8,
-    "start_price": 22215.2728075,
-    "end_price": 21959.0835,
+    "duration_days": 9,
+    "start_price": 22.22,
+    "end_price": 21.96,
     "end_event_score": 2.5,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2023-05-24",
     "end_date": "2023-05-26",
-    "duration_days": 2,
-    "start_price": 21885.886555,
-    "end_price": 21885.886555,
-    "end_event_score": 0.0,
+    "duration_days": 3,
+    "start_price": 21.89,
+    "end_price": 21.89,
+    "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-05-26",
     "end_date": "2023-06-02",
-    "duration_days": 7,
-    "start_price": 21995.6819725,
-    "end_price": 22361.6666975,
+    "duration_days": 8,
+    "start_price": 22.0,
+    "end_price": 22.36,
     "end_event_score": 0.19999999999999998,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-06-02",
     "end_date": "2023-06-21",
-    "duration_days": 19,
-    "start_price": 22910.643785,
-    "end_price": 23057.037675,
+    "duration_days": 20,
+    "start_price": 22.91,
+    "end_price": 23.06,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-06-21",
     "end_date": "2023-06-23",
-    "duration_days": 2,
-    "start_price": 23240.0300375,
-    "end_price": 23349.825455,
-    "end_event_score": 0.19999999999999998,
+    "duration_days": 3,
+    "start_price": 23.24,
+    "end_price": 23.35,
+    "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2023-06-23",
     "end_date": "2023-08-21",
-    "duration_days": 59,
-    "start_price": 23900.145,
-    "end_price": 24164.235,
+    "duration_days": 60,
+    "start_price": 23.9,
+    "end_price": 24.16,
     "end_event_score": 0.9333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-08-21",
     "end_date": "2023-08-22",
-    "duration_days": 1,
-    "start_price": 23415.98,
-    "end_price": 23415.98,
+    "duration_days": 2,
+    "start_price": 23.42,
+    "end_price": 23.42,
     "end_event_score": 2.433333333333333,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2023-08-22",
     "end_date": "2023-09-11",
-    "duration_days": 20,
-    "start_price": 24824.46,
-    "end_price": 24208.25,
+    "duration_days": 21,
+    "start_price": 24.82,
+    "end_price": 24.21,
     "end_event_score": 1.0,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-09-11",
     "end_date": "2023-09-12",
-    "duration_days": 1,
-    "start_price": 23768.1,
-    "end_price": 23768.1,
+    "duration_days": 2,
+    "start_price": 23.77,
+    "end_price": 23.77,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markup (Tăng giá)",
     "start_date": "2023-09-12",
     "end_date": "2023-09-14",
-    "duration_days": 2,
-    "start_price": 24076.205,
-    "end_price": 23900.145,
+    "duration_days": 3,
+    "start_price": 24.08,
+    "end_price": 23.9,
     "end_event_score": 1.4666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-09-14",
     "end_date": "2023-09-15",
-    "duration_days": 1,
-    "start_price": 23151.89,
-    "end_price": 23151.89,
+    "duration_days": 2,
+    "start_price": 23.15,
+    "end_price": 23.15,
     "end_event_score": 3.2333333333333334,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Distribution (Phân phối)",
     "start_date": "2023-09-15",
     "end_date": "2023-09-22",
-    "duration_days": 7,
-    "start_price": 23768.1,
-    "end_price": 23327.95,
+    "duration_days": 8,
+    "start_price": 23.77,
+    "end_price": 23.33,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-09-22",
     "end_date": "2023-09-25",
-    "duration_days": 3,
-    "start_price": 22447.65,
-    "end_price": 22447.65,
+    "duration_days": 4,
+    "start_price": 22.45,
+    "end_price": 22.45,
     "end_event_score": 0.5333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-09-25",
     "end_date": "2023-09-28",
-    "duration_days": 3,
-    "start_price": 22887.8,
-    "end_price": 23107.875,
+    "duration_days": 4,
+    "start_price": 22.89,
+    "end_price": 23.11,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-09-28",
     "end_date": "2023-10-04",
-    "duration_days": 6,
-    "start_price": 22007.5,
-    "end_price": 21919.47,
+    "duration_days": 7,
+    "start_price": 22.01,
+    "end_price": 21.92,
     "end_event_score": 2.5,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2023-10-04",
     "end_date": "2023-10-24",
-    "duration_days": 20,
-    "start_price": 21523.335,
-    "end_price": 21831.44,
+    "duration_days": 21,
+    "start_price": 21.52,
+    "end_price": 21.83,
     "end_event_score": 0.4666666666666667,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-10-24",
     "end_date": "2023-10-26",
-    "duration_days": 2,
-    "start_price": 22711.74,
-    "end_price": 22799.77,
+    "duration_days": 3,
+    "start_price": 22.71,
+    "end_price": 22.8,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-10-26",
     "end_date": "2023-10-27",
-    "duration_days": 1,
-    "start_price": 22447.65,
-    "end_price": 22447.65,
+    "duration_days": 2,
+    "start_price": 22.45,
+    "end_price": 22.45,
     "end_event_score": 0.0,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-10-27",
     "end_date": "2023-10-30",
-    "duration_days": 3,
-    "start_price": 22491.665,
-    "end_price": 22491.665,
+    "duration_days": 4,
+    "start_price": 22.49,
+    "end_price": 22.49,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-10-30",
     "end_date": "2023-10-31",
-    "duration_days": 1,
-    "start_price": 22315.605,
-    "end_price": 22315.605,
+    "duration_days": 2,
+    "start_price": 22.32,
+    "end_price": 22.32,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2023-10-31",
     "end_date": "2023-11-03",
-    "duration_days": 3,
-    "start_price": 22711.74,
-    "end_price": 22843.785,
+    "duration_days": 4,
+    "start_price": 22.71,
+    "end_price": 22.84,
     "end_event_score": 0.0,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2023-11-03",
     "end_date": "2023-11-06",
-    "duration_days": 3,
-    "start_price": 21391.29,
-    "end_price": 21391.29,
+    "duration_days": 4,
+    "start_price": 21.39,
+    "end_price": 21.39,
     "end_event_score": 2.0,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-11-06",
     "end_date": "2023-11-07",
-    "duration_days": 1,
-    "start_price": 22271.59,
-    "end_price": 22271.59,
-    "end_event_score": 2.1,
+    "duration_days": 2,
+    "start_price": 22.27,
+    "end_price": 22.27,
+    "end_event_score": 2.3666666666666667,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2023-11-07",
     "end_date": "2023-11-08",
-    "duration_days": 1,
-    "start_price": 21479.32,
-    "end_price": 21479.32,
-    "end_event_score": 1.7333333333333334,
+    "duration_days": 2,
+    "start_price": 21.48,
+    "end_price": 21.48,
+    "end_event_score": 1.9333333333333333,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2023-11-08",
     "end_date": "2023-11-09",
-    "duration_days": 1,
-    "start_price": 21963.485,
-    "end_price": 21963.485,
+    "duration_days": 2,
+    "start_price": 21.96,
+    "end_price": 21.96,
     "end_event_score": 2.433333333333333,
     "end_risk_level": "Cao - Nhiều tín hiệu mâu thuẫn",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2023-11-09",
     "end_date": "2025-08-21",
-    "duration_days": 651,
-    "start_price": 21567.35,
-    "end_price": 21600.0,
+    "duration_days": 652,
+    "start_price": 21.57,
+    "end_price": 21.6,
     "end_event_score": 0.8,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Trading Range (Giao dịch)",
     "start_date": "2025-08-21",
     "end_date": "2025-08-22",
-    "duration_days": 1,
-    "start_price": 23100.0,
-    "end_price": 23100.0,
+    "duration_days": 2,
+    "start_price": 23.1,
+    "end_price": 23.1,
     "end_event_score": 1.1333333333333333,
     "end_risk_level": "Trung bình - Chờ confirmation",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Accumulation (Tích lũy)",
     "start_date": "2025-08-22",
     "end_date": "2025-08-25",
-    "duration_days": 3,
-    "start_price": 22100.0,
-    "end_price": 22100.0,
+    "duration_days": 4,
+    "start_price": 22.1,
+    "end_price": 22.1,
     "end_event_score": 0.9333333333333333,
     "end_risk_level": "Thấp - Smart money đang tích lũy/phân phối",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   },
   {
     "phase": "Markdown (Giảm giá)",
     "start_date": "2025-08-25",
     "end_date": "2025-10-17",
-    "duration_days": 53,
-    "start_price": 20750.0,
-    "end_price": 18450.0,
+    "duration_days": 54,
+    "start_price": 20.75,
+    "end_price": 18.45,
     "end_event_score": 0.26666666666666666,
     "end_risk_level": "Trung bình - Xu hướng đã xác lập",
-    "tr_confidence": 0.44968702351255196
+    "tr_confidence": 0.4496870235125521
   }
 ]

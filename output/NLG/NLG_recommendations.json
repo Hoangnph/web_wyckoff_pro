@@ -1,16 +1,35 @@
 {
   "symbol": "NLG",
-  "current_price": 38650.0,
+  "current_price": 38.65,
   "trading_range": {
-    "low": 36193.85,
-    "high": 38530.415,
-    "confidence": 0.4081876939334284
+    "low": 36.19,
+    "high": 38.53,
+    "confidence": 0.40831402605064604
   },
-  "position_in_tr": 1.051179830220858,
+  "position_in_tr": 1.0512820512820502,
   "wyckoff_phase": "Markup (Tăng giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markup Phase C - Uptrend continuation"
+  },
+  "phase_strength": 0.7866666666666666,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": true,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": 0.17074568244214328,
+    "risk_amount": 4.950400000000002,
+    "reward_amount": 0.8452594263615865,
+    "stop_loss": 33.6996,
+    "price_target": 39.495259426361585,
+    "confidence": 0.3803764099258782
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

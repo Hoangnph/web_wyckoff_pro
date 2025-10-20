@@ -1,10 +1,10 @@
 {
   "symbol": "DIG",
-  "current_price": 24600.0,
+  "current_price": 24.6,
   "trading_range": {
-    "low": 19888.05,
-    "high": 24600.0,
-    "confidence": 0.4915077693711877
+    "low": 19.89,
+    "high": 24.6,
+    "confidence": 0.49149458190533873
   },
   "position_in_tr": 1.0,
   "wyckoff_phase": "Distribution (Phân phối)",
@@ -15,11 +15,11 @@
   "phase_strength": 0.5,
   "phase_classification": {
     "type": "re-distribution",
-    "confidence": 0.23897203855866905,
+    "confidence": 0.23915486626208138,
     "context": "Secondary distribution during Markdown phase",
     "factors": [
-      "Previous low: 14572.35",
-      "TR low: 19888.05",
+      "Previous low: 14.57",
+      "TR low: 19.89",
       "Gap: 23.9%"
     ]
   },
@@ -30,12 +30,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": 29.6147332740302,
-    "risk_amount": 751.0,
-    "reward_amount": 22240.66468879668,
-    "stop_loss": 25351.0,
-    "price_target": 2359.3353112033183,
-    "confidence": 0.85
+    "risk_reward_ratio": 14.90179734927544,
+    "risk_amount": 0.7510000000000012,
+    "reward_amount": 11.191249809305875,
+    "stop_loss": 25.351000000000003,
+    "price_target": 13.408750190694127,
+    "confidence": 0.6316215357233663
   },
   "risk_assessment": {
     "risk_level": "Thấp - Smart money đang tích lũy/phân phối"

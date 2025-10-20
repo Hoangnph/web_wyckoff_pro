@@ -1,16 +1,35 @@
 {
   "symbol": "BVH",
-  "current_price": 50500.0,
+  "current_price": 50.5,
   "trading_range": {
-    "low": 59700.0,
-    "high": 65500.0,
+    "low": 59.7,
+    "high": 65.5,
     "confidence": 0.4539188763586214
   },
-  "position_in_tr": -1.5862068965517242,
+  "position_in_tr": -1.5862068965517253,
   "wyckoff_phase": "Markdown (Giảm giá)",
+  "schematic_phase": {
+    "schematic_phase": "Phase C",
+    "description": "Markdown Phase C - Downtrend continuation"
+  },
+  "phase_strength": 0.74,
+  "phase_classification": null,
   "market_regime": {
     "risk_on": false,
     "high_volatility": false
+  },
+  "market_correlation": null,
+  "market_divergence": null,
+  "risk_reward": {
+    "risk_reward_ratio": -0.4008684396816512,
+    "risk_amount": 16.310000000000002,
+    "reward_amount": -6.538164251207732,
+    "stop_loss": 66.81,
+    "price_target": 57.03816425120773,
+    "confidence": 0.3826280193236715
+  },
+  "risk_assessment": {
+    "risk_level": "Trung bình - Xu hướng đã xác lập"
   },
   "recent_signals": [
     {

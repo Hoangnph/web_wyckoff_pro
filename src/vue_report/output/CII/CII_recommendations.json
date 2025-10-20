@@ -1,12 +1,12 @@
 {
   "symbol": "CII",
-  "current_price": 30350.0,
+  "current_price": 30.35,
   "trading_range": {
-    "low": 20701.62,
-    "high": 23442.26,
-    "confidence": 0.3603057443955466
+    "low": 20.7,
+    "high": 23.44,
+    "confidence": 0.3602873234429742
   },
-  "position_in_tr": 3.520484266448714,
+  "position_in_tr": 3.5218978102189764,
   "wyckoff_phase": "Markup (Tăng giá)",
   "schematic_phase": {
     "schematic_phase": "Phase C",
@@ -21,12 +21,12 @@
   "market_correlation": null,
   "market_divergence": null,
   "risk_reward": {
-    "risk_reward_ratio": -0.6600347247637656,
-    "risk_amount": 10062.412400000001,
-    "reward_amount": -6641.541598893502,
-    "stop_loss": 20287.5876,
-    "price_target": 23708.458401106498,
-    "confidence": 0.21399550484094051
+    "risk_reward_ratio": -0.4922433133588143,
+    "risk_amount": 10.064000000000004,
+    "reward_amount": -4.953936705643109,
+    "stop_loss": 20.285999999999998,
+    "price_target": 25.396063294356892,
+    "confidence": 0.42986209964412814
   },
   "risk_assessment": {
     "risk_level": "Trung bình - Xu hướng đã xác lập"
