@@ -286,6 +286,9 @@
         
         currentData = { summary, recommendations, analysisData };
         
+        // Set global variable for PDF download
+        window.currentData = currentData;
+        
         // Update UI
         updateStatusContent(summary, recommendations);
         updateTRContent(summary);
@@ -385,6 +388,9 @@
       
       const timeRange = document.getElementById('timeRange').value;
       filteredData = filterDataByTimeRange(currentData.analysisData, timeRange);
+      
+      // Update global variable for PDF download
+      window.currentData = currentData;
       
       if (filteredData.length === 0) {
         document.getElementById('chart').innerHTML = '<div class="error">Không có dữ liệu trong khoảng thời gian đã chọn</div>';
@@ -830,7 +836,7 @@
       const content = `
         <ul>
           <li>Last close: <b>${Number(recommendations.current_price).toFixed(2)}</b></li>
-          <li>Event score: <b>${summary.last_event_score?.toFixed(2) || 'N/A'}</b></li>
+          <li>Event score: <b>${summary.last_event_score?.toFixed(4) || 'N/A'}</b></li>
           <li>Risk regime: <b>${summary.risk_on ? 'Risk-On' : 'Risk-Off'}</b></li>
           <li>Volatility: <b>${summary.high_volatility ? 'High' : 'Normal'}</b></li>
           <li>Pha Wyckoff: <b>${recommendations.wyckoff_phase || 'N/A'}</b></li>
@@ -903,7 +909,7 @@
                 type: signalType,
                 strength: signalStrength,
                 price: (close / 1000).toFixed(2),
-                eventScore: eventScore.toFixed(2)
+                eventScore: eventScore.toFixed(4)
               });
             }
           }
@@ -1035,11 +1041,11 @@
         <div style="margin-bottom: 20px;">
           <h3>Risk/Reward Analysis</h3>
           <ul>
-            <li><strong>Risk/Reward Ratio:</strong> ${recommendations.risk_reward?.risk_reward_ratio?.toFixed(2) || 'N/A'}</li>
-            <li><strong>Risk Amount:</strong> ${recommendations.risk_reward?.risk_amount ? Number(recommendations.risk_reward.risk_amount).toFixed(2) : 'N/A'}</li>
-            <li><strong>Reward Amount:</strong> ${recommendations.risk_reward?.reward_amount ? Number(recommendations.risk_reward.reward_amount).toFixed(2) : 'N/A'}</li>
-            <li><strong>Stop Loss:</strong> ${recommendations.risk_reward?.stop_loss ? Number(recommendations.risk_reward.stop_loss).toFixed(2) : 'N/A'}</li>
-            <li><strong>Price Target:</strong> ${recommendations.risk_reward?.price_target ? Number(recommendations.risk_reward.price_target).toFixed(2) : 'N/A'}</li>
+            <li><strong>Risk/Reward Ratio:</strong> ${recommendations.risk_reward?.risk_reward_ratio?.toFixed(4) || 'N/A'}</li>
+            <li><strong>Risk Amount:</strong> ${recommendations.risk_reward?.risk_amount ? Number(recommendations.risk_reward.risk_amount).toFixed(4) : 'N/A'}</li>
+            <li><strong>Reward Amount:</strong> ${recommendations.risk_reward?.reward_amount ? Number(recommendations.risk_reward.reward_amount).toFixed(4) : 'N/A'}</li>
+            <li><strong>Stop Loss:</strong> ${recommendations.risk_reward?.stop_loss ? Number(recommendations.risk_reward.stop_loss).toFixed(4) : 'N/A'}</li>
+            <li><strong>Price Target:</strong> ${recommendations.risk_reward?.price_target ? Number(recommendations.risk_reward.price_target).toFixed(4) : 'N/A'}</li>
             <li><strong>Confidence:</strong> ${recommendations.risk_reward?.confidence ? (recommendations.risk_reward.confidence * 100).toFixed(1) + '%' : 'N/A'}</li>
           </ul>
         </div>
@@ -1495,5 +1501,5 @@
       }
     });
   </script>
-</body>
-</html>
+
+  </script>

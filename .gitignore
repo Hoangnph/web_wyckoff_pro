@@ -82,3 +82,4 @@ input/*.csv
 # Keep input structure
 !input/
 !input/.gitkeep
+.env
